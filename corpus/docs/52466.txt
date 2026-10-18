@@ -1,0 +1,1449 @@
+---
+title: Introduction
+date: 2024-02-19
+---
+|
+
+Cognitive functions are mediated through coordinated and dynamic neuronal responses that involve many different areas across the brain. Therefore, it is of high interest to simultaneously record neuronal activity from as many brain areas as possible while the subject performs a cognitive behavioral task. One of the emerging tools to achieve a mesoscopic field of view is wide-field imaging of cortex-wide dynamics in mice. Wide-field imaging is cost-effective, user-friendly, and enables obtaining cortex-wide signals from mice performing complex and demanding cognitive tasks. Importantly, wide-field imaging offers an unbiased cortex-wide observation that sheds light on overlooked cortical regions and highlights parallel processing circuits. Recent wide-field imaging studies have shown that multi-area cortex-wide patterns, rather than just a single area, are involved in encoding cognitive functions. The optical properties of wide-field imaging enable imaging of different brain signals, such as layer-specific, inhibitory subtypes, or neuromodulation signals. Here, I review the main advantages of wide-field imaging in mice, review the recent literature, and discuss future directions of the field. It is expected that wide-field imaging in behaving mice will continue to gain popularity and aid in understanding the mesoscale dynamics underlying cognitive function. |
+
+1.IntroductionThe brain functions as a coordinated organ to mediate cognitive function. To do this, different brain areas constantly communicate with each other, forming a brain-wide network that enables a reliable and dynamic function. Therefore, it is of great interest to simultaneously sample neuronal activity from many brain areas rather than just one area at a time. This brain-wide approach is commonly used in neuroimaging studies (involving humans or animals), where subjects perform complex tasks while their brains are being scanned, e.g., using fMRI.1–4 In short, these studies are mostly limited by both the spatial and temporal resolution and are relatively noisy, making it difficult to track the fast and dynamic networks that may underlie cognitive function. As an alternative, non-human primate studies implemented multi-area electrophysiology5–8 or voltage-sensitive dye imaging9–11 which offered improved spatiotemporal resolution as monkeys performed complex tasks. Nevertheless, the number of simultaneously recorded areas was limited, typically two to six areas (e.g., six visual areas, V4, MT, IT, LIP, PFC, and FEF in Ref. 5). Another alternative to achieve a mesoscopic field of view is to use the mouse model which offers enormous advantages due to its variety in genetic manipulations. Genetically encoded fluorescent indicators, e.g., calcium indicator, can now be expressed in a specific neuronal type across the whole cortex.12 An increasing number of labs have started using wide-field imaging to record population dynamics from the whole dorsal cortex of the mouse, during quiet states,13–17 or during behavior.14,18–22 Mice are capable of learning difficult tasks, such as memory-related tasks and two-alternative choice tasks, focusing on specific cognitive functions, such as sensory integration, perception, or working memory.21,23–30 Taken together, wide-field imaging in mice is ideal for studying cortex-wide dynamics underlying cognition. Below, I review the (1) main advantages of wide-field imaging in mice, the (2) biological outcomes from wide-field imaging studies, and (3) discuss future directions of the field. In this review, I will focus mainly on superficial one-photon imaging of the entire dorsal cortex (termed here as wide-field imaging) in mice performing head-fixed cognitive tasks. 2.Advantages and Disadvantages of Wide Field ImagingWide-field imaging in mice has several advantages making this method suitable to study cognition. Nevertheless, there are also some disadvantages. 2.1.Advantages– Relatively low cost (as low as $1000) and user-friendly; – Unbiased observation resulting in dynamic cortex-wide patterns rather than single area activity; – Enables long-term imaging over many days; – Has a good signal-to-noise ratio enabling single trial analysis; – Suitable to study the disordered brain; – Optical-based approach for imaging specific neuronal subtypes or simultaneously imaging different brain signals, or combining optogenetics.
+
+2.2.Disadvantages– Mostly lacking cellular resolution; – Prone to non-neuronal signals, such as hemodynamics; – No distinction between different subcellular components, such as axons, dendrites, or cell bodies; – Does not enable imaging of non-dorsal cortical areas and deep brain structures; – Head-fixed conditions induce constraints on studying cognitive functions; – Data analysis can be a bottleneck; – Produces BIG datasets requiring substantial storage space.
+
+Below I further detail the above points and review the relevant literature. 3.Wide-Field Imaging Is Affordable and User-FriendlyWide-field imaging in mice is a relatively cheap and user-friendly methodology. A typical wide-field setup consists of two major components: an excitation path delivering light to the brain surface and an emission path that projects an image of the light emitted by the fluorescent indicator onto a camera chip. More detailed protocols are described elsewhere.31–34 Importantly, the cost of a wide-field setup is relatively low compared to other imaging setups, ranging from $1000 up to $30,000 depending on the quality of the camera and optics. In addition, a wide-field setup can easily fit within a bench space, further appealing to small labs. In terms of mice, a variety of transgenic mice are commercially available and can be used for wide-field imaging.35 In many cases, genetically encoded calcium indicators, such as GCaMP6f, can be expressed in either specific neuronal populations (e.g., layer 2/3 excitatory neurons21) or more general neuronal populations (e.g., pan-neuronal36). Another approach to achieve wide and homogeneous expression is to inject the desired indicator via an injection of AAV vectors into the transverse sinus of neonatal or adult mice.37–41 Today, much progress is being made in developing faster and more sensitive indicators and sensors that will further enhance the spatiotemporal resolution and signal-to-noise ratio of wide-field imaging (Refs. 38, 42, and 43; see Sec. 10). Several surgical procedures enable full access to the dorsal cortex of the mouse and are described elsewhere.31,32,44,45 One appealing and user friendly procedure is the "intact skull" preparation, where the skull is exposed, left intact, and a clear substance is spread on top for protection.21,32 This relatively non-invasive procedure results in a durable and long-lasting preparation, potentially enabling chronic imaging for months. In addition, the surgery itself is rather easy, resulting in a success rate of above 90% even for inexperienced students. The downside is that due to the scattering of light through the skull, the emitted signal lacks cellular resolution. An alternative method that requires more expertise is to replace the skull with a curved cover glass (i.e., crystal skull), gaining cellular resolution even with one photon imaging for several weeks.44 In summary, wide-field imaging in behaving mice has become appealing to many labs worldwide, partially due to its low cost and availability of transgenic mouse lines. 4.Cortex-Wide Dynamics Underlying Cognitive FunctionThe main advantage of wide-field imaging is the wide field of view, enabling simultaneous imaging of one or two cortical hemispheres (dorsal part). A mesoscopic view enables access not only to cortical areas that are up an alley of a certain hypothesis but also cortical areas that are initially thought to be unrelated or overlooked.46–49 Many cognitive functions are performed within several seconds, e.g., sensory integration, perception, and working memory. Sensory integration has been studied using wide-field calcium imaging for several different sensory modalities, including whisker tactile,17,21,29,50–54 visual,22,55–64 auditory,50,62,65 and olfactory stimulation.18 Most studies have found that sensory information is encoded in a widespread manner across the sensory cortex, including lower- and higher-order areas, depending on the sensory modality. In some cases, the sensory information was also found in frontal cortex which is traditionally related to motor function.57,61,64 In addition, during sensory integration, several areas were found to encode not only information about the stimulus but also higher-order associative information. For example, Gilad et al. imaged the whole dorsal cortex as mice perform a delayed whisker-dependent discrimination task.21 They found that whisker-related sensory areas, including barrel cortex (BC), secondary somatosensory cortex (S2), and the rostrolateral association area (RL; part of the PPC), encoded the choice of the mouse independent of texture type, similar to studies using different recording techniques.66–69 Orlandi et al. trained mice on a visual task and found that choice signals were prominent along the ventral visual stream, i.e., lateral association areas, emphasizing the advantage of a mesoscopic field of view.56 One of the advantages of long-term wide-field imaging is emphasized by studies in which mice were trained on several different tasks.22,50,58 For example, Gallero-Salas et al. trained the same mice on both a whisker-dependent tactile and auditory tasks [Fig. 1(a)] and found that during the sensation period different inter-areal networks encoded each sensory modality [Fig. 1(b); barrel cortex, BC; rostrolateral, RL; secondary somatosensory, S2 for whisker; primary auditory, A1; auditory dorsal, AD; and anterior, A for auditory discrimination; Ref. 50]. This is surprising since association areas, including several PPC areas, are thought to be multisensory, i.e., a single area encodes information from several sensory modalities. Having the ability to concurrently monitor several association areas indicates that in this case, each association area is modality-specific (RL for tactile and A for auditory) rather than multisensory. Wide-field imaging of the whole dorsal cortex enables large access to both sensory (posterior) and motor (frontal) cortices, making it ideal to study sensorimotor transformation. Several wide-field studies focusing on whisker-dependent tasks were able to highlight several cortical pathways from sensory to motor cortex, e.g., BC to whisker M1, S2 to M2, and RL to M2.50,51,53,54,60 A flow of sensory information from sensory areas to motor cortex was also shown in a visual task.57,61 Once a motor action initiates, it is encoded in a widespread manner that is shown to be dominated by higher-order motor areas, such as M2 and ALM.19,57,60,61 To further dissect sensorimotor projection, Matteucci et al. took advantage of optical labeling approaches to image only M2-projecting neurons across the whole dorsal cortex, highlighting an S2 to M2 projection involved in sensorimotor transformation.53 Another important cognitive function with relatively fast mesoscale dynamics (several seconds) is short-term memory in which information of a certain stimulus needs to be maintained in memory for several seconds in order to successfully complete a required task. Indeed, in recent years numerous studies used wide-field cortical imaging in mice performing a memory-dependent task.21,50,51,55,58,65 Wide-field imaging has revealed several cortical areas involved in maintaining short-term memory, including frontal areas, such as M2, and posterior areas, such as areas anterior medial, AM,58 and posterior/lateral medial P/LM.21,50 Interestingly, Gilad et al. found that the cortical location of short-term memory varied between activity patches in frontal or posterior cortex depending on the behavioral strategy of each mouse.21 If the mouse initiated an active strategy, i.e., moving and whisking toward the incoming texture, short-term memory was located in M2, whereas a passive strategy, i.e., waiting quietly for the incoming texture, elicited activity in area P during short-term memory [Figs. 1(c) and 1(d)]. Importantly, wide-field imaging enabled an unbiased observation of distinct brain-wide patterns during a seemingly identical cognitive behavior. In addition, changing the sensory modality to audition, resulted in similar short-term memory hubs in M2 and P that were dependent on the behavioral strategy.50 Esmaeili et al. performed wide-field imaging in mice performing a whisker-dependent task with a delay component.51 They found that during the delay period not only did M2 display persistent excitation but also in parallel orofacial sensorimotor cortex displayed transient suppression during the early part of the delay. This study highlights the advantage of having a wide field of view, which enables observation of parallel processes that may have been overlooked in prior studies. Pinto et al. found that during memory-guided navigation, wide-field imaging revealed widespread ramps of activity indicating that neuronal correlates of short-term memory are distributed across several cortical areas.22 Widespread cortical recruitment was only present in a memory-guided task and not in a visually guided task that does not carry a memory component. In summary, a majority of studies using wide-field cortical imaging have focused on specific cognitive functions within short time scales. Some have outlined specific areas whereas others have highlighted the spatially distributed encoding of cognitive function. In any case, the outcomes from these types of studies merit further investigation using similar and complementing approaches. Wide-field imaging is also ideal for processes that prolong for several minutes. For example, different arousal states thought to originate from widespread modulatory effect, have a substantial impact on mesoscale dynamics and the cognitive functions discussed above. Locomotion is another example of a process that is linked to a high arousal state and has been shown to modulate cortex-wide dynamics.14,70–72 Clancy et al. combined wide-field cortical imaging with single-unit activity in either primary visual (V1) or retrosplenial (RSP) cortices and found that during locomotion, V1 displays higher internal correlations whereas RSP decrease internal correlation and increase inter-areal correlations.14 West et al. further found that during steady locomotion, primary motor and somatosensory nodes show decreases in correlations, while retrosplenial and M2 show increased correlations.72 Dynamic changes in cortex-wide correlations were also present in the resting state, i.e., sitting quietly, and coincided with changes in arousal state.70 To further investigate the relationship between behavioral states and cortex-wide dynamics, Lohani et al. optically separated wide-field signals to simultaneously image both neuronal and acetylcholine (ACh) dynamics across the whole dorsal cortex.71 They found that different arousal states correspond to widespread neuronal activity and ACh release in a heterogenic manner. Neuronal activity increased mostly in the posterior cortex during high arousal states associated with locomotion. In contrast, ACh release increased in frontal cortex mainly during a moderate arousal state, associated with high facial movement without locomotion. Jacobs et al. trained mice on either an auditory or a visual task and found slow 3 to 6 Hz fluctuations that were global across the cortex and related more to task engagement (i.e., arousal) rather than accuracy.62 Taken together, wide-field imaging can elucidate global and local dynamics that are related to slower fluctuations in behavioral states which may have a strong impact on different cognitive functions. 5.Complex Spatiotemporal Dynamics of Wide-Field ImagingThe above studies highlight the power of wide-field imaging in behaving mice. The outcomes of these studies emphasize the distributed nature of cognitive function, present across several different cortical areas, sometimes concurrently. From a mesoscopic point of view, it is of great interest to extract cortex-wide-patterns, rather than single area activation that may underlie different cognitive function. Since wide-field imaging comprises tens of thousands of pixels, the number of possible activity patterns (i.e., an activity snapshot) are infinite, further motivating the field to reduce wide-field signals into lower-dimensional pattern representation. Having said this, cortical activity has its constraints, mainly due to functional and anatomical connectivity and local spread of activity. Several studies have shown cortical motifs that are related to sensory stimulation that also emerge during spontaneous activity.13,17,29 For example, a whisker stimulation evoked a common cortex-wide activity pattern including whisker-related areas BC, S2, and M1.13,17 These constraints substantially reduce the number of possible observed patterns. There are several data-driven methods that typically produce a limited set of cortex-wide spatiotemporal patterns, e.g., independent component (IC) analysis19,72,73 or some form of non-negative matrix factorization.65,74,75 MacDowell et al. found that a set of cortex-wide patterns captured most of the wide-field neural dynamics during spontaneous behavior [Fig. 2(a)74]. The probability and specificity of these lower-dimensional representations differed across behavioral states, further highlighting their relevance to encoding cognitive functions. Nietz et al. identified a set of spatial ICs that were common across behaviors, but with additional behavior-specific unique ICs [Fig. 2(b)73]. Musall et al. imaged cortex-wide dynamics of different types of pyramidal neurons (pyramidal tract, PT, versus intratelencephalic, IT, neurons) as mice perform an auditory task and found that spatial component differs across pyramidal neuron types [Fig. 2(c)65]. Furthermore, a simple classifier could discriminate between different types of pyramidal neurons based on these spatial components. Hence, the spatial complexity of wide-field signals can be in some cases reduced to a finite set of spatial patterns. Although spatial components are an important factor, the temporal dynamics, e.g., the transition between components, may also be critical in understanding cortical function. Surinach et al. performed wide field imaging in freely moving mice navigating a complex maze.76 They clustered spatial patterns into 5 to 10 distinct common states during navigation and calculated the transition probability from state to state [Figs. 2(d) and 2(e)]. They found that as mice start navigating toward their goal, a frontal activation pattern emerges and is preceded by a distinct set of spatial patterns that are dependent on the mouse's search strategy. This study, along with additional upcoming studies, highlights a Markovian nature of wide-field signals. Finally, complex dynamics are not only present in the cortex but also in the complex behavior of the mouse during the task. Using multivariate models, it was shown that movement, arousal, motivational, and different task parameters are highly dynamic within each trial and have a profound effect on cortex-wide dynamics in general and spatial patterns specifically.21,53,55,60,77 These complex interactions between internal (e.g., body movement and arousal) and external (e.g., stimulus type and location) parameters make it challenging to extract cognitive-related signals and require additional caution in the interpretation of wide-field signals. In summary, wide-field signals during behavior are highly complex and dynamic, and in some cases can be represented by lower dimensional patterns. 6.Longitudinal Wide-Field ImagingWide-field imaging studies across longer time scales such as hours and days are becoming more and more popular. Day-by-day alignment of wide-field images using blood vessel patterns is easier than tracking identical single cells using, for example, two-photon microscopy. In addition, non-invasive imaging preparations such as the intact skull allow for durable and stable imaging over the course of even several months.31,32 This opens up the opportunity to study longer processes, such as learning. Makino et al. performed longitudinal wide-field imaging during motor learning and found compressed and stable neuronal activity across the cortex, with M2 acquiring a leading role as the mouse gains expertise.19 Gilad and Helmchen measured cortex-wide dynamics as mice learn a whisker-dependent discrimination task [Figs. 3(a) and 3(b)29]. They find a task-related flow of activity starting from A1 (in response to an auditory cue) to RL (just before texture touch) to BC (during texture touch) which is enhanced during learning [Fig. 3(c)]. Interestingly, other association areas, such as posteromedial (PM) and retrosplenial (RSP) cortices, displayed suppression emerging hundreds of trials before the mouse learned the task. These results indicate that learning induced a widespread refinement of population dynamics in the association cortex. In addition, Marmor et al. found that BC and RL additionally encode trial history, i.e., the choice of the previous trial, only as the mouse learns the task.78 History information in RL emerges before texture touch and is thought to transfer past information to BC that integrates past and present information in order to optimize performance. Ebrahimi et al. used a 5-mm cranial window to simultaneously image 21,000 neurons across eight cortical areas over 5 days in mice performing a visual discrimination task.59 They found that encoding of perceptual information remained stable at the population level across the different areas, despite day-to-day variations in the responses of individual cells. In addition, during a short-lived state of , there was a transient increase in correlated fluctuations among task-related neurons, highlighting the importance of imaging a large-field of view with a good spatiotemporal resolution. The relative stability of wide-field signals further enables to measure cortex-wide signals from the same mouse performing different complex tasks, even several weeks apart.50,73 For example, Gallero-Salas et al. trained the same mice on both a whisker and auditory task requiring several weeks of training for each task.50 Sokoletsky et al. trained the same mouse on both a regular and reversed go/no-go whisker to study somatosensory perception. By comparing cortex-wide activity maps from both tasks, they found isolated correlates of perception in medial association cortex.79 Nietz et al. found cortex-wide patterns that were stable within seconds to days as mice performed different behaviors, such as resting, walking, and grooming.73 On top of common and stable patterns, they also found unique patterns within a short duration that emerged for specific behaviors, highlighting the interplay between stability and flexibility at the mesoscale level. Taken together, these findings bring up an interesting aspect related to long-term computational processing which is representational drift. In short, representational drift describes a phenomenon in which single neurons change their response profile to a certain stimulus (i.e., drift away from their original response) as time goes by.80–83 It is thought that representational drift occurs at the level of single neurons and is averaged out across neurons, resulting in a stable representation at the population level. Whether representational drift is present in wide-field signals is still an open question for future studies. Taken together, wide-field imaging enables longitudinal cortex-wide imaging, giving the opportunity to monitor and compare complex dynamics across many days. 7.Wide-Field Imaging Enables Single Trial AnalysisSimply taken, a wide-field signal from a single trial represents the mean neuronal activity of a large number of neurons (considering the possibility of contamination from non-neuronal signal or a mixture of dendritic and axonal signals). This basic spatial averaging enables to observe meaningful activity within a single trial and in some cases single trial activity maps highly resemble the mean activity maps averaged over many trials [Fig. 4(e)]. In contrast, measurements of activity from single neurons are mostly noisy, requiring averaging over many trials in order to get meaningful responses. Reliable signals within single epochs can improve single-trial analyses, e.g., classifying trial types based on cortical dynamics. A rather straightforward single trial classifier is a receiver operating characteristic (ROC) curve, which finds an ideal observer that can classify between two populations. The area under the curve (i.e., AUC) quantifies the accuracy of the classifier, where 1 depicts a perfect classification and 0.5 depicts a random choice. Taking into advantage the reliable wide-field signal, an ROC curve can be implemented both in a pixel-wise manner or for each time frame separately, resulting in a spatiotemporal cortex-wide classification tool.11,21,29,61 For example, Gilad and Helmchen imaged the whole dorsal cortex as mice learn a whisker-based go/no-go task.29 They calculated the spatiotemporal dynamics of an ROC curve between go and no-go trials and found that discrimination power (i.e., AUC values) increased in BC as the texture approached the whiskers and only after mice became experts [Fig. 4(a)]. Interestingly, classification accuracy across the whole cortex (i.e., AUC maps) emphasizes the high AUC values in BC compared to other cortical areas [Fig. 4(b)]. Furthermore, AUC maps can be calculated for individual mice, highlighting reproducible patterns, but also possible inter-mouse differences that may be of interest [Fig. 4(b)]. In addition, AUC can be calculated for each time frame over the time course of learning, resulting in a two-dimensional temporal profile that indicates the accuracy emergence just after learning [Fig. 4(c)]. Furthermore, AUC values were also calculated as a function of learning, i.e., across days, resulting in an accuracy learning curve for each mouse [Fig. 4(d)]. Taking together, a rather simple classifier can obtain a relatively high accuracy with rich spatiotemporal cortex-wide dynamics. An ROC analysis is performed separately for each area or pixel, but there could be relevant information that is jointly distributed across the cortex and may be overlooked with a single-pixel classifier. Taking advantage of the simultaneous cortex-wide imaging, there are classifiers that can receive many pixels and find an optimal separation by assigning higher weights to the most informative pixels. In essence, this can result in increased classification accuracy and also highlight spatial patterns that carry relevant information at the single trial level. For example, Gilad et al. used a support vector machine (SVM) to classify hit or correct rejection (CR) trials based on single trial delay maps (i.e., mean activity map during the delay period when the mouse maintained short-term memory).21 This was done for an active (i.e., the mouse was moving and whisking during the sensation period) or passive (i.e., the mouse was sitting quietly during the sensation period) strategy separately. Classification accuracy was significant for each mouse and strategy separately [Fig. 4(f)]. Interestingly, when observing the weight maps (i.e., the classifier's weight for each pixel across the cortex), it is evident that positive weights were assigned to a frontal area (i.e., M2) in the active strategy, whereas positive weights were assigned to a posterior area (i.e., area P) during the passive strategy [Fig. 4(g)]. In another example for single trial analysis, Musall et al. used a linear model to predict single trial dynamics during a visual task and found that activity patterns are mostly dominated by movement parameters of the mouse.55 In summary, wide-field cortical imaging enables single-trial analyses that highlight complex processing patterns which are mediated within a single trial. 8.Wide-Field Imaging of the Disordered BrainWide-field imaging is also optimal for studying plasticity changes that occur over even longer time periods, such as weeks and months. The stability and durability of the methodology, along with available disease-related mouse models, are ideal for studying different neurological disorders and their impact on brain-wide network dynamics. Importantly, one can monitor the progression of network dysfunctions in the same mouse, alongside the development of disease-related symptoms. Although studies using long-term chronic approaches are only starting to take shape, I will describe several studies using wide-field imaging in mouse models for different diseases. Busche et al. used wide-field cortical imaging to study slow wave cortex-wide propagation associated with non-REM sleep in a mouse model for Alzheimer's disease (AD84). They demonstrate that in AD mice, slow-wave activity is severely altered in a cortex-wide manner [Figs. 5(a) and 5(b)]. This mesoscale de-synchronization may cause a breakdown of the characteristic long-range coherence of slow-wave activity which may lead to deficits in memory consolidation. McGirr et al. used voltage-sensitive dye imaging of the whole dorsal cortex to study the effects of stress on spontaneous and sensory-evoked activity.87 In a previous study from the lab, they found that during spontaneous activity the cortex transitions between sensory motifs that are similar to sensory-evoked patterns.13 Stress (induced using a chronic social defeat protocol) revealed an idiosyncratic increase in spontaneous sensory motifs which is associated with increased variability in sensory-evoked responses. It is implied that changes in sensory processing are linked to unexplained physical complaints in stress-related psychopathology. Recent studies have used wide-field calcium or voltage imaging to study mesoscale dynamics in mouse models for Huntington disease (HD88,89). Sepers et al. find extensive spread of evoked sensory signals across the cortical surface in HD mice. Alongside the development of high-throughput behavioral tasks for longitudinal monitoring,89 it is now possible to monitor behavior and cortical circuit changes in HD for months. Groleau et al. investigated mesoscale cortical dynamics during recovery of optic nerve injury.90 Specifically, they were able to track spontaneous and sensory-evoked cortical dynamics before, during, and 31 days after optic nerve crush (ONC) in mice. Cortical responses to visual stimulus decreased in visual areas just after ONC but were partially rescued after 3 to 5 days. In addition, the connectivity between visual and non-visual regions after ONC was decorrelated and recovered only after 31 days. Wide-field imaging could also be used to study epilepsy in an attempt to track local and global spread of epileptic seizures.91 In summary, these findings highlight the importance of long-term mesoscale monitoring in studying disease-related abnormalities in the brain. Another line of studies investigates widespread cortical oscillations during natural sleep and anesthesia, linking mesoscale dynamics to different loss-of-consciousness states.85,86,92–94 Vesuna et al. showed that a precisely dosed administration of ketamine or phencyclidine along with wide-field cortical imaging elicited a 1- to 3-Hz rhythm in layer 5 neurons of the retrosplenial cortex [RSP; Fig. 5(c)]. Abadchi et al. measured cortex-wide voltage and glutamate dynamics along with a simultaneous multiunit recording in CA1. They find sharp-wave ripples (SWR) in CA1 are mostly related to neuronal activity in the RSP highlighting a hippocampal-cortical interaction that may underlie memory consolidation during sleep [Fig. 5(d)86]. Similar recordings during anesthesia92 or awake95 reveal distinct and complex mesoscale dynamics related to hippocampal activity, highlighting the advantage of a wide field of view during different consciousness states. Having the ability to measure the dynamics of additional sleep-related neuromodulatory signals in a cortex-wide manner, may further aid in better understanding the brain-wide mechanisms of healthy and disordered sleep. 9.Disadvantages of Wide-Field ImagingThere are several disadvantages in wide-field imaging of behaving mice that should be taken into consideration. In most cases, wide-field imaging lacks cellular resolution and measures a bulk signal emitted from a local patch of cortex (volume of several tens on microns). The spatial resolution worsens when imaging through the skull which results in increased scattering of emitted light. To increase spatial resolution, it is possible to implant a full-field cover glass (i.e., crystal skull) over the entire dorsal cortex, or apply substances on top of the skull that make it more transparent.31,33,44,45 In addition, the source of the signal is unknown and could originate from different subcellular components (e.g., axons, dendrites, or cell bodies) or also non-neuronal signals, such as hemodynamics.96 To overcome this, an additional light (e.g., 405 nm) is interleaved with the regular excitation light (e.g., 473 for GCaMP6) which can control for hemodynamic modulations. Targeting the indicator to only cell bodies can aid in excluding possible signals from axons and dendrites.97 In terms of the mice, it has been reported that several GCaMP6 expressing transgenic mouse lines display aberrant cortical activity which can bias the interpretation of the data.91 In addition, calcium overexpression can be toxic which can alter neural function.98–102 These issues should be taken under consideration when choosing a specific mouse line. Wide-field imaging is limited to the dorsal part of the cortex and does not enable imaging of non-dorsal cortical areas that may be of high interest for studying cognition, such as entorhinal, prefrontal, insular, and orbitofrontal cortices. In addition, deeper subcortical areas of interest, such as hippocampus, thalamus, and striatum, are inaccessible when using wide-field imaging (see Sec. 10 for possible solutions). Another disadvantage is that wide-field imaging under head-fixed condition is not ideal to study cognitive functions. In short, head fixation introduces substantial stress and immobility and limits behavioral paradigms to mostly a routine presentation of specific stimuli followed by a stereotypic motor report for a reward. More complex paradigms such as introducing a memory component may expand our ability to study cognition, but require sometimes months of training, making it difficult to maintain stable and reliable imaging. Finally, wide-field imaging produces large datasets that require substantial storage and also complex data analysis. Some of the main challenges in data analysis deal with the high dimensionality of the data, linking signals to complex behavior, and addressing individual differences. Today, there are several open-source data processing tools that aid in coping with the complexities in data analysis, appealing to non-expert users outside the wide-field community.31,33,103 In summary, wide-field imaging has several disadvantages that can be adequately addressed in some cases. 10.Future Directions for Wide-Field ImagingWide-field imaging in behaving mice has a bright future. Taking advantage of its optical access along with a variety of transgenic mouse lines,12,104 it is now possible to image cortex-wide dynamics of only a specific neuronal population. For example, layer 2/3 excitatory cells,21,29,50,53,58,59 layer 5 pyramidal tract neurons,65,85,105 inhibitory neurons,18,106 and potentially even deeper layer 6 neurons. Wide-field imaging can further measure the cortex-wide dynamics of different neurotransmitters, such as glutamate86,95 and acetylcholine,71,94 opening the field for studying the widespread effects of the diffuse neuromodulatory system. Another promising possibility is to image only projecting specific neurons, e.g., cortex-wide projecting neuron to M253 or widespread axonal terminals in cholinergic neurons.94 The development of improved indicators, such as voltage indicators86–88,92 or faster calcium indicators (e.g., GCaMP8f42), will further aid in reliably tracking fast and complex neuronal representations of cognitive functions. A promising direction in the field is to optically separate and simultaneously image different signals (i.e., dual color imaging), e.g., acetylcholine and calcium.71 Possible applications include measuring cortex-wide excitation/inhibition balance, neuronal/non-neuronal interactions (e.g., neurons and astrocytes), and multiple neuromodulatory signals (e.g., cholinergic projections from the basal forebrain and noradrenergic projections from the locus coeruleus). These directions may expand our understanding on the mechanistic large-scale dynamics underlying both healthy and disordered cognitive processing. Cortex is part of a complex and dynamic brain-wide network that mediates cognitive function. Therefore, it is of interest to simultaneously measure from both the whole dorsal cortex and other subcortical areas. Several studies have been able to record electrophysiological signals from subcortical areas, such as the hippocampus86,95,107 or striatum,63 in parallel to wide-field imaging. Multiple tetrodes can be used to target several subcortical areas.108 Fiber photometry deeply inserted at an angle from the other hemisphere can also be used to measure population dynamics from subcortical areas while maintaining the advantages of optical signals discussed above.109 Future studies can further combine wide-field imaging with multi-fiber photometry110 that enables measurement from up to 48 subcortical recording sites. Another imaging method is functional ultrasound, which enables simultaneous measurement of both cortical and subcortical structures in a behaving mouse and is becoming increasingly popular.111 An alternative approach is to use other model organisms, such as zebrafish or Drosophila, which enable full brain access with cellular resolution, although the ability to study cognition is suboptimal using these models. An interesting future application will be to use patterned optogenetics to manipulate only a subset of subcortical/cortical areas while measuring cortex-wide neuronal dynamics during a cognitive task. Finally, recent advances now enable to mount a wide-field microscope with a cortex-wide field of view on a freely moving mouse112 which opens the possibility of tracking cortical dynamics during naturalistic behavior.76 In summary, wide-field imaging of behaving mice has become a popular tool that enables cortex-wide measurements of neuronal population dynamics. Wide-field imaging is cost-efficient, user-friendly, and produces reliable and stable signals even within signal trials. Capturing fast mesoscale dynamics will increase our understanding of the brain-wide mechanisms underlying cognition in health and disease. Code and Data AvailabilityData sharing is not applicable to this article, as no new data were created or analyzed. AcknowledgmentsThe author acknowledges support from the United States-Israel Binational Science Foundation (Award No. 2019223) and a European Union ERC starting grant, MESO-AG (Award No. 101040378). ReferencesT. D. Wager and E. E. Smith,
+
+"Neuroimaging studies of working memory: a meta-analysis,"
+
+Cogn. Affect. Behav. Neurosci., 3
+
+(4), 255
+
+–274 
+
+(2003).
+
+Google Scholar
+
+S. Dehaene and J. P. Changeux,
+
+"Experimental and theoretical approaches to conscious processing,"
+
+Neuron, 70
+
+(2), 200
+
+–227  NERNET 0896-6273
+
+(2011).
+
+Google Scholar
+
+J. C. Culham et al.,
+
+"Visually guided grasping produces fMRI activation in dorsal but not ventral stream brain areas,"
+
+Exp. Brain Res., 153
+
+(2), 180
+
+–189  EXBRAP 0014-4819
+
+(2003).
+
+Google Scholar
+
+L. Shmuelof and E. Zohary,
+
+"Dissociation between ventral and dorsal FMRI activation during object and action recognition,"
+
+Neuron, 47
+
+(3), 457
+
+–470  NERNET 0896-6273
+
+(2005).
+
+Google Scholar
+
+M. Siegel, T. J. Buschman and E. K. Miller,
+
+"Cortical information flow during flexible sensorimotor decisions,"
+
+Science, 348
+
+(6241), 1352
+
+–1355  SCIEAS 0036-8075
+
+(2015).
+
+Google Scholar
+
+V. De Lafuente and R. Romo,
+
+"Neural correlate of subjective sensory experience gradually builds up across cortical areas,"
+
+Proc. Natl. Acad. Sci. U. S. A., 103
+
+(39), 14266
+
+–14271 
+
+(2006).
+
+Google Scholar
+
+R. Romo and V. de Lafuente,
+
+"Conversion of sensory signals into perceptual decisions,"
+
+Prog. Neurobiol., 103 41
+
+–75  PGNBA5 0301-0082
+
+(2013).
+
+Google Scholar
+
+B. Van Vugt et al.,
+
+"The threshold for conscious report: signal loss and response bias in visual and frontal cortex,"
+
+Science, 360
+
+(6388), 537
+
+–542  SCIEAS 0036-8075
+
+(2018).
+
+Google Scholar
+
+A. Grinvald and R. Hildesheim,
+
+"VSDI: a new era in functional imaging of cortical dynamics,"
+
+Nat. Rev. Neurosci., 5
+
+(11), 874
+
+–885  NRNAAN 1471-003X
+
+(2004).
+
+Google Scholar
+
+A. Gilad, E. Meirovithz and H. Slovin,
+
+"Population responses to contour integration: early encoding of discrete elements and late perceptual grouping,"
+
+Neuron, 78
+
+(2), 389
+
+–402  NERNET 0896-6273
+
+(2013).
+
+Google Scholar
+
+A. Gilad and H. Slovin,
+
+"Population responses in V1 encode different figures by response amplitude,"
+
+J. Neurosci., 35
+
+(16), 6335
+
+–6349  JNRSDS 0270-6474
+
+(2015).
+
+Google Scholar
+
+L. Madisen et al.,
+
+"A robust and high-throughput Cre reporting and characterization system for the whole mouse brain,"
+
+Nat. Neurosci., 13
+
+(1), 133
+
+–140  NANEFN 1097-6256
+
+(2010).
+
+Google Scholar
+
+M. H. Mohajerani et al.,
+
+"Spontaneous cortical activity alternates between motifs defined by regional axonal projections,"
+
+Nat. Neurosci., 16
+
+(10), 1426
+
+–1435  NANEFN 1097-6256
+
+(2013).
+
+Google Scholar
+
+K. B. Clancy, I. Orsolic and T. D. Mrsic-Flogel,
+
+"Locomotion-dependent remapping of distributed cortical networks,"
+
+Nat. Neurosci., 22
+
+(5), 778
+
+–786  NANEFN 1097-6256
+
+(2019).
+
+Google Scholar
+
+M. H. Mohajerani et al.,
+
+"Mirrored bilateral slow-wave cortical activity within local circuits revealed by fast bihemispheric voltage-sensitive dye imaging in anesthetized and awake mice,"
+
+J. Neurosci., 30
+
+(10), 3745
+
+–3751  JNRSDS 0270-6474
+
+(2010).
+
+Google Scholar
+
+D. Shimaoka et al.,
+
+"The impact of bilateral ongoing activity on evoked responses in mouse cortex,"
+
+Elife, 8 e43533 
+
+(2019).
+
+Google Scholar
+
+I. Ferezou et al.,
+
+"Spatiotemporal dynamics of cortical sensorimotor integration in behaving mice,"
+
+Neuron, 56
+
+(5), 907
+
+–923  NERNET 0896-6273
+
+(2007).
+
+Google Scholar
+
+W. E. Allen et al.,
+
+"Global representations of goal-directed behavior in distinct cell types of mouse neocortex,"
+
+Neuron, 94
+
+(4), 891
+
+–907.e6  NERNET 0896-6273
+
+(2017).
+
+Google Scholar
+
+H. Makino et al.,
+
+"Transformation of cortex-wide emergent properties during motor learning,"
+
+Neuron, 94
+
+(4), 880
+
+–890.e8  NERNET 0896-6273
+
+(2017).
+
+Google Scholar
+
+T.-W. Chen et al.,
+
+"A map of anticipatory activity in mouse motor cortex,"
+
+Neuron, 94
+
+(4), 866
+
+–879.e4  NERNET 0896-6273
+
+(2017).
+
+Google Scholar
+
+A. Gilad et al.,
+
+"Behavioral strategy determines frontal or posterior location of short-term memory in neocortex,"
+
+Neuron, 99
+
+(4), 814
+
+–828.e7  NERNET 0896-6273
+
+(2018).
+
+Google Scholar
+
+L. Pinto et al.,
+
+"Task-dependent changes in the large-scale dynamics and necessity of cortical regions,"
+
+Neuron, 104
+
+(4), 810
+
+–824.e9  NERNET 0896-6273
+
+(2019).
+
+Google Scholar
+
+N. Li et al.,
+
+"A motor cortex circuit for motor planning and movement,"
+
+Nature, 519
+
+(7541), 51
+
+–56 
+
+(2015).
+
+Google Scholar
+
+D. Liu et al.,
+
+"Medial prefrontal activity during delay period contributes to learning of a working memory task,"
+
+Science, 346
+
+(6208), 458
+
+–463  SCIEAS 0036-8075
+
+(2014).
+
+Google Scholar
+
+M. J. Siniscalchi et al.,
+
+"Fast and slow transitions in frontal ensemble activity during flexible sensorimotor behavior,"
+
+Nat. Neurosci., 19 1234
+
+–1242  NANEFN 1097-6256
+
+(2016).
+
+Google Scholar
+
+M. J. Goard et al.,
+
+"Distinct roles of visual, parietal, and frontal motor cortices in memory-guided sensorimotor decisions,"
+
+Elife, 5 e13764 
+
+(2016).
+
+Google Scholar
+
+T. Kamigaki and Y. Dan,
+
+"Delay activity of specific prefrontal interneuron subtypes modulates memory-guided behavior,"
+
+Nat. Neurosci., 20
+
+(6), 854
+
+–863  NANEFN 1097-6256
+
+(2017).
+
+Google Scholar
+
+L. Zhong et al.,
+
+"Causal contributions of parietal cortex to perceptual decision-making during stimulus categorization,"
+
+Nat. Neurosci., 22
+
+(6), 963
+
+–973  NANEFN 1097-6256
+
+(2019).
+
+Google Scholar
+
+A. Gilad and F. Helmchen,
+
+"Spatiotemporal refinement of signal flow through association cortex during learning,"
+
+Nat. Commun., 11
+
+(1), 1744  NCAOBW 2041-1723
+
+(2020).
+
+Google Scholar
+
+Z. Wu et al.,
+
+"Context-dependent decision making in a premotor circuit,"
+
+Neuron, 106
+
+(2), 316
+
+–328.e6  NERNET 0896-6273
+
+(2020).
+
+Google Scholar
+
+J. Couto et al.,
+
+"Chronic, cortex-wide imaging of specific cell populations during behavior,"
+
+Nat. Protoc., 16
+
+(7), 3241
+
+–3263  1754-2189
+
+(2021).
+
+Google Scholar
+
+G. Silasi et al.,
+
+"Intact skull chronic windows for mesoscopic wide-field imaging in awake mice,"
+
+J. Neurosci. Methods, 267 141
+
+–149  JNMEDT 0165-0270
+
+(2016).
+
+Google Scholar
+
+C. Ren and T. Komiyama,
+
+"Wide-field calcium imaging of cortex-wide activity in awake, head-fixed mice,"
+
+STAR Protoc., 2
+
+(4), 100973 
+
+(2021).
+
+Google Scholar
+
+A. S. Abdelfattah et al.,
+
+"Neurophotonic tools for microscopic measurements and manipulation: status report,"
+
+Neurophotonics, 9
+
+(S1), 013001 
+
+(2022).
+
+Google Scholar
+
+L. Madisen et al.,
+
+"Transgenic mice for intersectional targeting of neural sensors and effectors with high specificity and performance,"
+
+Neuron, 85
+
+(5), 942
+
+–958  NERNET 0896-6273
+
+(2015).
+
+Google Scholar
+
+H. Dana et al.,
+
+"Thy1-GCaMP6 transgenic mice for neuronal population imaging in vivo,"
+
+PLoS One, 9
+
+(9), e108697  POLNCL 1932-6203
+
+(2014).
+
+Google Scholar
+
+A. S. Hamodi et al.,
+
+"Transverse sinus injections drive robust whole-brain expression of transgenes,"
+
+Elife, 9 e53639 
+
+(2020).
+
+Google Scholar
+
+D. Barson et al.,
+
+"Simultaneous mesoscopic and two-photon imaging of neuronal activity in cortical circuits,"
+
+Nat. Methods, 17
+
+(1), 107
+
+–113  1548-7091
+
+(2020).
+
+Google Scholar
+
+A. Leikvoll and P. Kara,
+
+"High fidelity sensory-evoked responses in neocortex after intravenous injection of genetically encoded calcium sensors,"
+
+Front. Neurosci., 17 1181828  1662-453X
+
+(2023).
+
+Google Scholar
+
+D. Goertsen et al.,
+
+"AAV capsid variants with brain-wide transgene expression and decreased liver targeting after intravenous delivery in mouse and marmoset,"
+
+Nat. Neurosci., 25
+
+(1), 106
+
+–115  NANEFN 1097-6256
+
+(2022).
+
+Google Scholar
+
+S. Grødem et al.,
+
+"An updated suite of viral vectors for in vivo calcium imaging using intracerebral and retro-orbital injections in male mice,"
+
+Nat. Commun., 14
+
+(1), 608  NCAOBW 2041-1723
+
+(2023).
+
+Google Scholar
+
+Y. Zhang et al.,
+
+"Fast and sensitive GCaMP calcium indicators for imaging neural populations,"
+
+Nature, 615
+
+(7954), 884
+
+–891 
+
+(2023).
+
+Google Scholar
+
+S. Xiao et al.,
+
+"Large-scale voltage imaging in behaving mice using targeted illumination,"
+
+iScience, 24
+
+(11), 103263 
+
+(2021).
+
+Google Scholar
+
+T. H. Kim et al.,
+
+"Long-term optical access to an estimated one million neurons in the live mouse cortex,"
+
+Cell Rep., 17
+
+(12), 3385
+
+–3394 
+
+(2016).
+
+Google Scholar
+
+S. W. Cramer et al.,
+
+"Through the looking glass: a review of cranial window technology for optical access to the brain,"
+
+J. Neurosci. Methods, 354 109100  JNMEDT 0165-0270
+
+(2021).
+
+Google Scholar
+
+C. Ren and T. Komiyama,
+
+"Characterizing cortex-wide dynamics with wide-field calcium imaging,"
+
+J. Neurosci., 41
+
+(19), 4160
+
+–4168  JNRSDS 0270-6474
+
+(2021).
+
+Google Scholar
+
+A. K. Nietz et al.,
+
+"Wide-field calcium imaging of neuronal network dynamics in vivo,"
+
+Biology, 11
+
+(11), 1601 
+
+(2022).
+
+Google Scholar
+
+S. Yamada, Y. Wang and H. Monai,
+
+"Transcranial cortex-wide Ca2+ imaging for the functional mapping of cortical dynamics,"
+
+Front. Neurosci., 17 1119793  1662-453X
+
+(2023).
+
+Google Scholar
+
+J. A. Cardin, M. C. Crair and M. J. Higley,
+
+"Mesoscopic imaging: shining a wide light on large-scale neural dynamics,"
+
+Neuron, 108
+
+(1), 33
+
+–43  NERNET 0896-6273
+
+(2020).
+
+Google Scholar
+
+Y. Gallero-Salas et al.,
+
+"Sensory and behavioral components of neocortical signal flow in discrimination tasks with short-term memory,"
+
+Neuron, 109
+
+(1), 135
+
+–148.e6  NERNET 0896-6273
+
+(2021).
+
+Google Scholar
+
+V. Esmaeili et al.,
+
+"Rapid suppression and sustained activation of distinct cortical regions for a delayed sensory-triggered motor response,"
+
+Neuron, 109
+
+(13), 2183
+
+–2201.e9  NERNET 0896-6273
+
+(2021).
+
+Google Scholar
+
+J. M. Mayrhofer et al.,
+
+"Distinct contributions of whisker sensory cortex and tongue-jaw motor cortex in a goal-directed sensorimotor transformation,"
+
+Neuron, 103
+
+(6), 1034
+
+–1043.e5  NERNET 0896-6273
+
+(2019).
+
+Google Scholar
+
+G. Matteucci et al.,
+
+"Cortical sensory processing across motivational states during goal-directed behavior,"
+
+Neuron, 110
+
+(24), 4176
+
+–4193.e10  NERNET 0896-6273
+
+(2022).
+
+Google Scholar
+
+K. Aruljothi et al.,
+
+"Functional localization of an attenuating filter within cortex for a selective detection task in mice,"
+
+J. Neurosci., 40
+
+(28), 5443
+
+–5454  JNRSDS 0270-6474
+
+(2020).
+
+Google Scholar
+
+S. Musall et al.,
+
+"Single-trial neural dynamics are dominated by richly varied movements,"
+
+Nat. Neurosci., 22
+
+(10), 1677
+
+–1686  NANEFN 1097-6256
+
+(2019).
+
+Google Scholar
+
+J. G. Orlandi et al.,
+
+"Distributed context-dependent choice information in mouse posterior cortex,"
+
+Nat. Commun., 14
+
+(1), 192  NCAOBW 2041-1723
+
+(2023).
+
+Google Scholar
+
+I. Orsolic et al.,
+
+"Mesoscale cortical dynamics reflect the interaction of sensory evidence and temporal expectation during perceptual decision-making,"
+
+Neuron, 109
+
+(11), 1861
+
+–1875.e10  NERNET 0896-6273
+
+(2021).
+
+Google Scholar
+
+I. Voitov and T. D. Mrsic-Flogel,
+
+"Cortical feedback loops bind distributed representations of working memory,"
+
+Nature, 608
+
+(7922), 381
+
+–389 
+
+(2022).
+
+Google Scholar
+
+S. Ebrahimi et al.,
+
+"Emergent reliability in sensory cortical coding and inter-area communication,"
+
+Nature, 605
+
+(7911), 713
+
+–721 
+
+(2022).
+
+Google Scholar
+
+D. B. Salkoff et al.,
+
+"Movement and performance explain widespread cortical activity in a visual detection task,"
+
+Cereb. Cortex, 30
+
+(1), 421
+
+–437  53OPAV 1047-3211
+
+(2020).
+
+Google Scholar
+
+P. Zatka-Haas et al.,
+
+"Sensory coding and the causal impact of mouse cortex in a visual decision,"
+
+Elife, 10 e63163 
+
+(2021).
+
+Google Scholar
+
+E. A. K. Jacobs et al.,
+
+"Cortical state fluctuations during sensory decision making,"
+
+Curr. Biol., 30
+
+(24), 4944
+
+–4955.e7  CUBLE2 0960-9822
+
+(2020).
+
+Google Scholar
+
+A. J. Peters et al.,
+
+"Striatal activity topographically reflects cortical activity,"
+
+Nature, 591
+
+(7850), 420
+
+–425 
+
+(2021).
+
+Google Scholar
+
+L. Pinto, D. W. Tank and C. D. Brody,
+
+"Multiple timescales of sensory-evidence accumulation across the dorsal cortex,"
+
+Elife, 11 e70263 
+
+(2022).
+
+Google Scholar
+
+S. Musall et al.,
+
+"Pyramidal cell types drive functionally distinct cortical activity patterns during decision-making,"
+
+Nat. Neurosci., 26
+
+(3), 495
+
+–505  NANEFN 1097-6256
+
+(2023).
+
+Google Scholar
+
+C. D. Harvey, P. Coen and D. W. Tank,
+
+"Choice-specific sequences in parietal cortex during a virtual-navigation decision task,"
+
+Nature, 484
+
+(7392), 62
+
+–68 
+
+(2012).
+
+Google Scholar
+
+H. Yang et al.,
+
+"Origins of choice-related activity in mouse somatosensory cortex,"
+
+Nat. Neurosci., 19
+
+(1), 127
+
+–134  NANEFN 1097-6256
+
+(2015).
+
+Google Scholar
+
+N. A. Steinmetz et al.,
+
+"Distributed coding of choice, action and engagement across the mouse brain,"
+
+Nature, 576
+
+(7786), 266
+
+–273 
+
+(2019).
+
+Google Scholar
+
+C. Stringer et al.,
+
+"High-dimensional geometry of population responses in visual cortex,"
+
+Nature, 571
+
+(7765), 361
+
+–365 
+
+(2019).
+
+Google Scholar
+
+S. Shahsavarani et al.,
+
+"Cortex-wide neural dynamics predict behavioral states and provide a neural basis for resting-state dynamic functional connectivity,"
+
+Cell Rep., 42
+
+(6), 112527 
+
+(2023).
+
+Google Scholar
+
+S. Lohani et al.,
+
+"Spatiotemporally heterogeneous coordination of cholinergic and neocortical activity,"
+
+Nat. Neurosci., 25
+
+(12), 1706
+
+–1713  NANEFN 1097-6256
+
+(2022).
+
+Google Scholar
+
+S. L. West et al.,
+
+"Wide-field calcium imaging of dynamic cortical networks during locomotion,"
+
+Cereb. Cortex, 32
+
+(12), 2668
+
+–2687  53OPAV 1047-3211
+
+(2022).
+
+Google Scholar
+
+A. K. Nietz et al.,
+
+"To be and not to be: wide-field Ca2+ imaging reveals neocortical functional segmentation combines stability and flexibility,"
+
+Cereb. Cortex, 33
+
+(11), 6543
+
+–6558  53OPAV 1047-3211
+
+(2023).
+
+Google Scholar
+
+C. J. MacDowell and T. J. Buschman,
+
+"Low-dimensional spatiotemporal dynamics underlie cortex-wide neural activity,"
+
+Curr. Biol., 30
+
+(14), 2665
+
+–2680.e8  CUBLE2 0960-9822
+
+(2020).
+
+Google Scholar
+
+S. Saxena et al.,
+
+"Localized semi-nonnegative matrix factorization (LocaNMF) of widefield calcium imaging data,"
+
+PLoS Comput. Biol., 16
+
+(4), e1007791 
+
+(2020).
+
+Google Scholar
+
+D. Surinach and M. Rynes,
+
+"Strategy dependent recruitment of distributed cortical circuits during spatial navigation,"
+
+Res. Square, 
+
+(2023).
+
+Google Scholar
+
+C. Stringer et al.,
+
+"Spontaneous behaviors drive multidimensional, brainwide activity,"
+
+Science, 364
+
+(6437), 255  SCIEAS 0036-8075
+
+(2019).
+
+Google Scholar
+
+O. Marmor et al.,
+
+"History information emerges in the cortex during learning,"
+
+eLife, 12 e83702 
+
+(2023).
+
+Google Scholar
+
+M. Sokoletsky et al.,
+
+"Isolated correlates of somatosensory perception in the mouse posterior cortex,"
+
+(2022). Google Scholar
+
+C. E. Schoonover et al.,
+
+"Representational drift in primary olfactory cortex,"
+
+Nature, 594
+
+(7864), 541
+
+–546 
+
+(2021).
+
+Google Scholar
+
+L. N. Driscoll, L. Duncker and C. D. Harvey,
+
+"Representational drift: emerging theories for continual learning and experimental future directions,"
+
+Curr. Opin. Neurobiol., 76 102609  COPUEN 0959-4388
+
+(2022).
+
+Google Scholar
+
+D. Deitch, A. Rubin and Y. Ziv,
+
+"Representational drift in the mouse visual cortex,"
+
+Curr. Biol., 31
+
+(19), 4327
+
+–4339.e6  CUBLE2 0960-9822
+
+(2021).
+
+Google Scholar
+
+T. D. Marks and M. J. Goard,
+
+"Stimulus-dependent representational drift in primary visual cortex,"
+
+Nat. Commun., 12
+
+(1), 5169  NCAOBW 2041-1723
+
+(2021).
+
+Google Scholar
+
+M. A. Busche et al.,
+
+"Rescue of long-range circuit dysfunction in Alzheimer's disease models,"
+
+Nat. Neurosci., 18
+
+(11), 1623
+
+–1630  NANEFN 1097-6256
+
+(2015).
+
+Google Scholar
+
+S. Vesuna et al.,
+
+"Deep posteromedial cortical rhythm in dissociation,"
+
+Nature, 586
+
+(7827), 87
+
+–94 
+
+(2020).
+
+Google Scholar
+
+J. K. Abadchi et al.,
+
+"Spatiotemporal patterns of neocortical activity around hippocampal sharp-wave ripples,"
+
+eLife, 9 e51972 
+
+(2020).
+
+Google Scholar
+
+A. McGirr et al.,
+
+"Stress impacts sensory variability through cortical sensory activity motifs,"
+
+Transl. Psychiatry, 10
+
+(1), 20 
+
+(2020).
+
+Google Scholar
+
+M. D. Sepers et al.,
+
+"Altered cortical processing of sensory input in Huntington disease mouse models,"
+
+Neurobiol. Dis., 169 105740  NUDIEM 0969-9961
+
+(2022).
+
+Google Scholar
+
+Y. Wang et al.,
+
+"Water-reaching platform for longitudinal assessment of cortical activity and fine motor coordination defects in a Huntington disease mouse model,"
+
+eNeuro, 10
+
+(1), 1
+
+–19 
+
+(2023).
+
+Google Scholar
+
+M. Groleau et al.,
+
+"Mesoscopic cortical network reorganization during recovery of optic nerve injury in GCaMP6s mice,"
+
+Sci. Rep., 10
+
+(1), 21472  SRCEC3 2045-2322
+
+(2020).
+
+Google Scholar
+
+N. A. Steinmetz et al.,
+
+"Aberrant cortical activity in multiple GCaMP6-expressing transgenic mouse lines,"
+
+eNeuro, 4
+
+(5), 1
+
+–15 
+
+(2017).
+
+Google Scholar
+
+R. Pedrosa et al.,
+
+"Hippocampal gamma and sharp wave/ripples mediate bidirectional interactions with cortical networks during sleep,"
+
+Proc. Natl. Acad. Sci. U. S. A., 119
+
+(44), e2204959119 
+
+(2022).
+
+Google Scholar
+
+N. Afrashteh et al.,
+
+"Spatiotemporal structure of sensory-evoked and spontaneous activity revealed by mesoscale imaging in anesthetized and awake mice,"
+
+Cell Rep., 37
+
+(10), 110081 
+
+(2021).
+
+Google Scholar
+
+M. Nazari et al.,
+
+"Regional variation in cholinergic terminal activity determines the non-uniform occurrence of cortical slow waves during REM sleep in mice,"
+
+Cell Rep., 42
+
+(5), 112450 
+
+(2023).
+
+Google Scholar
+
+J. K. Abadchi et al.,
+
+"Inhibition is a prevalent mode of activity in the neocortex around awake hippocampal ripples in mice,"
+
+eLife, 12 e79513 
+
+(2023).
+
+Google Scholar
+
+Y. Ma et al.,
+
+"High-speed, wide-field optical mapping (WFOM) of neural activity and brain haemodynamics: considerations and novel approaches,"
+
+Philos. Trans. R. Soc. L. B Biol. Sci., 371
+
+(1705), 20150360 
+
+(2016).
+
+Google Scholar
+
+O. A. Shemesh et al.,
+
+"Precision calcium imaging of dense neural populations via a cell-body-targeted calcium indicator,"
+
+Neuron, 107
+
+(3), 470
+
+–486.e11  NERNET 0896-6273
+
+(2020).
+
+Google Scholar
+
+Y. Yang et al.,
+
+"Improved calcium sensor GCaMP-X overcomes the calcium channel perturbations induced by the calmodulin in GCaMP,"
+
+Nat. Commun., 9
+
+(1), 1504  NCAOBW 2041-1723
+
+(2018).
+
+Google Scholar
+
+L. Tian et al.,
+
+"Imaging neural activity in worms, flies and mice with improved GCaMP calcium indicators,"
+
+Nat. Methods, 6
+
+(12), 875
+
+–881  1548-7091
+
+(2009).
+
+Google Scholar
+
+C. Grienberger and A. Konnerth,
+
+"Imaging calcium in neurons,"
+
+Neuron, 73
+
+(5), 862
+
+–885  NERNET 0896-6273
+
+(2012).
+
+Google Scholar
+
+I. Gasterstädt et al.,
+
+"Genetically encoded calcium indicators can impair dendrite growth of cortical neurons,"
+
+Front. Cell Neurosci., 14 570596 
+
+(2020).
+
+Google Scholar
+
+M. T. Hasan et al.,
+
+"Functional fluorescent Ca2+ indicator proteins in transgenic mice under TET control,"
+
+PLoS Biol., 2
+
+(6), 763
+
+–775 
+
+(2004).
+
+Google Scholar
+
+L. M. Brier and J. P. Culver,
+
+"Open-source statistical and data processing tools for wide-field optical imaging data in mice,"
+
+Neurophotonics, 10
+
+(1), 016601 
+
+(2023).
+
+Google Scholar
+
+P. Bethge et al.,
+
+"An R-CaMP1.07 reporter mouse for cell-type-specific expression of a sensitive red fluorescent calcium indicator,"
+
+PLoS One, 12
+
+(6), e0179460  POLNCL 1932-6203
+
+(2017).
+
+Google Scholar
+
+H. Mohan et al.,
+
+"Cortical glutamatergic projection neuron types contribute to distinct functional subnetworks,"
+
+Nat. Neurosci., 26
+
+(3), 481
+
+–494  NANEFN 1097-6256
+
+(2023).
+
+Google Scholar
+
+C. Ren et al.,
+
+"Global and subtype-specific modulation of cortical inhibitory neurons regulated by acetylcholine during motor learning,"
+
+Neuron, 110
+
+(14), 2334
+
+–2350.e8  NERNET 0896-6273
+
+(2022).
+
+Google Scholar
+
+D. Xiao et al.,
+
+"Mapping cortical mesoscopic networks of single spiking cortical or sub-cortical neurons,"
+
+Elife, 6 e19976 
+
+(2017).
+
+Google Scholar
+
+D. Xiao, Y. Yan and T. H. Murphy,
+
+"Mesotrode: chronic simultaneous mesoscale cortical imaging and subcortical or peripheral nerve spiking activity recording in mice,"
+
+(2023). Google Scholar
+
+D. Ramandi et al.,
+
+"Chronic multiscale resolution of mouse brain networks using combined mesoscale cortical imaging and subcortical fiber photometry,"
+
+Neurophotonics, 10
+
+(1), 015001 
+
+(2023).
+
+Google Scholar
+
+Y. Sych et al.,
+
+"High-density multi-fiber photometry for studying large-scale brain circuit dynamics,"
+
+Nat. Methods, 16
+
+(6), 553
+
+–560  1548-7091
+
+(2019).
+
+Google Scholar
+
+G. Montaldo, A. Urban and E. Macé,
+
+"Functional ultrasound neuroimaging,"
+
+Annu. Rev. Neurosci., 45 491
+
+–513  ARNSD5 0147-006X
+
+(2).
+
+Google Scholar
+
+M. L. Rynes et al.,
+
+"Miniaturized head-mounted microscope for whole-cortex mesoscale imaging in freely behaving mice,"
+
+Nat. Methods, 18
+
+(4), 417
+
+–425  1548-7091
+
+(2021).
+
+Google Scholar
+
+BiographyAriel Gilad is an assistant professor at the Department of Medical Neurobiology, Faculty of Medicine, Hebrew University of Jerusalem. He received his PhD from Bar-Ilan University with Hamutal Slovin using wide-field voltage imaging in behaving monkeys. He continued to a postdoc at the University of Zurich with Fritjof Helmchen studying cognitive processing across the mouse cortex. His current lab uses the mouse model to study cognition at the brain-wide level in both the healthy and disordered brain. |

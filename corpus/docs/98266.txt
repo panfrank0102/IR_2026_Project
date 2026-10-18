@@ -1,0 +1,262 @@
+---
+title: The weather affects air conditioner purchases to fill the energy efficiency gap
+author: School; Environmental Sciences; Cardiff University; Cardiff; UK
+date: 2023-03-17
+---
+Abstract
+
+Energy efficiency improvement is often hindered by the energy efficiency gap. This paper examines the effect of short-run temperature fluctuations on the Energy Star air conditioner purchases in the United States from 2006 to 2019 using transaction-level data. Results show that the probability of purchasing an Energy Star air conditioner increases as the weekly temperature before the transaction deviates from 20–22 °C. A larger response is related to fewer cooling degree days in the previous years, higher electricity prices/income/educational levels/age/rate of owners, more common use of electricity, and stronger concern about climate change. 1 °C increase and decrease from 21 °C would lead to a reduction of total energy expenditure by 35.46 and 17.73 million dollars nationwide (0.13% and 0.06% of the annual total energy expenditure on air conditioning), respectively. Our findings have important policy implications for demand-end interventions to incorporate the potential impact of the ambient physical environment.
+
+Similar content being viewed by others
+
+Introduction
+
+Energy efficiency improvement is critical to Net Zero emissions. Global energy consumption has been increasing ~1.85% annually during the past four decades with the total demand more than doubled1. Boosting the adoption of energy-efficient technologies is recognized as an essential part of realizing the Net Zero goal by 2050, which also brings other benefits such as reduced energy cost and air pollution2. However, such changes are often hindered by the underinvestment in effective energy-saving techniques and products known as the energy efficiency gap3,4. Behavioral anomaly is one of the possible causes of the observed energy efficiency gap3. Consumers are required to predict future utility when making investment decisions such as purchasing appliances as durable goods according to the standard economic framework. In addition, such predictions need to be accurate and consistent regardless of time and place, which has been challenged by recent evidence from behavioral economics where consumers could heavily discount fuel economy in the future5,6, and conflicting evidence on whether consumers pay limited attention to the attribute of energy efficiency in their purchasing decisions7,8. As a result, the benefit of energy-saving products is underestimated and these products are thus less consumed.
+
+The change in the physical environment can also impact the purchase decision by reshaping the predicted future utility of consumers. Recent weather has been demonstrated to affect various purchasing decisions, including types of automobile purchases9, solar panel adoption10, catalog order of clothing11, college enrollment12, etc. Poor air quality increases the near-term health insurance purchase13, the transaction price of housing purchase14, and willingness-to-pay for pollution control15, while the salience of flood risk would raise the purchase of flood insurance16. A rationale behind these linkages lies in projection bias with which consumers anticipate the future ambient environmental conditions to resemble the current status, despite what they are experiencing is a short-run fluctuation of the conditions rather than a long-term change9,17. Another explanation is salience indicating that the attention of consumers is directed to the environmental features that are more valued in making purchasing decisions18,19. It is thus reasonable to expect the fluctuation of the physical environment will affect the choice of consumers via similar mechanisms related to the energy efficiency gap. However, it is unclear whether the short-term change in environment, or more specifically, temperature, could help overcome the energy efficiency gap, which is underexplored in the current literature.
+
+This paper examines the effect of short-run weather fluctuations on air conditioner purchases in the United States. Using Nielsen Retail Scanner Dataset, we access individual purchase records of air conditioners in the United States from 2006 to 2019. The purchase records are summarized by the model of the air conditioner and week of purchase and then matched with the ground station climate records aggregated from the dataset of Global Surface Summary of the Day20. We conduct transaction-level regression analysis to examine whether the temperature deviating from the thermal comfort in the week ahead of the purchase would increase the probability of purchasing an Energy Star-certified model. The Energy Star program was initiated by the Environmental Protection Agency in 1992 aiming at promoting energy-efficient appliances by awarding certain types of products and devices a label of Energy Star if their energy efficiency is above a specific threshold. Results show that a weekly average temperature either higher or lower than 20–22 °C will increase the probability of purchasing an Energy Star model versus a non-efficient one. Such effect is realized through both projection bias and salience pathways. Further investigation of heterogeneous effect finds that the stimulation effect of temperature would be amplified by higher state-level electricity prices, fewer historical Cooling Degree Days (CDDs), higher household income, higher educational levels, more intensive concern about climate change, and higher support for the Democratic Party.
+
+This study contributes to the energy and behavioral economics literature by adding empirical evidence on the positive effect of projection bias and salience for environmental benefit. Our results indicate a possible way of narrowing the energy efficiency gap with weather-related nudging strategies, which can be further fueled by stressing the critical impact of climate change and the consequential fluctuation of temperature in the future. Given the considerable global heat exposure, especially in the emerging economies which can be further exaggerated by the future climate change21, our findings have profound implications for not only policymakers but also enterprises in designing effective interventions to stimulate demand-side changes to incorporate the potential impact from the ambient physical environment for enlarged effectiveness.
+
+Results
+
+Effects of weather on Energy Star air conditioner purchase
+
+We first conduct a generalized linear regression model to investigate whether the temperature and other meteorological indicators affect the Energy Star air conditioners purchases in the coming week. The results show that deviation of weekly average temperature from comfort before the transaction encourages the purchase of Energy Star relative to the non-Energy Star air conditioners. The probability of purchasing an Energy Star air conditioner significantly increases as the ambient temperature rises from 20 to 22 °C (Fig. 1a and Column 1, Supplementary Table 2). This interval of thermal comfort approximates but is slightly higher than the most favored temperature of 65 °F (about 18 °C) in the United States22. The probability of purchasing an Energy Star air conditioner increases by more than 2% when the temperature shift raises to 24–32 °C, and by more than 5% when the temperature exceeds 32 °C. By contrast, colder weather encourages such transactions by 0.7–3%. Although the air conditioner is mainly adopted for cooling, some models are equipped with the heat mode and thus can be used for heating, explaining the increase of Energy Star products as the temperature drops from 20 to 22 °C. As the temperature further deviates, consumers may shift to other heating appliances such as heat pumps, electric heaters, etc., and thus the Energy Star air conditioners become less competitive.
+
+We also use the temperature deviation from 21 °C (positive and negative) as regressors to estimate the marginal effects. The magnitude of changes is similar for turning hot and cold as the coefficients of positive and negative deviation are similar in magnitude (Column 3, Supplementary Table 2), indicating that 1 °C increase from 21 °C will raise the probability of purchasing an Energy Star conditioner by 0.4% while 1 °C decrease will lift the probability by 0.2%.
+
+We adopt weekly accumulative cooling degree days (CDDs) and heating degree days (HDDs) with 70 °F (~21.11 °C) as the reference point for robustness checks as well (to be consistent with the reference temperature interval of 20–22 °C, Column 1, Supplementary Table 3). In addition, since some transaction prices are much smaller than the common market price of an air conditioner ($150–$750), we dropped the records with a transaction price of <$100 (no records with abnormally large prices are dropped as the maximum price in the dataset is $699.99 as shown in the descriptive statistics in Supplementary Table 1) and rerun the regression. Our results remain robust with magnitudes increased slightly as shown in Fig. 1b and Columns 1 and 2, Supplementary Table 3.
+
+Robustness checks
+
+We conduct several robustness checks to increase the credibility of our results. As the weather can be temporally autocorrelated, the temperature in the previous week can be correlated with the temperature in the week of the transaction, which can impact the outdoor activity of individuals. If the geographical distribution of Energy Star differs from that of non-Energy Star air conditioners, e.g., an individual would need to travel further to obtain an Energy Star product, such autocorrelation may threaten the validity of our results. We thus control for the weather indicators of the current week (Fig. 2b, and Columns 3 and 4 in Supplementary Table 3), and our results remain robust.
+
+Another alternative explanation is the harvesting issue if the consumers who are more prone to Energy Star products bring forward their purchase decisions because of the fluctuation of temperature, we may still obtain a positive correlation between the CDDs/HDDs and Energy Star air conditioners. However, this should not affect the changes in the types of purchases. To exclude such a possibility, we conduct two additional tests following previous studies9,23: (1) adding the weather indicators in 1, 2, and 3 weeks before the period of interest referring to a previous study (Fig. 2c, Columns 5 and 6 in Supplementary Table 3), and (2) aggregating the weather indicators in the 4 weeks covered in (1), i.e. in the month before a transaction takes place (Fig. 2c, Column 5 and 6 in Supplementary Table 3). We find the coefficients associated with CDDs and HDDs remain significant after controlling for the weather of lagged weeks. The magnitudes of the monthly level weather coefficients decrease but are still statistically significant, indicating that at least part of the effects can be attributed to changes in types of purchase instead of temporal reallocation of decision, despite potential harvesting behaviors.
+
+The relationship between temperature and Energy Star purchase probability can be attributed to two possible mechanisms: projection bias and salience. Projection bias indicates that the consumer may amplify how the future weather resembles the present experience when predicting their utility and thus assign a higher likelihood of hot/cold days17,24,25. Salience implies that customers' attention can be systematically directed toward cost-saving of energy-efficient appliances and become more salient on hot/cold days19. Although both mechanisms imply an increase in energy-saving product purchase with temperature deviation, the increase is due to projection bias when the weather is hot/cold in absolute values while due to salience when the weather is hotter/colder than a benchmark defined using recent weather9. In this sense, the consumers are prone to the Energy Star products either on a hotter or colder day at least partially because of salience as the coefficients of CDDs and HDDs remain stable. Provided that the Energy Star air conditioners are of higher prices on average (Supplementary Table 1), the two mechanisms are likely to enlarge the value of consumers on the operational cost rather than the capital cost of durable goods. To date, evidence is mixed on whether the consumers are forward-looking or myopic in durable good purchases7,8, yet our findings suggest that short-run weather changes may add to the rationality of consumers.
+
+As the reference temperature adopted in the analysis (20–22 °C for intervals and 70 °F for CDDs and HDDs) is slightly higher than what is used in the previous research22 (16–18 °C for intervals and 65 °F for CDDs and HDDs), we switch to these reference interval/threshold to test whether our key findings still hold. The results shown in Supplementary Table 4 indicate similar statistical significance and magnitudes.
+
+Since temperature deviation as well as meteorological indicators other than the relative humidity may also have a non-linear effect, we introduce the quadratic terms of each weather indicator and rerun the regression. As shown in Supplementary Table 5, the effect of temperature deviation from 21 °C by and large stay linear as in the main analysis, although the probability of Energy Star transactions first increases and then decreases when the temperature drops in the full sample, aligning with Fig. 1 that indicates a potential shift to other heating measures when the temperature becomes lower than around 9.5 °C. The introduction of the quadratic terms of other meteorological indicators does not change these results.
+
+In case our results are sensitive to the setting of standard error clustering (store level), we test different clustering levels available in the dataset including county, the first 3 digits of the zip code zone, and the Designated Market Areas (defined by Nielsen to divide the country into more than 200 regions in which consumers are faced with same options of major media and thus the similar information flows from advertisement). The significance of CDDs and HDDs remain with a p-value smaller than 0.001 in all the tests (Supplementary Table 6).
+
+In case our results are sensitive to the setting of fixed effects, we switch to alternative combinations of fixed effects and rerun the major analysis on CDDs and HDDs. As shown in Supplementary Table 7, the coefficients of both terms remain significant with a similar magnitude, indicating the robustness of our results.
+
+It is possible that the weather affects the sales of air conditioners via the change of price, e.g. promoting Energy Star air conditioners with larger discounts compared with non-Energy Star products as CDDs/HDDs increase. We test this possibility by interacting the dummy of Energy Star in the transaction with the meteorological variables and run a regression of these variables on the transaction price (in log form). As shown in Supplementary Table 8, the Energy Star products are of a lower price when the weather is either hotter or colder in the full sample, but the significance turns to the opposite sign for CDDs after the exclusion of the price outliers. Although it is hard to reach a meaningful conclusion based on the regression results, we have controlled for the price with a weekly variation in the main regression so that the effect of price fluctuation on the purchase decision is controlled and would not threaten our key findings.
+
+To testify whether the statistical significance only indicates a spurious correlation, we conduct a falsification test replacing the air conditioners with telephones. Short-run weather should not impact the sales of Energy Star products that are not sensitive to weather changes. As the usage of a telephone is hardly affected by temperature, the coefficients of temperature intervals/CDDs/HDDs should remain insignificant. The results of the test are presented in Supplementary Fig. 2, Columns 5, and 6 in Supplementary Table 2, as well as Supplementary Table 9, where the indicators of temperature are both rarely statistically significant and of small magnitude, indicating that our estimation of air conditioners is less likely to be affected by unobserved confounders.
+
+Heterogeneous effects of temperature
+
+The effect of weather can vary given the individuals' heterogeneous preferences when predicting the future utility. Energy Star products can be further merited where the cooling and heating are more costly due to larger energy usage or a higher electricity price. We explore the effect of average county-level annual CDDs and HDDs, as well as the mean state-level electricity price (all during the study period of 2006–2019), on the Energy Star air conditioner purchase decisions. We matched the weather and price data with the air conditioner purchase sample and examine the coefficients of CDDs/HDDs by running regressions on tertile groups. Results show that individuals are more affected in states with higher average electricity prices (Fig. 3a, and Column 1, Supplementary Table 10). They also tend to have a stronger response with fewer background CDDs in the previous years (Fig. 3b, and Column 2, Supplementary Table 10). The HDDs, however, show a non-monotonic effect on the extent of response. The response to temperature first rises and then declines as the background HDDs increase (Fig. 3c, and Column 3, Supplementary Table 10). This may imply the existence of salience as individuals are more sensitive to temperature change when the background temperature is milder so that the importance of energy saving starts to emerge. Another possible reason is that in a more drastic climate, consumers tend to resort to other cooling/heating appliances rather than window air conditioners such as central cooling/heating systems, heat pump, etc.
+
+Socio-economic characteristics may also influence the Energy Star product purchase response to temperature changes. Since the consumer characteristics are not available at the transaction level, we use the county-level median income, the proportion of the population over 25 with an education degree higher or equal to a bachelor's, and the proportion of White people from the 5-Year American Community Survey from the U.S. Census as a proxy portrait of consumers. We find that while the response tends to increase with income and educational attainment (Fig. 3d–g), the difference is not statistically significant for the latter (Column 2, Supplementary Table 11). The proportion of White people does not affect the level of response (Column 3, Supplementary Table 11). Higher age is related to a larger response (Column 3, Supplementary Table 11), possibly because elder individuals are more sensitive to the temperature or the positive correlation between age and income.
+
+Housing characteristics may differ in the response as well. We examined the effect of the median number of rooms in housing units, the ratio of owners to renters, and the percentage of electricity as the heating fuel (Fig. 3h–j). We find that the rooms of housing units do not significantly affect the level of response (Column 1, Supplementary Table 12), despite that the central heating system may benefit more housing units with more rooms and discourage the purchase of window air conditioners. Counties with more owners have a larger response to CDDs but a slightly smaller response to HDDs (Column 2, Supplementary Table 12), likely implying the presence of principal-agent issues3. A higher proportion of housing units using electricity as heating fuel leads to a smaller response (Column 3, Supplementary Table 12), indicating the adoption of central temperature control systems.
+
+We also investigated how attitudes towards climate change could make a difference. The metrics are retrieved from a previous study26 in terms of scores ranging from 0 to 100 reflecting what extent individuals in each county believe climate change happening, worrying about climate change, as well as supporting regulation of CO2 as a pollutant in 2013. In addition, we also obtain the proportion of support for the Democratic Parity in the county presidential election during 2000–202027. A stronger attitude towards actions of climate change is shown to be related to a larger response (Fig. 3k–p), with the difference being statistically significant for the belief of climate change harming the US, worrying about climate change, supporting regulation of CO2, and supporting the Democratic Party (Supplementary Table 13).
+
+Discussion
+
+Our results demonstrate that deviating from the comfort temperature range significantly increases Energy Star product purchases relative to non-efficient ones. We show that significant adoption responding to climate changes exists since consumers alter energy-efficient appliance purchases when the temperature fluctuates. Such adoption may mitigate the negative impact of climate change as energy-efficient appliances contribute less to carbon emissions. Provided that the annual average air conditioner shipped in the US during 2006–2019 is approximate 4.44 million28, our estimations imply that Energy Star conditioner purchases will increase by 17,760 and 8880 with 1 °C increase and decrease from 21 °C, respectively, as a replacement of current transactions. An Energy Star air conditioner could use 10% less energy and help to save an averagely $75 per unit of air conditioner29 accounting for ~28.3% of the home energy expenditures on air conditioning in the United States in 201530 which could possibly be even higher provided the trend of future climate change. In this way, 1 °C increase and decrease from 21 °C would help to save electricity use by 292.4 and 146.2 billion Btu (60,730 and 30,365 tons of CO2e, provided that the air conditioning accounts for 731 trillion Btu of the household energy consumption in 201530) compared with the status quo of energy consumption from air conditioners in a counterfactual situation of constant climate, respectively, as a back-of-envelope estimation. Despite that the magnitude is not as large as the production-side mitigation techniques, such effects enlighten the opportunities for low-cost nudging strategies to enlarge the perception of and sensitivity to weather in consumer decisions. It would also lead to a reduction of total energy expenditure by 35.46 and 17.73 million dollars (0.13% and 0.06% of the annual total energy expenditure on air conditioning) at the national level compared to the scenario when we assume the temperature would not impact the probability of purchasing an energy star certified air conditioner, respectively. This benefit may be partially canceled out if the temperature change also encourages new purchases of Energy Star products among those who would have lived without air conditioning in a constant climate. Quantitative estimation of the magnitude of this effect is not available given the limitation of our data. Nevertheless, it could be small provided that the penetration rate of air conditioning has hit 88% in 202030.
+
+Given the considerable reduction of energy bills, making use of the effect of weather to encourage the purchase of an energy-efficient air conditioner would help relieve energy poverty and further reduce the adverse health impact due to extreme heat by adding to the affordability of energy among the poor population. Our tests of heterogeneous effects show that consumers demonstrate a higher possibility of a shift to Energy Star products when they are faced with higher electricity prices or fewer cooling degree days in the previous years; similar is the case when they have higher income, higher educational levels, or stronger concern of the climate change issues and support to responsive actions. In this way, nudging strategies combining the effect of weather should be developed in adaption to the characteristics of this population, while more research is required on how the population of low-socio-economic status could be further encouraged.
+
+Several limitations should be noted. This study is conducted based on weekly transactions with the meteorological records aggregated and thus may lose daily fluctuation of weather that impacts the decision of purchase. Moreover, although the Nielsen data covers the majority of in-store retailing sales in the country, the data is not exclusive and we do not have the complete air conditioner transaction records (e.g. the online purchase records). This is unlikely to threaten the key conclusions of our research unless the estimated effect is corrected with the spatial or temporal pattern of the data availability, which is implausible. However, such partial exclusion makes it difficult to provide estimates on the increased purchases at a more aggregated (e.g., county) level, which matters in quantifying the total electricity saved. Moreover, the retailer scanner data only record the sales at the store level but does not enable the identification of consumer types. As commercial entities can make their purchase decision differently compared to private households, it is critical to discern the effect of short-run weather on each for more targeted policy implications. We leave these for future research that draws on more temporally refined data and/or records covering more complete channels of sales.
+
+This relationship deserves both attention from academic researchers and policymakers. Previous research on the energy efficiency gap mostly leverages nudges and other types of economic incentives to increase the adoption of energy-efficient products3,31. Our results open many possibilities to incorporate temperature fluctuations in designing nudge or other incentive schemes as consumers are more likely to pay attention to Energy Star products under certain circumstances, which could significantly increase the effectiveness of current nudge or incentive programs. Similarly, businesses can incorporate temperature fluctuation to develop weather-based marketing strategies to better promote energy-efficient products32, particularly targeting the population identified as potentially more responsive in our tests of heterogeneous effects. Furthermore, policymakers shall integrate the consideration of consumer behavior when estimating the loss of climate change while exploring the opportunities of behavior change as a low-hanging fruit of GHG mitigation. Given that the heat exposure will be continuously increasing not only in the United States but also at the global level33, such demand-end strategies can play a critical role in leapfrogging over the intensive energy consumption towards higher adoption of energy efficiency products, particularly where the demand of air conditioning will be rapidly increasing such as the BRIC countries34.
+
+Methods
+
+Data
+
+We use transaction-level air conditioner purchase data from the Nielsen Retail Scanner Dataset. This dataset contains weekly pricing and volume of products in various categories sold from ~30,000–50,000 (depending on the year) participating grocery, drug, mass merchandiser, and other stores in all US markets. We extracted around 1,900,000 purchase records of air conditioners in more than 13,600 stores from approximately 2100 counties in 48 states from 2006 to 2019. We then identified the models with Energy Star labeling by conducting an online search of the product information of more than 200 models that emerged in the dataset.
+
+The geographical identifier of the stores is available in the Retail Scanner Dataset at the county level, enabling us to link it with the ground-station level meteorological records from Global Surface Summary of the Day (GSOD)20. Each store is matched with all the climate stations within a 100 km buffer of the county where it is located in. As GSOD provides meteorological data at the daily level, we calculate the weekly average of all the matched stations. The meteorological data in the previous week and used for matching and regression analysis since contemporaneous meteorological records may contain information on the weather ahead of the early days of the present week, and it also takes time for consumers to take into consideration purchasing a durable good such as air conditioner in response to the ambient temperature.
+
+Empirical strategy
+
+We conduct transaction-level regression analysis to investigate if the weather factors affect the purchase of air conditioners labeled with Energy Star. Following a previous study that conducts the regression of weather indicators on the dummy variable of transaction outcomes9, we construct the specification as
+
+where \(I({{{\mathrm {ES}}}}_{{irt}})\) is a dummy denoting whether the \(i\)th transaction in \(r\)th county on week \(t\) is Energy Star-certified. \(\mathop{\sum}\limits_{j}{\beta }_{1j}f({{{\mathrm {temp}}}}_{{rt}})\) are a set of bins indicating whether the weekly average temperature in \(r\)th county on week \(t\) falls into a specific interval. After testing different settings of default groups, we found that the probability of purchasing Energy Star air conditioners increases as temperature deviates from 20 to 22 °C, which is the default group in the final regression. \({{{\mathrm {price}}}}_{{irt}}\) is the price of the transaction. The vector \({{{{{{\boldsymbol{W}}}}}}}_{{rt}}\) contains other meteorological variables as controls including precipitation, wind speed, and relative humidity and its square. Literature has indicated that heat stress affects human behavior not only via temperature but also via humidity in that a relative humidity that is too high or too low would add to thermal uncomfort21,35. We also include a series of fixed effects, including the county*week-of-year fixed effect \({\mu }_{{rw}}\), and the state*year*month fixed effect \({\gamma }_{{smT}}\). The combination of these fixed effects captures the confounding effects of heterogeneous seasonality and socio-economic dynamics (such as electricity price) at the county/state level. Specifically, the geographic distribution of Energy Star products may be different from the non-Energy Star products as a result of the weather in the long run. If this holds, the effect of weather can be attributed to the accessibility of the Energy Star products in particular stores instead of the psychological mechanisms of the consumers. The two sets of fixed effects included in the model capture such differences across counties and over time in the long run, and thus enable us to isolate the effect of the short-run weather on consumer decisions. The error term is \({\varepsilon }_{{irt}}\). As each transaction may contain more than 1 air conditioner, we weight the regression using the units of sales in each transaction.
+
+The key variable of interest is temperature as we assume that deviation from thermal comfort would increase the significance of temperature in consumer choices and make the Energy Star models preferable due to potential energy cost saving in the future. We expect \({\beta }_{1j}\) to be significant if the temperature affects the valuation of energy efficiency. Concerning the choice of model, a Probit or Logit model would be ideal for a dummy dependent variable such as in our case. However, rarely do such models converge after including the long list of fixed effects which are also essential in controlling for unobservable against possible confounding effects. Therefore, we estimate the model based on the generalized least square (GLS) method as a compromise following the previous studies that investigate the effect of weather on purchase decisions with a similar form of data9,10 using the reghdfe command in Stata. In order to facilitate the tests of heterogeneous effects, we also conduct the same regression replacing \(\mathop{\sum}\limits_{j}{\beta }_{1j}f\left({{{\mathrm {temp}}}}_{{rt}}\right)\) with the aggregated cooling degree days (CDDs) and heating degree days (HDDs) of the week. When testing the heterogeneous effects, we interact the background CDDs/HDDs, state-level electricity price, and other variables of interest with both the summed CDDs and HDDs of the week as well as other meteorological indicators. The descriptive statistics of the variables adopted in the analysis can be found in Supplementary Table 1. The code and available datasets are included in the Github repository36.
+
+Reporting summary
+
+Further information on research design is available in the Nature Research Reporting Summary linked to this article.
+
+Data availability
+
+The GSOD data are accessed using GSODR package in R and can also be retrieved from  The Retail Scanner data is provided by Nielsen Company and restricted by non-disclosure terms of use but can be purchased from Nielsen. According to the official website at  accessing the data would first require a subscription contract between a researcher's institution and Chicago Booth. The metrics of climate attitude are available in the supplementary material of the study "Geographic variation in opinions on climate change at state and local scales in the USA"26. The annual state-level electricity price is obtained from the U.S. Energy Information Administration website at  The county-level socioeconomic and demographic characteristics are available in the American Community Survey from  The support of the democratic party in county presidential election returns of 2000–2020 comes from at  Source data are provided with this paper and also available from the github repository  ( Source data are provided with this paper.
+
+Code availability
+
+The major data processing and all the regression analysis are conducted in Stata 16.0. The download of GSOD data and figure production is conducted in R studio (based on R 4.0.2). All custom code is available from  (
+
+Change history
+
+07 December 2022
+
+A Correction to this paper has been published: 
+
+References
+
+Ritchie, H. & Roser, M. Energy. Our World in Data  (2020).
+
+Bouckaert, S. et al. Net Zero by 2050: A Roadmap for the Global Energy Sector.  (2021).
+
+Gillingham, K. & Palmer, K. Bridging the energy efficiency gap: policy insights from economic theory and empirical evidence. Rev. Environ. Econ. Policy 8, 18–38 (2014).
+
+Gerarden, T. D., Newell, R. G. & Stavins, R. N. Assessing the energy-efficiency gap. J. Econ. Lit. 55, 1486–1525 (2017).
+
+Allcott, H. & Wozny, N. Gasoline prices, fuel economy, and the energy paradox. Rev. Econ. Stat. 96, 779–795 (2014).
+
+Helfand, G. & Wolverton, A. Evaluating the Consumer Response to Fuel Economy: A Review of the Literature. Working Paper #09-04 (National Center for Environmental Economics, 2009).
+
+Sallee, J. M. Rational inattention and energy efficiency. J. Law Econ. 57, 781–820 (2014).
+
+Rapson, D. Durable goods and long-run electricity demand: evidence from air conditioner purchase behavior. J. Environ. Econ. Manag. 68, 141–160 (2014).
+
+Busse, M. R., Pope, D. G., Pope, J. C. & Silva-Risso, J. The psychological effect of weather on car purchases. Q. J. Econ. 130, 371–414 (2015).
+
+Liao, Y. Weather and the decision to go solar: evidence on costly cancellations. J. Assoc. Environ. Resour. Econ. 7, 1–33 (2020).
+
+Conlin, M., O'Donoghue, T. & Vogelsang, T. Projection bias in catalog orders. Am. Econ. Rev. 97, 1217–1249 (2007).
+
+Simonsohn, U. Weather to go to college. Econ. J. 120, 270–280 (2010).
+
+Chang, T. Y., Huang, W. & Wang, Y. Something in the air: pollution and the demand for health insurance. Rev. Econ. Stud. 85, 1609–1634 (2018).
+
+Qin, Y., Wu, J. & Yan, J. Negotiating housing deal on a polluted day: Consequences and possible explanations. J. Environ. Econ. Manag. 94, 161–187 (2019).
+
+He, J. & Zhang, B. Current air pollution and willingness to pay for better air quality: revisiting the temporal reliability of the contingent valuation method. Environ. Resour. Econ. 79, 135–168 (2021).
+
+Hu, Z. Salience and households' flood insurance decisions. Available at SSRN 3759016 (2020).
+
+Loewenstein, G., O'Donoghue, T. & Rabin, M. Projection bias in predicting future utility. Q. J. Econ. 118, 1209–1248 (2003).
+
+Chetty, R., Looney, A. & Kroft, K. Salience and taxation: Theory and evidence. Am. Econ. Rev. 99, 1145–1177 (2009).
+
+Bordalo, P., Gennaioli, N. & Shleifer, A. Salience and consumer choice. J. Political Econ. 121, 803–843 (2013).
+
+National Climate Data Center. Global Surface Summary of the Day (National Climate Data Center, 2021).
+
+Obradovich, N. & Fowler, J. H. Climate change may alter human physical activity patterns. Nat. Hum. Behav. 1, 1–7 (2017).
+
+Albouy, D., Graf, W., Kellogg, R. & Wolff, H. Climate amenities, climate change, and American quality of life. J. Assoc. Environ. Resour. Econ. 3, 205–246 (2016).
+
+Deryugina, T., Heutel, G., Miller, N. H., Molitor, D. & Reif, J. The mortality and medical costs of air pollution: evidence from changes in wind direction. Am. Econ. Rev. 109, 4178–4219 (2019).
+
+Li, Y., Johnson, E. J. & Zaval, L. Local warming: Daily temperature change influences belief in global warming. Psychol. Sci. 22, 454–459 (2011).
+
+Hornsey, M. J., Harris, E. A., Bain, P. G. & Fielding, K. S. Meta-analyses of the determinants and outcomes of belief in climate change. Nature climate change 6, 622–626 (2016).
+
+Howe, P. D., Mildenberger, M., Marlon, J. R. & Leiserowitz, A. Geographic variation in opinions on climate change at state and local scales in the USA. Nat. Clim. change 5, 596–603 (2015).
+
+Curiel, J. A. County Presidential Election Returns 2000–2020  (2018).
+
+See, A. V. Air Conditioners Shipments in the U.S. from 2001 to 2020  (2022).
+
+U.S. Environmental Protection Agency & U.S. Department of Energy Why ENERGY STAR?,  (2022).
+
+U.S. Energy Information Administration. Residential Energy Consumption Survey,  (2005–2020). (2022).
+
+Newell, R. G. & Siikamäki, J. Nudging energy efficiency behavior: the role of information labels. J. Assoc. Environ. Resour. Econ. 1, 555–598 (2014).
+
+Tonkova, E. Specific applications of weather-based marketing. J. Emerg. Trends Mark. Manag. 1, 204–209 (2017).
+
+Biardeau, L. T., Davis, L. W., Gertler, P. & Wolfram, C. Heat exposure and global air conditioning. Nat. Sustain. 3, 25–28 (2020).
+
+Birol, F. The Future of Cooling: Opportunities for Energy-efficient Air Conditioning (International Energy Agency, 2018).
+
+Coffel, E. D., Horton, R. M. & De Sherbinin, A. Temperature and humidity based projections of a rapid rise in global heat stress exposure during the 21st century. Environ. Res. Lett. 13, 014001 (2017).
+
+Pan He, P. L., Yueming (Lucy) Qiu & Liu, L. Code and Data for the Paper "The Weather Affects Air Conditioner Purchases to Fill the Energy Efficiency Gap"  (2022).
+
+Acknowledgements
+
+P.H. acknowledges support from the National Natural Science Foundation of China under Young Scholar Program Grant #71904098, this is a Cardiff EARTH CRediT Contribution 3. P.L. acknowledges support from the U.S. Department of Agriculture (USDA) National Institute of Food and Agriculture, Hatch Regional project accession number 1014661. Y.L.Q. acknowledges support from National Science Foundation Award # 1757329.
+
+Author information
+
+Authors and Affiliations
+
+Contributions
+
+P.H., Y.Q., and P.L. designed the study. P.L. and L.L. processed the data. P.H. performed the analysis and drew the figures. P.H., Y.Q., and P.L. participated in discussing the results and contributed to writing the manuscript.
+
+Corresponding authors
+
+Ethics declarations
+
+Competing interests
+
+The authors declare no competing interests.
+
+Peer review
+
+Peer review information
+
+Nature Communications thanks Jianglong Li and the other anonymous reviewer(s) for their contribution to the peer review of this work. Peer review reports are available.
+
+Additional information
+
+Publisher's note Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
+
+Supplementary information
+
+Source data
+
+Rights and permissions
+
+Open Access This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons license, and indicate if changes were made. The images or other third party material in this article are included in the article's Creative Commons license, unless indicated otherwise in a credit line to the material. If material is not included in the article's Creative Commons license and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this license, visit 
+
+About this article
+
+Cite this article
+
+He, P., Liu, P., Qiu, Y.(. et al. The weather affects air conditioner purchases to fill the energy efficiency gap. Nat Commun 13, 5772 (2022). 
+
+Received:
+
+Accepted:
+
+Published:
+
+DOI: 
+
+This article is cited by
+
+-
+
+Urban food delivery services as extreme heat adaptation
+
+Nature Cities (2025)
+
+-
+
+The impact mechanisms of climate change on the transition to residents' green lifestyles
+
+Environment, Development and Sustainability (2025)
+
+-
+
+Estimating the effects of climate change on home meal replacement consumption in South Korea
+
+Regional Environmental Change (2025)
+
+-
+
+What is the role of environmental pollution in commercial health insurance? Evidence from quasi-natural experiments of low-carbon city policy in China
+
+Environment, Development and Sustainability (2024)
+
+-
+
+Energy flexibility and resilience analysis of demand-side energy efficiency measures within existing residential houses during cold wave event
+
+Building Simulation (2024)

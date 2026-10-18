@@ -1,0 +1,365 @@
+---
+title: The psycho-social impact of video games on K12 Spanish students
+date: 2022-10-22
+---
+Abstract
+
+This research aims to study the psycho-social impact of video games on K12 students. For this, a probabilistic topic modelling analysis method based on text mining approach has been performed. This process is based on nodes' connectivity and it has been developed through K Means approach; by launching the Jenks-Breaks algorithm. The sex differences are calculated according to a nonlinear dynamics approach based on Hurst exponent and multifractal function and the influence of time with the application of the Sobel test. The results show which are the most used video games by K12 and their psycho-social impact on students based on four categories: (1) boredom and sadness, (2) happiness and socialization, (3) immersion, and (4) families' conflicts. There are significant differences between boys and girls depending on the games they use, a factor that increases when playing more than two hours a day. For boys, games like FIFA and Fortnite produce higher levels of immersion and family conflict, while for girls, games are perceived as sources of greater happiness and a means to reinforce friendship and camaraderie, particularly with games like Brawl Stars, Rocket League, and PKXD.
+
+Similar content being viewed by others
+
+Explore related subjects
+
+Discover the latest articles and news from researchers in related subjects, suggested using machine learning.Avoid common mistakes on your manuscript.
+
+1 Introduction
+
+The use of video games and digital games by minors is a topic that generates controversy both within and outside the educational sphere. It is an undeniable reality that today's students frequently use digital devices and consoles primarily for gaming or socializing through social networks or microblogging applications. It is important to acknowledge that this is a sensitive issue involving numerous commercial interests, especially in the current era, where traditional games are joined by eSports, featuring staggering economic figures. For instance, EPIC Games, the owner of Fortnite, earns more than four million dollars daily through microtransactions, approximately 3,500 dollars per minute, and about 57 dollars per second. Other games like Roblox generate over 5.3 million euros per day, compared to 4.9 million from Free Fire and more than 4.4 million from Pokémon GO. Therefore, the use of video games is a matter of concern for families and educators due to its direct impact on students' academic performance and its significant influence on a fundamental component of child development: psycho-emotional well-being. In this research, we analyze the influence of video game usage on the psycho-emotional component of primary education students, evaluating potential differences based on the type of game, gender and usage time.
+
+2 The influence of video games on the psycho-emotional and social components of children
+
+Scientific investigations utilizing brain imaging techniques have demonstrated that the stimulation of the brain via screens and interactive games is comparably dopaminergic—eliciting dopamine release—as activities such as sexual intercourse, gambling, and the consumption of addictive substances (Weinstein & Lejoyeux, 2015). This stimulation floods the brain's pleasure centers with a multitude of stimuli (Brunborg et al., 2013; Griffiths, 2010; Rehbein et al., 2010). Numerous studies provide evidence of the positive effects of video game use among children, yet there is also a substantial body of research addressing the negative influence on various psycho-emotional and social elements (Boers et al., 2019; Lissak, 2018). First, we will review the aspects that have negative influences on the psycho-emotional and social domains of students, followed by an examination of studies that highlight positive aspects.
+
+2.1 Negative Influence of Video Games on the Psycho-emotional Well-being of Children
+
+Studies have demonstrated that one of the primary concerns of educators and families regarding the use of video games is their impact on poor academic performance and potential psychosocial and emotional problems (Brunborg et al., 2013; Gentile, 2009; Yılmaz & Karaoğlan-Yılmaz, 2018). Several studies indicate potentially harmful effects of video games in various psycho-emotional and physical domains. These concerns include the effect of content related to sex and violence (Benrazavi et al., 2015); video game addiction (Kuss & Griffiths, 2012a, 2012b; Weinstein & Lejoyeux, 2015); and the possibility of developing pathologies such as increased aggression and anxiety (Chumbley & Griffiths, 2006). Additionally, Jansz and Martens (2005) showed the omnipresence of violence in video games and the tendency toward social alienation resulting from recurrent video game use. Studies such as Griffiths (2010) have shown that frequent video game use can compromise the ability to acquire social skills, with frequent players exhibiting more social anxiety than infrequent players. Consequently, the phenomenon of video game addiction has been formally recognized in prominent diagnostic systems. Notably, the World Health Organization (WHO) has incorporated "gaming disorder" as a disease. The compulsion to engage in video gaming activates brain regions similar to those involved in drug addiction and pathological gambling, thereby influencing social conduct (Weinstein et al., 2017). Violent video games have been shown to elevate variables associated with aggression and diminish prosocial behaviors, including empathy and concern for others, as well as actions that are intended to assist or benefit others (Heiden et al., 2019). The investigation conducted by Iannace et al. (2020) confirmed, through the use of positron emission tomography, that high levels of striatal dopamine release occur during video game activity. This dopamine surge induces a pleasurable sensation, which in turn activates patterns of desire and excitement in children and adolescents during gameplay.
+
+Research has firmly established a causal connection between the use of violent video game and a temporary escalation in aggressive and violent behaviors (Gallardo Perez et al., 2024; Lemmens et al., 2011). Additionally, exposure to such content has been correlated with a decrease in prosocial behaviors and empathy (Anderson et al., 2010), as well as diminished inhibitory control (Palaus et al., 2017). Within this framework, an analysis of the impacts of video game usage on eleven-year-old children over a one-year period revealed that such screen time could forecast an escalation in violent behavior (Willoughby et al., 2012). The scientific literature has explored the correlation between exposure to violent games and the manifestation of aggressive behaviors in users. Cross-sectional research consistently reveals a positive correlation between regular exposure to violent video games and real-world aggressive behavior (Krahé & Möller, 2004). Long-term studies suggest that consistent involvement with violent video games forecasts future aggression, even when initial levels of aggressiveness are taken into consideration (Anderson et al., 2008). Experimental studies have additionally demonstrated the adverse impacts of violent video game exposure on aggression and associated cognitive processes (Gabbiadini & Riva, 2018). In this regard, various meta-analyses have demonstrated a direct relationship between users of violent video games and the presence of aggressive thoughts and behaviors (Anderson et al., 2010; Greitemeyer & Mügge, 2014).
+
+Another significant issue concerns depression, an escalating public health challenge disproportionately impacting youth. Research has associated prolonged screen exposure with elevated levels of depression and suicidal inclinations among adolescents (Maras et al., 2015). Liu et al. (2018) identified a non-linear association showing depressive symptoms among boys aged 5 to 18 who spent more than 2 h per day in front of a screen. Additionally, high school students who restrict their sleep due to nighttime screen use may exhibit depressive symptoms and suicidal ideation (Lemola et al., 2015).
+
+A third issue pertains to the impact of video games on academic performance. While moderate video game use appears to have minimal to no adverse psychosocial effects, problematic use is limited to a minority, emerging primarily from intensive and excessive gaming (Kuss & Griffiths, 2012b). In this context, the study by Yılmaz et al. (2018) offers a novel perspective by examining the effects of intensive gaming on a few students within a classroom from both teacher and student viewpoints. This qualitative research, based on interviews and focus groups, identified four major themes regarding the influence of intensive gamers: poor academic performance, communication difficulties, classroom disruptions, and selective social interactions. Both peers and teachers observed that the most frequent gamers tend to exhibit poor academic performance. These findings align with previous research that illustrates a negative correlation between extensive gaming and academic achievement (Hastings et al., 2009; Skoric et al., 2009). Additional research has shown that intensive video game use correlates with lower academic success and higher rates of school absenteeism (Rehbein et al., 2010). Griffiths (2010) also discussed the educational potential of video games, noting that they can be advantageous for teaching if educators carefully assess the specific benefits when integrating games into educational settings. Moreover, studies have indicated that educational video games can boost student motivation in learning subjects, albeit these investigations centered on moderate rather than excessive video game usage (Granic et al., 2014).
+
+2.2 Positive influence of video games on children's psychosocial well-being
+
+Among the favorable aspects, multiple studies have indicated that online games can function as a constructive platform for social interaction, enabling players to establish significant friendship (Cole & Griffiths, 2007; Yee, 2006). These social interactions can enrich relationships both within virtual environments and in real-world settings. Studies have demonstrated that social connections established through online gaming can facilitate in-person interactions (Cole & Griffiths, 2007). Additionally, Griffiths (2010) emphasized the educational potential of video games, suggesting that they can be advantageous for teaching if educators carefully evaluate the specific benefits games may offer in an educational setting. Moreover, educational video games have been found to boost student motivation toward learning subjects, though these studies focused on moderate rather than excessive gaming (Marín-Díaz et al., 2019).
+
+The research conducted by Halbrook et al. (2019) indicates that individuals who engage in moderate video game play demonstrate fewer psychological symptoms compared to those who play excessively or abstain entirely (Jones et al., 2014). For instance, Granic et al. (2014) showed that video game use can also have positive aspects in the motivational, emotional, social, and cognitive domains. Greitemeyer and Mügge (2014) aimed for improvements in users' social performance, while Jones et al. (2014) demonstrated it can have positive effects on mental well-being, and Pallavicini et al. (2018) explored the effects of games on overall user well-being. Studies have demonstrated that video games incorporating social elements can enhance psychological health (Jin & Li, 2017), especially cooperative games that foster positive interactions, resulting in increased enjoyment and reduced aggression compared to competitive games (Ewoldsen et al., 2012; Vázquez-Cano et al., 2022). However, these benefits hinge on moderate engagement in cooperative games driven by social motivation rather than fixation, escapism, or achievement-driven objectives (Colder Carras et al., 2017).
+
+For example, Longman et al. (2009) illustrated that individuals who moderately engage in online role-playing games involving large numbers of players exhibited lower levels of psychopathological symptoms, including reduced depression, stress, and anxiety. Similarly, research involving school-aged children has indicated that prosocial video games are positively linked with skills in collaboration, sharing, and maintaining positive relationships beyond gaming contexts (Harrington & O'Connell, 2016).
+
+It is crucial to underscore that the influence of video games on well-being depends significantly on variables such as social interactions, violence, academic performance and the motivations underlying gameplay (Vázquez-Cano et al., 2023a, 2023b). Halbrook et al. (2019) have illustrated that video games not only yield positive effects but also that each genre of game exerts distinct influences that must be examined as multifaceted phenomena rather than singular entities.
+
+Furthermore, there is an increasing tendency among educators who perceive video games as potential instruments for improving education and establishing genuine learning environments. Qualitative researchers argue that gaming experiences can provide immersive scenarios that parallel real-life situations, facilitating the acquisition of specific content knowledge. Ortiz de Gortari et al. (2015) coined the term "Game Transfer Phenomena" (GTP) to describe how gamers associate elements from games with real-life situations, influencing thoughts, sensations, and actions applicable in personal, academic, or professional domains. This phenomenon: "Tetris Effect" extends to expand communicative competence as well. Ortiz de Gortari et al. (2011) observed that gamers often use video games as a medium for social interaction, which enhances language proficiency. Furthermore, Rosyati et al. (2020) demonstrated that video game play can enhance cognitive abilities in children.
+
+3 Method
+
+A probabilistic topic modelling analysis method based on text mining approach has been performed in order to analyze the influence of video games on psycho-social development of students in primary education (Ausloos, 2012). To do this, firstly, the Likert scale scores obtained in the "psychoemotional" and "social" dimension of the questionnaire were recoded into semantic units (n = 1 /1 Likert scale, and so on) and, secondly, the games identified by the students on the the questionnaire are recoded in numbers depending on the appearance per unit in the response of each student (n = 242). This process involves generating a "frequency time series" (FTS) and constructing a time series based on the amplitude l(t), which generates a "length time series" (LTS). The length time series size corresponds to the word count, whereas the frequency time series size is determined by the count of unique words. This method focuses on identifying recurring themes within text by detecting clusters of co-occurring words (Feng et al., 2017). To facilitate this analysis, we utilized the "InfraNodus" software, employing the Louvain community detection algorithm (Blondel et al., 2008).
+
+Additionally, the pairwise comparison method was employed to focus on summarizing shared or unique topics among students' responses (Zhai et al., 2004) through the following formula:
+
+For each index I ∈ {1... |DC|} represents topics identified using latent Dirichlet allocation (LDA) and a pairwise distance matrix, we calculated the tf-idf of bigrams within the principal topic clusters to assess the impact of video games on students' psychoemotional and social dimensions.
+
+Additionally, we conducted an analysis of sex-based differences using frequency time series. The primary objective was to investigate correlations between fluctuations, guided by the principles of linear response theory (Kubo, 1966). This involved computing the Hurst exponent h(q) and the corresponding f(α) function to characterize the responses of students according to sex. Finally, we applied the Sobel test with z-value calculated as: a*b/SQRT(b2*sa2 + a2*sb2) (MacKinnon et al., 1995) to assess whether including a mediator variable ("Time: More than two hours a day") in regression analysis significantly diminishes the effect of the independent variable ("Use of Video Games") on the dependent variable ("Students' Psycho-social impact"). Prior to these analyses, we confirmed that the data met standard statistical assumptions, including acceptable levels of skewness, kurtosis, and multivariate normality using the Kolmogorov–Smirnov test.
+
+3.1 Participants
+
+The sample consisted of 242 Spanish students with a mean age of 9.47 years and a standard deviation of 2.20 years. The distribution of the sample was as follows: 62% were girls (n = 150) and 38% were boys (n = 92). Regarding grade levels, 19.42% were in Year 1 of ESO (compulsory secondary education), 25.21% were in Years 1 and 2 of primary school, 27.27% were in Years 3 and 4 of primary school, and 28.10% were in Years 5 and 6 of primary school. To ensure the adequacy of the sample size, it was calculated based on a mean effect size of 0.4 for the comparison of means using a contrast test in the presence of non-normality (see Fig. 1 and Table 1).
+
+3.2 Instrument and variables
+
+A questionnaire was custom-developed for this study, drawing upon relevant scientific literature and tailored to the age range of the students (aged 6–12). The questionnaire was created using the Quizz gaming app ( and distributed via email to schools and their respective School Parent Associations. Some schools opted to administer the questionnaire on paper (n = 89). Importantly, the questionnaire was always distributed to parents or legal guardians, never directly to the students. It comprised 32 items organized into seven macrovariables, with analysis focusing on four dimensions: (1) sociodemographic variables, (2) psycho-emotional variables, (3) social variables, and (4) open-ended questions regarding the most frequently played video games. The selected items were adapted from various sources as detailed in Table 2.
+
+The questionnaire was accompanied by a video detailing the safety and ethical procedures implemented in the survey to safeguard minors. This video was intended for viewing by students, parents, and legal guardians. Additionally, the questionnaire included a request for informed consent (Fig. 2).
+
+The questionnaire was structured using a gamified format, where each response was complemented by a game-like interaction or visuals relevant to the digital world suitable for the age group of the surveyed students (see Fig. 3). Quantitative questions were answered using a Likert scale ranging from "Strongly Agree" to "Strongly Disagree."
+
+4 Results
+
+Firstly, the questionnaire's reliability was measured using the Bartlett's test of sphericity and the KMO measure of sampling adequacy (Table 3).
+
+The Bartlett test for significance (p < 0.05) demonstrated that our matrix significantly differed from the unity matrix at a 95% confidence level, thereby indicating significant correlations among the variables and suggesting the presence of latent factors that explain them. The Kaiser–Meyer–Olkin (KMO) test yielded a value close to 1 (0.865), indicating that the partial correlations among our variables were low.
+
+The open-ended responses were analyzed to establish connections between two dimensions: (1) type of games and their psycho-emotional influence on the student; (2) type of games and their influence on the social dimension of the student. For this purpose, we have calculated the mapping degree of frequency, betweenness and diversity of games used by primary students according to their frequence in questionnaire responses filtered by age and sex (Table 4). Betweenness centrality measures how often a node lies on the shortest path between any two randomly chosen nodes within a network. This metric is considered superior for assessing influence as it considers the entire network structure rather than solely focusing on the local connections of the node itself.
+
+As we can see in Table 4, the highest games' betweenness was associated to the following games: "FIFA", "PKXD", "Fortnite", "Rocket League", "Mario Kart", "Animal crossing", "Brawl stars" and "Just dance". Then, we have implemented data clusterization in order to cut off the top n most influential nodes related to the influence of video games on the students' psycho-social dimension. This process is based on nodes' connectivity and it has been developed through K Means approach; by launching the Jenks-Breaks algorithm providing it with the set of betweenness centrality values plus the number of students groups according to sex and age. Based on this approach we have obtained a weighted network according to the application of the following formula (Newman, 2004).
+
+where Aij denotes the weight of the edge between nodes i and j, ki = ∑j Aij represents the sum of weights of edges connected to vertex i, ci indicates the community assignment of vertex i, the δ function δ(u, v) equals 1 if u = v and 0 otherwise and m = 1 \(\frac{1}{2}\sum ij\) Aij.
+
+We obtain two graphs (Figs. 4 and 5); the first graph shows the network where the central nodes and the relationships established with the emotional and social dimensions can be visualized. In the second graph, the main nodes are organized alphabetically, and the weight of each game and the relationships established between them can be visualized according to the different colors generated, associated with the main clusters.
+
+The network structure result was 0.67 which indicates a high modularity measured with Louvain's community detection algorithm (Blondel et al., 2008). Five main topics have been identified: (1) Fortnite_Family_annoyance; (2) Fortnite_happiness; (3) FIFA_sad_bored; (4) Zelda_immersion and (5) GTA_alone which represent an influence distribution of 67% and a density of 0.262 of all the students' perceptions (Table 5).
+
+The results of Fig. 6 show that 27% of the nodes are concentrated in four semantic dimensions that impact the psychoemotional and social sphere of primary education students when playing video games: (1) "happiness"; (2) "sad_bored"; (3) "immersion"; and (4) "annoyance".
+
+These semantic nodes undergo a propagation phase concentrated between 451 and 760, with influences ranging from -0.02 to 0.02. Additionally, to enhance our understanding of cluster dynamics, we conducted an analysis of bigrams associated with each cluster to delve deeper into the relationships between video games and their influence on students' psychoemotional and social development. In Table 6, we present the "tf-idf" values for the three most representative bigrams in each cluster, aiming to assess the impact of games on students' psychoemotional and social development.
+
+In Table 6, we can observe that the first cluster "Students' boredom and sadness" is formed by three bigrams in which three video games produced boredom and sadness when students stop playing them: (1) Just Dance (tf_idf 0.03561098); (2) Mario Kart (tf_idf 0.03156293) and (3) FIFA (tf_idf 0.03987134). The second cluster "Students' happiness and socialization" is formed by five bigrams in which five video games produced happiness and increase the sense of students' socialization when students are playing them: (1) Fortnite_happiness (tf_idf 0.04299841); (2) RocketLeague_happiness (tf_idf 0.03891300); (3) BrawlStars_friends (tf_idf 0.03244510); (4) PKXD_friends (tf_idf 0.03811138) and (5) Animal Crossing_friends (tf_idf 0.04388410). The third cluster "Students' immersion" is formed by two bigrams in which two video games produced high levels of immersion when students are playing them: (1) Fortnite (tf_idf 0.04195512) and (2) Zelda (tf_idf 0.04266179). Finally, the fourth cluster "Students and families' conflicts" is formed by two bigrams in which two video games produced family' conflicts and high levels of annoyance among kids and fathers and mothers: (1) Fornite (tf_idf 0.04432780) and (2) FIFA (tf_idf 0.04889318).
+
+Next, we compare the differences between sex based on the game identified in the graph (Table 7). To do this, we compare the frequency time series. If the fluctuation of each game is α ≥ 0.2, it is estimated that there is a large fluctuation markedly nonsymmetric with very high positive skewness (Ausloos, 2012; Schwarzer et al., 1990). If there is a marked fluctuation, it implies that the disparity between the responses according to the game and sex and/or age is large, and it cannot be established that the results are significant.
+
+According to results in Table 7, for boys the less fluctuation and significance is associated to the following video games and perceptions: (1) FIFA_sad_bored (α < 0.05); (2) Fortnite_happiness (α < 0.02); (3) Fortnite_immersion (α < 0.04); (4) Zelda_immersion (α < 0.12); (4) Fornite_Family_annoyance (α < 0.05); (5) FIFA_Family_annoyance (α < 0.04). For girls the less fluctuation and significance is associated to the following video games and perceptions: (1) BrawlStars_friends (α < 0.05); (2) RocketLeague_happiness (α < 0.03); (3) PKXD_friends (α < 0.06); (4) Zelda_immersion (α < 0.12); (4) Fornite_Family_annoyance (α < 0.05); (5) FIFA_Family_annoyance (α < 0.04).
+
+The most significant differences between sexes can be observed in Fig. 7. Above the red line, the difference is significant between sexes (Ausloos, 2012; Schwarzer et al., 1990).
+
+Regarding whether time could influence as a mediator in the psycho-social impact of K12 students, the unstandardized regression coefficient, standard error, unstandardized regression coefficient, and SE were calculated in SPSS, along with the part and partial correlations with a total R2 of 0.504. Subsequently, the type of mediation (Sobel z-value) was calculated (Preacher & Geoffrey, 2020; Sobel, 1982). The "Sobel z-value" = 7.724.632 /p = < 0.000001. The Unstandardized indirect effect (a*b 0,51,441/ se = 0,07111) and the Standardised Coefficients can be observed in Table 8.
+
+The results show that time when using video games is significant based on Sobel's z-score (Baron & Kenny, 1986). Figure 8 shows the direct effect is based on the beta for the "use of videogames" to "Psycho-social impact" relationship with MedV (Time "more than two hours a day" (0.246). The indirect effect was obtained by subtracting the direct effect (c`) from the total effect. Finally, the "Indirect to Total ratio" accounted for about 56% of the total effect (0.557).
+
+5 Discussion
+
+According to the results of this study, it can be observed that students are categorized into four groups based on psycho-emotional factors. The first group consists of video games that induced boredom and sadness when students stopped playing them: (1) Just Dance, (2) Mario Kart, and (3) FIFA. The second group comprises video games that generated happiness and enhanced the sense of socialization among students while playing them: (1) Fortnite, (2) RocketLeague, (3) BrawlStars, (4) PKXD, and (5) Animal Crossing. The third group includes video games that produced high levels of immersion: (1) Fortnite and (2) Zelda. Finally, the fourth group consists of video games that caused family conflicts and high levels of annoyance between children and their parents: (1) Fortnite and (2) FIFA.
+
+The impact of video game use among children and adolescents is a multifaceted topic that has garnered significant attention in the scientific community. There is currently a great diversity of studies that identify the use of video games as problematic for different psychosocial spheres of children and adolescents, and studies that, on the contrary, show positive aspects of the use of video games. In this sense, researchers have explored various dimensions of this impact, including emotional states like boredom and sadness, happiness and socialization, immersion, and family conflicts. We have found that games such as Just Dance, Mario Kart, and FIFA produce feelings of sadness and boredom once students stop playing, leading to anxiety and difficulty in finding other equally stimulating activities. These findings are corroborated by additional research indicating that video game addiction among children and adolescents correlates with heightened hostility, diminished social skills, and reduced academic performance (Chiu et al., 2004). De Pasquale et al. (2021) found that state anxiety predicted video game use and addiction among a sample of Italian children during the COVID-19 pandemic. Furthermore, competitive video games have demonstrated the potential to increase anxiety levels and cultivate feelings of boredom and sadness. Lobel et al. (2017) illustrated that regular participation in competitive gaming correlated with reductions in prosocial behavior, particularly evident among children who frequently engaged in video gaming.
+
+On the contrary, students report sensations of happiness and enhanced socialization while playing games such as Fortnite, RocketLeague, BrawlStars, PKXD, and Animal Crossing. These games are characterized by lower levels of competitiveness compared to previously mentioned games like Mario Kart or FIFA. In contrast, other studies demonstrated that specific video games can facilitate an increase in social competence and foster interpersonal relationships in children. Lenhart et al. (2015) highlighted that video games serve as a significant platform for creating and maintaining friendships, particularly among boys. These games have also been observed to yield tangible socio-emotional benefits for students who struggle with social skills, anxiety, or shyness, enabling them to overcome traditional social barriers and cultivate new friendships while strengthening existing ones (Kowert et al., 2014). Moreover, scholarly research has indicated that individuals who spend more time engaging with prosocial video games tend to exhibit increased prosocial behavior in their daily lives (Greitemeyer, 2022; Greitemeyer & Mügge, 2014).
+
+Another notable effect attributed to specific games is a pronounced sense of immersion, which can lead students to disconnect from their immediate environment and family. Participants in the study of Brown and Cairns (2004) cited Fortnite and Zelda as games that induced high levels of immersion. This immersive experience may result in reduced self-awareness and altered perception of time, contingent upon the player's proficiency and the demands of the game (Lee et al., 2014; Rigby et al., 2019). Numerous studies have explored the impact of video games on attentional performance, particularly through eye-tracking methodologies (Hubert-Wallander et al., 2011). Immersive states, akin to "flow," are often intensified in games that promote deep engagement (Csikszentmihalyi, 2013).
+
+Finally, the fourth group consists of video games (Fortnite and FIFA) that caused family conflicts and high levels of annoyance between children and their parents. These results have also been supported regarding the game FIFA in recent studies (Amani, 2023). However, research has also shown that engaging in co-playing video games with parents is linked to reduced levels of internalizing and aggressive behaviors, as well as increased prosocial behavior, particularly among girls (Coyne et al., 2011).
+
+The study's results show differences in the types of games preferred by boys and girls. For boys, games like FIFA and Fortnite produce higher levels of immersion and family conflict, while for girls, games are perceived as sources of greater happiness and a means to reinforce friendship and camaraderie, particularly with games like Brawl Stars, Rocket League, and PKXD. In this regard, other studies have demonstrated that boys prefer more violent games or those that offer higher levels of competitiveness (López-Fernández et al., 2020; Rodriguez-Barcenilla & Mohedano, 2022). Likewise, engagement in prosocial and interactive video game activities has been associated with heightened social contentment, peer assistance, and positive social conduct, thereby contributing to improved well-being among young people and teenagers (Shoshani et al., 2021).
+
+Regarding the duration of video game usage, the study's results indicate that "more than two hours a day" has a detrimental psycho-social impact on both girls and boys. In this context, these results are corroborated by other studies (Moncada Jiménez & Chacón Araya, 2012), which research indicates that prolonged engagement in video games may correlate with adverse social and psychological consequences, including isolation and aggressive behavior. Conversely, active video games have been demonstrated to enhance energy expenditure and resilience. Ultimately, it is imperative to consider that any utilization of video games or technological resources must comply with data protection requirements, as well as the ethical and sustainable use of technology both within and beyond the classroom setting (Vázquez-Cano et al., 2023a, 2023b).
+
+6 Conclusion
+
+The results of this study show which are the most used video games by K12 and their psycho-social impact on Spanish students based on four categories: (1) boredom and sadness, (2) happiness and socialization, (3) immersion, and (4) families' conflicts. There are significant differences between boys and girls depending on the games they use, a factor that increases when playing more than two hours a day. For boys, games like FIFA and Fortnite produce higher levels of immersion and family conflict, while for girls, games are perceived as sources of greater happiness and a means to reinforce friendship and camaraderie, particularly with games like Brawl Stars, Rocket League, and PKXD. Regarding boys, video games (Fortnite and FIFA) caused family conflicts and high levels of annoyance between children and their parents.
+
+Research into the influence of video games on children and adolescents presents a nuanced perspective. While video games can contribute to minimal increases in depressive symptoms and boredom, they also offer significant social and emotional benefits, particularly when involving prosocial and cooperative play. Violent video games, however, are associated with negative social outcomes such as increased aggression and hostility. Family dynamics can be positively influenced by parental involvement in gaming, although video game addiction can exacerbate family conflicts.
+
+6.1 Limitations
+
+The study analyzes sex differences but does not consider non-binary or transgender students, thereby limiting the scope of its findings. Furthermore, the study mentions the most used video games but does not provide context on the types of games (e.g., educational, violent, social) or the settings in which they are played (e.g., alone, with friends, in competitive environments). These factors can significantly influence psycho-social outcomes.
+
+Availability of data and materials
+
+The dataset of the study can be consulted in the following link (Harvard Dataverse: 
+
+References
+
+Amani, M. (2023). Psychological Effects of FIFA, PES, and Clash of Clans Games on Young Men at Risk of Developing Internet Gaming Disorder. Addiction & health, 15(1), 31–38. 
+
+Anderson, C. A., Sakamoto, A., Gentile, D. A., Ihori, N., Shibuya, A., Yukawa, S., Naito, M., & Kobayashi, K. (2008). Longitudinal effects of violent video games on aggression in Japan and the United States. Pediatrics, 122(5), e1067–e1072. 
+
+Anderson, C. A., Shibuya, A., Ihori, N., Swing, E. L., Bushman, B. J., Sakamoto, A., Rothstein, H. R., & Saleem, M. (2010). Violent video game effects on aggression, empathy, and prosocial behavior in eastern and western countries: A meta-analytic review. Psychological Bulletin, 136(2), 151–173. 
+
+Ausloos, M. (2012). Generalized Hurst exponent and multifractal function of original and translated texts mapped into frequency and length time series. Physical review. E, Statistical, nonlinear, and soft matter physics, 86(3 Pt 1), 031108. 
+
+Baron, R. M., & Kenny, D. A. (1986). The moderator-mediator variable distinction in social psychological research: Conceptual, strategic, and statistical considerations. Journal of Personality and Social Psychology, 51, 1173–1182.
+
+Benrazavi, R., Teimouri, M., & Griffiths, M. D. (2015). Utility of parental mediation model on youth's problematic online gaming. International Journal of Mental Health and Addiction, 13(6), 712–727. 
+
+Blondel, V. D., Guillaume, J. L., Lambiotte, R., & Lefebvre, E. (2008). Fast unfolding of communities in large networks. Journal of Statistical Mechanics: Theory and Experiment, 2008(10), P10008. 
+
+Boers, E., Afzali, M., Newton, N., & Conrod, P. (2019). Association of Screen Time and Depression in Adolescence. JAMA Pediatrics, 173(9), 853–859. 
+
+Brown, E., & Cairns, P. (2004). A grounded investigation of game immersion. In CHI'04 extended abstracts on Human factors in computing systems.
+
+Brunborg, G. S., Mentzoni, R. A., Melkevik, O. R., Torsheim, T., Samdal, O., Hetland, J., Andreassen, C. S., & Pallesen, S. (2013). Gaming addiction, gaming engagement, and psychological health complaints among Norwegian adolescents. Media Psychology, 16, 115–128. 
+
+Chiu, S., Lee, J., & Huang, D. (2004). Video Game Addiction in Children and Teenagers in Taiwan. Cyberpsychology, Behavior, and Social Networking, 7(5), 571–581. 
+
+Chumbley, J., & Griffiths, M. (2006). Affect and the Computer Game Player: The Effect of Gender, Personality, and Game Reinforcement Structure on Affective Responses to Computer Game-Play. CyberPsychology & Behavior, 9(3), 308–316. 
+
+Colder Carras, M., Van Rooij, A. J., Van de Mheen, D., Musci, R., Xue, Q. L., & Mendelson, T. (2017). Video Gaming in a Hyperconnected World: A Cross-sectional Study of Heavy Gaming, Problematic Gaming Symptoms, and Online Socializing in Adolescents. Computers in Human Behavior, 68, 472–479. 
+
+Cole, H., & Griffiths, M. D. (2007). Social interactions in massively multiplayer online role-playing gamers. CyberPsychology & Behavior, 10(4), 575–583. 
+
+Coyne, S., Padilla-Walker, L., Stockdale, L., & Day, R. (2011). Game on… girls: Associations between co-playing video games and adolescent behavioral and family outcomes. The Journal of Adolescent Health, 49(2), 160–165. 
+
+Csikszentmihalyi, M. (2013). Flow: The psychology of happiness. Random House.
+
+De Pasquale, C., Chiappedi, M., Sciacca, F., Martinelli, V., & Hichy, Z. (2021). Online Videogames Use and Anxiety in Children during the COVID-19 Pandemic. Children, 8(3), 205. 
+
+Ewoldsen, D. R., Eno, C. A., Okdie, B. M., Velez, J. A., Guadagno, R. E., & DeCoster, J. (2012). Effect of playing violent video games cooperatively or competitively on subsequent cooperative behavior. Cyberpsychology, Behavior and Social Networking, 15(5), 277–280. 
+
+Feng, Y., Bagheri, E., Ensan, F., & Jovanovic, J. (2017). The state of the art in semantic relatedness: A framework for comparison. Knowledge Engineering Review, 32, 1–30. 
+
+Ferguson, C. J., & Olson, C. K. (2013). Friends, fun, frustration and fantasy: Child motivations for video game play. Motivation and Emotion, 37(1), 154–164. 
+
+Gabbiadini, A., & Riva, P. (2018). The lone gamer: Social exclusion predicts violent video game preferences and fuels aggressive inclinations in adolescent players. Aggressive Behavior, 44(2), 113–124. 
+
+Gallardo Perez, J. M., Rivilla Arias, I., Ramírez Muñoz, A., Castro López, R., Ferrer, S. J., & B., & Prieto Andreu, J. M. (2024). Video games, educational implications. Revista De Educación, 1, 185–221. 
+
+Gentile, D. (2009). Pathological video game use among youth ages 8 to 18: A national study. Psychological Science, 20(5), 594–602. 
+
+Granic, I., Lobel, A., & Engels, R. C. M. E. (2014). The benefits of playing video games. American Psychologist, 69(1), 66–78. 
+
+Greitemeyer, T. (2022). The dark and bright side of video game consumption: Effects of violent and prosocial video games. Current Opinion in Psychology, 46, 101326. 
+
+Greitemeyer, T., & Mügge, D. O. (2014). Video games do affect social outcomes: A meta-analytic review of the effects of violent and prosocial video game play. Personality & Social Psychology Bulletin, 40(5), 578–589. 
+
+Griffiths, M. D. (2010). The role of context in online gaming excess and addiction: Some case study evidence. International Journal of Mental Health and Addiction, 8(1), 119–125. 
+
+Halbrook, Y. J., O'Donnell, A. T., & Msetfi, R. M. (2019). When and How Video Games Can Be Good: A Review of the Positive Effects of Video Games on Well-Being. Perspectives on Psychological Science, 14(6), 1096–1104. 
+
+Harrington, B., & O'Connell, M. (2016). Video games as virtual teachers: Prosocial video game use by children and adolescents from different socioeconomic groups is associated with increased empathy and prosocial behaviour. Computers in Human Behavior, 63, 650–658. 
+
+Hastings, E. C., Karas, T. L., Winsler, A., Way, E., Madigan, A., & Tyler, S. (2009). Young children's video/computer game use: Relations with school performance and behavior. Issues in Mental Health Nursing, 30(10), 638–649. 
+
+Heiden, J., Braun, B., Müller, K., & Egloff, B. (2019). The Association Between Video Gaming and Psychological Functioning. Frontiers in Psychology, 10. 
+
+Hubert-Wallander, B., Green, C. S., & Bavelier, D. (2011). Stretching the limits of visual attention: The case of action video games. Wiley Interdisciplinary Reviews: Cognitive Science, 2(2), 222–230. 
+
+Iannace, G., Ciaburro, G., & Trematerra, A. (2020). Video games noise exposure in teenagers and young adults. Noise & Vibration Worldwide, 51(1–2), 3–11. 
+
+Jansz, J., & Martens, L. (2005). Gaming at a LAN event: The social context of playing video games. New Media & Society, 7(3), 333–355. 
+
+Jin, Y., & Li, J. (2017). When newbies and veterans play together: The effect of video game content, context and experience on cooperation. Computers in Human Behavior, 68, 556–563. 
+
+Jones, C. M., Scholes, L., Johnson, D., Katsikitis, M., & Carras, M. C. (2014). Gaming well: Links between videogames and flourishing mental health. Frontiers in Psychology, 5, Article 260. 
+
+Kowert, R., Domahidi, E., & Quandt, T. (2014). The relationship between online video game involvement and gaming-related friendships among emotionally sensitive individuals. Cyberpsychology, Behavior and Social Networking, 17(7), 447–453. 
+
+Krahé, B., & Möller, I. (2004). Playing violent electronic games, hostile attributional style, and aggression-related norms in German adolescents. Journal of Adolescence, 27(1), 53–69. 
+
+Kubo, R. (1966). The Fluctuation-Dissipation Theorem. Reports on Progress in Physics, 29, 255–284. 
+
+Kuss, D. J., & Griffiths, M. D. (2012a). Online gaming addiction in adolescence: A literature review of empirical research. Journal of Behavioral Addictions, 1, 3–22. 
+
+Kuss, D., & Griffiths, M. D. (2012b). Internet gaming addiction: A systematic review of empirical research. International Journal of Mental Health and Addiction, 10(2), 278–296. 
+
+Lee, P. M., Jheng, S. Y., & Hsiao, T. C. (2014). Towards automatically detecting whether student is in flow. In Proceedings of the International Conference on Intelligent Tutoring Systems (pp. 11–18). Springer.
+
+Lemmens, J. S., Valkenburg, P. M., & Peter, J. (2011). The effects of pathological gaming on aggressive behavior. Journal of Youth and Adolescence, 40(1), 38–47. 
+
+Lemola, S., Perkinson-Gloor, N., Brand, S., Dewald-Kaufmann, J. F., & Grob, A. (2015). Adolescents' electronic media use at night, sleep disturbance, and depressive symptoms in the smartphone age. Journal of Youth and Adolescence, 44(2), 405–418. 
+
+Lenhart, A., Smith, A., Anderson, M., Duggan, M., & Perrin, A. (2015). Teens, Technology & Friendship Pew Research Center.
+
+Lissak, G. (2018). Adverse physiological and psychological effects of screen time on children and adolescents: Literature review and case study. Environmental Research, 164, 149–157. 
+
+Liu, L., Yao, Y. W., Li, C. R., Zhang, J. T., Xia, C. C., Lan, J., Ma, S. S., Zhou, N., & Fang, X. Y. (2018). The Comorbidity Between Internet Gaming Disorder and Depression: Interrelationship and Neural Mechanisms. Frontiers in Psychiatry, 9, 154. 
+
+Lobel, A., Engels, R. C., Stone, L. L., Burk, W. J., & Granic, I. (2017). Video Gaming and Children's Psychosocial Wellbeing: A Longitudinal Study. Journal of Youth and Adolescence, 46(4), 884–897. 
+
+Longman, H., O'Connor, E., & Obst, P. (2009). The effect of social support derived from World of Warcraft on negative psychological symptoms. Cyberpsychology & Behavior, 12(5), 563–566. 
+
+López-Fernández, F., Mezquita, L., Griffiths, M., Ortet, G., & Ibáñez, M. (2020). The role of personality on disordered gaming and game genre preferences in adolescence: gender differences and person-environment transactions. Adicciones, 0, 1370. 
+
+MacKinnon, D. P., Warsi, G., & Dwyer, J. H. (1995). A simulation study of mediated effect measures. Multivariate Behavioral Research, 30, 41–62.
+
+Maras, D., Flament, M. F., Murray, M., Buchholz, A., Henderson, K. A., Obeid, N., & Goldfield, G. S. (2015). Screen time is associated with depression and anxiety in Canadian youth. Preventive Medicine, 73, 133–138. 
+
+Marín-Díaz, V., Morales-Díaz, M., & Reche-Urbano, E. (2019). Educational Possibilities of Video Games in the Primary Education Stage According to Teachers in Training. A Case Study. Journal of New Approaches in Educational Research, 8(1), 42–49. 
+
+Merikivi, J., Tuunainen, V. K., & Nguyen, D. (2017). What makes continued mobile gaming enjoyable? Computers in Human Behavior, 68(3), 411–421. 
+
+Moncada Jiménez, J., & Chacón Araya, Y. (2012). El efecto de los videojuegos en variables sociales, psicológicas y fisiológicas en niños y adolescentes. Retos, 21, 43–49. 
+
+Newman, M. E. (2004). Fast algorithm for detecting community structure in networks. Physical review. E, Statistical, nonlinear, and soft matter physics, 69(6Pt2), 066133. 
+
+Ortiz de Gortari, A. B., Pontes, H. M., & Griffiths, M. D. (2015). The Game Transfer Phenomena Scale: An Instrument for Investigating the Nonvolitional Effects of Video Game Playing. Cyberpsychology, Behavior and Social Networking, 18(10), 588–594. 
+
+Ortiz de Gotari, A., Aronsson, K., & Griffiths, M. D. (2011). Game Transfer Phenomena in video game playing: A qualitative interview study. International Journal of CyberBehavior, Psychology and Learning, 1(3), 15–33. 
+
+Palaus, M., Marron, E. M., Viejo-Sobera, R., & Redolar-Ripoll, D. (2017). Neural Basis of Video Gaming: A Systematic Review. Frontiers in Human Neuroscience, 11, 248. 
+
+Pallavicini, F., Ferrari, A., & Mantovani, F. (2018). Video Games for Well-Being: A Systematic Review on the Application of Computer Games for Cognitive and Emotional Training in the Adult Population. Frontiers in Psychology, 9, 2127. 
+
+Potard, C., Henry, A., Boudoukha, A.-H., Courtois, R., Laurent, A., & Lignier, B. (2020). Video game players' personality traits: An exploratory cluster approach to identifying gaming preferences. Psychology of Popular Media, 9(4), 499–512. 
+
+Preacher, K. J., & Geoffrey, L. (2020). Calculation for the Sobel Test: An Interactive Calculation Tool for Mediation Tests. 
+
+Przybylski, A. K., Rigby, C. S., & Ryan, R. M. (2010). A Motivational Model of Video Game Engagement. Review of General Psychology, 14(2), 154–166. 
+
+Rehbein, F., Kleimann, M., & Mössle, T. (2010). Prevalence and risk factors of video game dependency in adolescence: Results of a German nationwide survey. Cyberpsychology, Behavior and Social Networking, 13(3), 269–277. 
+
+Rigby, J. M., Brumby, D. P., Gould, S. J., & Cox, A. L. (2019). Development of a questionnaire to measure immersion in video media: The Film IEQ. In Proceedings of the 2019 ACM International Conference on Interactive Experiences for TV and Online Video.
+
+Rodriguez-Barcenilla, E., & Mohedano, F. (2022). Moving towards the End of Gender Differences in the Habits of Use and Consumption of Mobile Video Games. Information, 13, 380. 
+
+Rosyati, T., Purwanto, M., Gumelar, G., Yulianti, R., & Mukharrom, T. (2020). Effects of games and how parents overcome addiction to children. Journal of Critical Reviews, 7(1), 65–67. 
+
+Schwarzer, S., Lee, J., Bunde, A., Havlin, S., Roman, H. E., & Stanley, H. E. (1990). Minimum growth probability of diffusion-limited aggregates. Physical Review Letters, 65(5), 603–606. 
+
+Shoshani, A., Braverman, S., & Meirow, G. (2021). Video games and close relations: Attachment and empathy as predictors of children's and adolescents' video game social play and socio-emotional functioning. Computers in Human Behavior, 114, 106578. 
+
+Skoric, M. M., Teo, L. L., & Neo, R. L. (2009). Children and video games: Addiction, engagement, and scholastic achievement. Cyberpsychology & Behavior, 12(5), 567–572. 
+
+Sobel, M. E. (1982). Asymptotic intervals for indirect effects in structural equations models. In S. Leinhart (Ed.), Sociological methodology (pp. 290–312). Jossey-Bass.
+
+van Rooij, A. J., Schoenmakers, T. M., & van de Mheen, D. (2017). Clinical validation of the C-VAT 2.0 assessment tool for gaming disorder: A sensitivity analysis of the proposed DSM-5 criteria and the clinical characteristics of young patients with "video game addiction." Addictive Behaviors, 64, 269–274. 
+
+Vázquez-Cano, E., Ramírez-Hurtado, J. M., Díez-Arcón, P., & Pascual-Moscoso, C. (2022). Academic and social behaviour profile of the primary school students who possess and play video games. Child Indicators Research, 16, 227–245. 
+
+Vázquez-Cano, E., Quicios-García, M. P., Fombona, J., & Rodríguez-Arce, J. (2023a). Latent factors on the design and adoption of gamified apps in primary education. Education and Information Technologies, 28, 115093–115123. 
+
+Vázquez-Cano, E., Sáez-López, J., Grimaldo-Santamaría, R., & Quicios-García, M. (2023b). Influence of Age, Gender and Years of Experience on Teachers in Promoting Strategies for Digital Sustainability and Data Protection. Journal of New Approaches in Educational Research, 12(2), 307–322. 
+
+Weinstein, A., & Lejoyeux, M. (2015). New developments on the neurobiological and pharmaco-genetic mechanisms underlying internet and videogame addiction. The American Journal on Addictions, 24(2), 117–125. 
+
+Weinstein, A., Livny, A., & Weizman, A. (2017). New developments in brain research of internet and gaming disorder. Neuroscience & Biobehavioral Reviews, 75, 314–330. 
+
+Willoughby, T., Adachi, P. J., & Good, M. (2012). A longitudinal study of the association between violent video game play and aggression among adolescents. Developmental Psychology, 48(4), 1044–1057. 
+
+Yee, N. (2006). Motivations for Play in Online Games. CyberPsychology & Behavior, 9, 772–775. 
+
+Yılmaz, E., Yel, S., & Griffiths, M. D. (2018). The impact of heavy (excessive) video gaming students on peers and teachers in the school environment: A qualitative study. Addicta, 5, 147–161. 
+
+Yılmaz, R., & Karaoğlan-Yılmaz F. G. (2018). Investigation of relationships between online game addiction, loneliness and depression trends of university students. International Symposium of Academic Studies on Education and Culture I-SASEC, 13–15 September (pp. 118–123).
+
+Zhai, C. X., Velivelli, A., & Yu, B. (2004). A cross-collection mixture model for comparative text mining. In KDD-2004 - Proceedings of the Tenth ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (pp. 743–748). (KDD-2004). Association for Computing Machinery. 
+
+Acknowledgements
+
+Not applicable.
+
+Ethical standards and informed consent
+
+The research has obtained the approval of the committee for projects involving human research of the Universidad Nacional de Educación a Distancia (Reference: 40-SISH-EDU-2023).
+
+Funding
+
+This work has been developed within the framework of the "Proof of Concept" Project entitled: "GAUBI-ORTO. Evaluation of a digital model and application for sustainable, ubiquitous and gamified learning of Spanish spelling in Primary Education" (PDC2022-133185-I00). State Program to Promote Scientific-Technical Research and its Transfer, of the State Plan for Scientific and Technical Research and Innovation. Ministry of Science and Innovation (Spain). Funded by the European Union-Next Generation EU.
+
+Author information
+
+Authors and Affiliations
+
+Contributions
+
+1. Esteban Vázquez-Cano: Funding acquisition and investigation (lead); conceptualization, data curation, Methodology; formal analysis (lead); writing-original draft preparation, review and editing (equal).
+
+2. Mercedes Quero-Gervilla: Methodology (supporting); conceptualization, writing original draft preparation, review and editing (equal).
+
+3. María-Pilar Quicios-García: Methodology (supporting); formal analysis (supporting); writing-original draft preparation, review and editing (equal).
+
+4. Eloy López-Meneses: Investigation (support); conceptualization; formal analysis (supporting); writing original draft preparation, review and editing (equal).
+
+Corresponding author
+
+Ethics declarations
+
+Ethics approval and consent to participate
+
+The research has obtained the approval of the committee for projects involving human research of the Universidad Nacional de Educación a Distancia (Reference: 40-SISH-EDU-2023).
+
+Consent for publication
+
+Not applicable.
+
+Competing interests
+
+The authors declare that there is no conflict of interest regarding the publication of this paper. All authors have no financial, personal, or professional affiliations that could be perceived as influencing the work reported in this manuscript. Specifically, none of the authors have any commercial or proprietary interests in any product, instrument, or software mentioned in the article. The research presented was conducted without any financial support from external sources that could lead to potential bias.
+
+Additional information
+
+Publisher's Note
+
+Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
+
+Rights and permissions
+
+Open Access This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if changes were made. The images or other third party material in this article are included in the article's Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article's Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit 
+
+About this article
+
+Cite this article
+
+Vázquez-Cano, E., Quero-Gervilla, M., Quicios-García, MP. et al. The psycho-social impact of video games on K12 Spanish students. J. New Approaches Educ. Res. 13, 14 (2024). 
+
+Received:
+
+Accepted:
+
+Published:
+
+DOI: 
+
+Keywords
+
+Profiles
+
+- Eloy López-Meneses View author profile

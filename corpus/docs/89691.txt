@@ -1,0 +1,34 @@
+---
+title: Can I develop iOS games on windows and use a mac(book) to build them?
+author: Nabboboy
+date: 2023-12-18
+---
+Hi,
+
+New to the forum and Unity, nice to meet you
+
+So, I was wondering if it's possible / practical to use my laptop (cpu 5800h gpu 3070) to fully develop iOS games and then, with the "Collaborate" feature, use a Mac / MacBook to open the project and build it in xCode.
+
+I'm looking to make light 3d puzzle/platform iPhone/iPad games with some basics 3d model (using blender) and maybe some physics but nothing too heavy.
+
+I'm also wondering if the m1/m2 chips are already good enough to develop such games, removing the need to use my laptop (at least for iOS apps). I wasn't able to find a straight answer on the "Hardware suggestion" thread .
+
+Since I've just started learning Unity through the "Unity Learn" platform I'm in no rush to buy a new apple product but any thought/suggestion on the matter would be very much appreciated.
+
+Yes. I have a similar setup where my desktop PC (5950X, 64GB RAM, RTX 3070) is used for actual work due to how much faster it is and then testing and final builds are made on a Mac Mini (M1, 16GB RAM).
+
+Yes, M1/M2 are fine to build what you're describing, and older Intel Macs with reasonable specs will also be fine I expect (we use a range of Intel and M1/M2 Macs). You should be able to avoid developing on the Windows machine and building on the Mac if you need or want to.
+
+If you'd prefer to develop on Windows and only build on the Mac then that's fine. I'd recommend using Plastic, Git or some other source control to make it easy to sync up your project between both machines else you'll quickly get frustrated copying files manually or zipping projects to copy over and build all the time. Learn which files you don't need to copy/add to source control too - check the docs, eg. plastic ignore configuration.
+
+You don't need the latest hardware to learn and do light projects. Worry about learning a bit first, see where things get slow for you and where you're spending your time, then see where a hardware upgrade might help.
+
+Yeah I still have quite a bit to learn (both unity and iOS/apps) so I'm not in a hurry to buy, maybe I'll find some good deals on the second hand market. Thanks for the source control suggestions , maybe that would be the more ideal route to switch between devices and I'm sure the internet is full of guides.
+
+I've used the Unity cloud build/collaborate options before but I don't recommend them. I also think at least some of those are being discontinued. Like others mentioned, use source control to share the projects. Make sure to install a Unity .ignore file in your repo as copying everything in a project from Windows to Mac will break the project.
+
+Also, as mentioned, older Intel macbooks still work great for developing. If you're mainly developing on Windows, you don't need the latest mac to do what you are describing.
+
+That's what I do. I develop on Windows for Android, but when I want to make an iOS build, I just sync the project through Version Control on my mac, and use that to upload to the store with Xcode, and that works fine.
+
+Unity Version Control is the same thing as Collaborate just newer, they've changed it a few times. When you make a new project you can choose it, or add it later in the package manager

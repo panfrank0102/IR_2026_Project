@@ -1,0 +1,183 @@
+---
+title: THE ULTIMATE GOSPEL EXPERIENCE
+date: 2021-05-06
+---
+6 May 2021
+
+5 projects, millions of music streams and multiple international awards later; it would seem that Limos risky career move has definitely paid off.
+
+When asked by Premier Gospel for the secret of his success, the Mind hit-maker said:Its the hand of God. I am very hardworking; I push myself beyond limits but its the grace of God. The Holy Spirit recently reminded me that its not the excellence of my music that has brought me this far, but the hand of God.
+
+Growing up in a musical household, Limoblaze was exposed to diverse music genres and began singing in his church choir at age 8. His early adolescent rap influences included Tupac and Eminem and more recently, DaTruth and Lecrae. Following on from his collaborative Bridges project with DaTruth, the next artist on Limoblazes wish list of collaborators is Reach Records Founder Lecrae. Judging from Lecraes 12 second video response to Limos 2020 Set me free remix challenge submission, the respect is mutual. Limoblaze was featured on Reach Records Summer 2020 Playlist project, so hopefully he wont need to wait much longer for his dream collaboration.
+
+In 2019, Limoblaze shocked the UK gospel community by beating the likes of Jonathan McReynolds, Todd Dulaney, Tasha Cobbs and Joe Mettle to win Best International Act at the Premier Gospel Awards. Speaking about the win he said: I do not look to awards for validation, but it tells me that people are paying attention to me and that my name is in the conversation. The Premier Gospel Awards was a highlight for me as I was up against some big heavy hitters.
+
+Limoblaze fans will be thrilled to learn that the star has two projects in the works, with the first dropping this summer.
+
+Written by Akosua DF, Premier Gospel Presenter
+
+Watch the full interview here:
+
+Born Samuel Onwubiko, Gods Favourite Baby popularly known as Limoblaze, is one of Africas hottest urban gospel talents. The twenty-five year-old shattered his parents dreams by opting to pursue a career in music instead of medical science.Share this page...
+
+What we do wouldn't be possible without the support of our generous listeners.
+
+Every day, we hear stories of how lives are transformed through God's word on the radio - whether encouraging and offering hope during a dark time in their life or bringing a non-believer into the light. By joining your fellow listeners, you can make this impact too.
+
+Please give to Premier today so the Gospel can continue to reach those who need it most.
+
+Come and celebrate with us LIVE as we learn the history of Premier as well as what to look forward to in the coming years!
+
+$refs.searchInput.focus(), 200)"
+
+@reset-search-form.window="setTimeout(()=>reset(),300)"
+
+x-data="{
+
+autocompleteResults: [],
+
+globalResults: [],
+
+isDirty: false,
+
+query: '',
+
+loadState: 0,
+
+timer: undefined,
+
+autocompleteIndex: {},
+
+autocompleteItems: [],
+
+globalIndex: {},
+
+scoutPrefix: 'production_',
+
+reset() {
+
+this.isDirty = false
+
+this.query = '';
+
+this.autocompleteResults = [];
+
+this.globalResults = [];
+
+this.loadState = 0;
+
+},
+
+search(index, seriesOnly = false){
+
+let global = (index === 'globalIndex');
+
+if(!seriesOnly){
+
+var attrs = {
+
+facetFilters: (global) ? ['is_showable:true'] : '',
+
+attributesToRetrieve: (global) ? ['title', 'published_at', 'intro', 'url', 'type','duration'] : ['title', 'thumbnail_img', 'url'] ,
+
+hitsPerPage: (global) ? 4 : 2
+
+}
+
+}else{
+
+var attrs = {
+
+facetFilters: ['is_showable:true', ['type:Podcasts', 'type:Audio series']],
+
+attributesToRetrieve: ['title', 'thumbnail_img', 'url'],
+
+hitsPerPage: 2
+
+}
+
+}
+
+this[index].search( this.query , attrs).then((data) => {
+
+if(global && !seriesOnly){
+
+this.globalResults = data.hits
+
+}else{
+
+if(seriesOnly){
+
+if(this.query==='') return;
+
+this.autocompleteItems = [ ...data.hits, ...this.autocompleteItems].filter((item, index, self) =>
+
+index === self.findIndex((t) => t.title === item.title)
+
+);
+
+this.autocompleteResults = this.autocompleteItems;
+
+}else{
+
+this.autocompleteItems = data.hits
+
+}
+
+}
+
+}).catch((e) => console.log(e) )
+
+},
+
+initiateAlgoliaClient(index, position){
+
+var algolia_app_id = '5XMM0C4W8F';
+
+var algolia_search_key = 'a826cf646db00d89417349288552ac93';
+
+const searchClient = algoliasearch(algolia_app_id,algolia_search_key);
+
+this[position] = searchClient.initIndex(index);
+
+},
+
+init() {
+
+this.initiateAlgoliaClient( `${this.scoutPrefix}general_content_search`, 'globalIndex' );
+
+this.initiateAlgoliaClient( `${this.scoutPrefix}autocomplete_index`, 'autocompleteIndex' );
+
+},
+
+trigger( value ){
+
+if(value ===''){
+
+this.globalResults = [];
+
+this.autocompleteResults = [];
+
+return;
+
+}
+
+this.isDirty = true;
+
+this.loadState = 2;
+
+this.search( 'autocompleteIndex' );
+
+this.search( 'globalIndex' );
+
+// Wait for autoComplete index to make roundtrip
+
+setTimeout(() => this.search( 'globalIndex', true), 100)
+
+}
+
+}"
+
+class="bg-grey-900 text-white rounded-sm sm:mt-10 mb-20 h-full sm:h-auto"
+
+>

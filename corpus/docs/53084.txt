@@ -1,0 +1,30 @@
+---
+title: How to get tv show episode and session number from title
+author: Mohammadmajid
+date: 2021-11-11
+---
+I created this regex to match all your examples: (S|Season)?\s*\d+x?\s*(E|Episode)?\s*\d+
+
+tulioarends
+
+(tulioarends)
+
+November 11, 2021, 11:05pm
+
+4
+
+I had fun with this one.
+
+I used a different approach. Instead of checking each title multiple times with different patterns I built a single regex which has the data you want in named capture groups (I could have used numbered capture groups but I prefer the former for readability).
+
+tulioarends
+
+(tulioarends)
+
+November 11, 2021, 11:53pm
+
+5
+
+That is a decent resource but unfortunately does not include the .Net regular expression engine, the one PowerShell uses. For most stuff it won't matter.
+
+I personally use Ultrapico Expresso, it's free with registration. Here is a screenshot of this project:

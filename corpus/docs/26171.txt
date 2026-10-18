@@ -1,0 +1,346 @@
+---
+title: Transformer-Based Tool for Automated Fact-Checking of Online Health Information: Development Study
+author: Authors
+date: 2024-01-27
+---
+Original Paper
+
+Abstract
+
+Background: Many people seek health-related information online. The significance of reliable information became particularly evident due to the potential dangers of misinformation. Therefore, discerning true and reliable information from false information has become increasingly challenging.
+
+Objective: This study aimed to present a pilot study in which we introduced a novel approach to automate the fact-checking process, leveraging PubMed resources as a source of truth using natural language processing transformer models to enhance the process.
+
+Methods: A total of 538 health-related web pages, covering 7 different disease subjects, were manually selected by Factually Health Company. The process included the following steps: (1) using transformer models of bidirectional encoder representations from transformers (BERT), BioBERT, and SciBERT, and traditional models of random forests and support vector machines, to classify the contents of web pages into 3 thematic categories (semiology, epidemiology, and management), (2) for each category in the web pages, a PubMed query was automatically produced using a combination of the "WellcomeBertMesh" and "KeyBERT" models, (3) top 20 related literatures were automatically extracted from PubMed, and finally, (4) the similarity checking techniques of cosine similarity and Jaccard distance were applied to compare the content of extracted literature and web pages.
+
+Results: The BERT model for the categorization of web page contents had good performance, with F1-scores and recall of 93% and 94% for semiology and epidemiology, respectively, and 96% for both the recall and F1-score for management. For each of the 3 categories in a web page, 1 PubMed query was generated and with each query, the 20 most related, open access articles within the category of systematic reviews and meta-analyses were extracted. Less than 10% of the extracted literature was irrelevant; those were deleted. For each web page, an average of 23% of the sentences were found to be very similar to the literature. Moreover, during the evaluation, it was found that cosine similarity outperformed the Jaccard distance measure when comparing the similarity between sentences from web pages and academic papers vectorized by BERT. However, there was a significant issue with false positives in the retrieved sentences when compared with accurate similarities, as some sentences had a similarity score exceeding 80%, but they could not be considered similar sentences.
+
+Conclusions: In this pilot study, we have proposed an approach to automate the fact-checking of health-related online information. Incorporating content from PubMed or other scientific article databases as trustworthy resources can automate the discovery of similarly credible information in the health domain.
+
+doi:10.2196/56831
+
+Keywords
+
+Introduction
+
+With rapid progressions in the digital age, and the vast dissemination of textual information available online, the likelihood of coming across misinformation has surged [
+
+, ]. Misinformation refers to information that is untrue, incorrect, or deceptive in nature [ ]. It is prevalent across various domains, with social media being a particularly prominent source [ ]. Indeed, many people seek health-related topics on modern platforms and websites available online [ ]. Inaccurate health-related information, however, poses an even greater risk, as it can directly impact lives [ , ]. Health misinformation is considered "a health-related claim or information which is not correct due to a lack of scientific evidence or knowledge" [ , ]. The importance of trustworthy online health information became particularly clear during the COVID-19 pandemic, which triggered a new crisis known as the COVID-19 infodemic. An infodemic refers to the excessive spread of false or misleading information across both digital and physical spaces [ ] causing confusion and detrimental outcomes, as it underscores the potential risks posed by inaccurate or deceptive information to individuals [ , ]. The infodemic often manifests across 4 key areas: scientific research, policy and health care practice, news outlets, and social media platforms [ ]. As a result, distinguishing between true and reliable information and falsehoods has become increasingly challenging. The labor-intensive process of manually verifying information specifically in health-related fields demands expert oversight and consumes significant time [ , , ]. Therefore, it is crucial to establish an automated fact-checking process to help users identify the accuracy of health-related information available online.The fact-checking process involves evaluating the truthfulness of information and consists of 3 key tasks: claim detection, evidence retrieval, and claim verification [
+
+]. The first 2 tasks can be considered as factual verification, while the third focuses on assessing the accuracy of claims, which involves distinguishing reliable information from falsehoods to establish their factual validity [ ].Several studies have explored automating the fact-checking process, primarily focusing on misinformation in the form of fake news on websites [
+
+, , ] or social media [ , , - ]. These studies have generated synthetic datasets as the gold standard to facilitate the automation of evidence-based fact-checking. Thus, they compiled datasets comprising information or claims along with their corresponding evidence from trusted sources. Models were then trained using these datasets to automate the fact-checking process [ , , , - ]. To create a database of verified claims, they used methods such as modifying phrases from Wikipedia [ ], manual selection of quotation sentences and handpicking of claims from health news sites [ , , ], and automatic selection of verified claims that were manually done by experts of journalists from fact-checking websites [ ]. For example, the FEVER dataset, generated by modifying sentences taken from Wikipedia, consisted of 185,400 claims [ ]. PUBHEALTH is another dataset containing false, true, unproven, and a mixture of health-related claims. The dataset also had a column containing journalist-crafted, gold-standard explanations designed to substantiate the fact-check labels assigned to each claim [ , ]. While synthetic datasets provide valuable contributions to advancing automatic fact-checking efforts, they cannot fully address real-world challenges, particularly the need for real-time, dynamic information [ ]. Therefore, there is a need that claims and their associated evidence to be automatically extracted [ ]. A study [ ] developed a Large Language Model called TrumorGPT, which addresses limitations in fact-checking by incorporating retrieval-augmented generation and using continually updated knowledge graphs. This approach uses few-shot learning, knowledge graph construction, and semantic reasoning, which enhances the model's ability to handle fact-checking tasks effectively. Another recent survey [ ] explored automated techniques for predicting the veracity of claims, relying on natural language processing, knowledge representation, and databases. This study identified common challenges in fact-checking research and emphasized the importance of information retrieval and knowledge representation, particularly due to the rapid emergence of new claims.Therefore, a key element of fact-checking involves identifying credible sources, and for health information, leveraging up-to-date scientific literature is essential as it is widely regarded as 1 of the most trustworthy references [
+
+]. Indeed, numerous platforms and databases provide access to health-related and scientific literature, including Google Scholar, PubMed, ScienceDirect, and Web of Science, among others. These databases can be used as a reliable source for the automation of all the processes.Numerous organizations have established guidelines to aid users in identifying trustworthy claims [
+
+, ] where time-consuming manual recognition plays an important role in the process. In this pilot study, we proposed a novel automated evidence-based fact-checking approach that aims to identify and confirm accurate, truthful information using scientific literature and research databases as sources of truth. This exploratory evaluation highlights how using this approach may help users measure the extent of confidence in a web page and make informed decisions about accepting the health-related information of a website. Thus, the objective was to assess the truthfulness of health-related information through an evidence-based approach, without creating a synthetic database of claims-evidence but leveraging PubMed as a reliable source of fine-grained and up-to-date health-related information.Methods
+
+Approximately 1000 web pages were provided by Factually Health company on January 31, 2023. This company specializes in identifying reliable health-content websites [
+
+]. The web pages were selected through random sampling within various disease categories to ensure a balanced dataset while minimizing the risk of overrepresentation of any single category. This approach accounted for variations in the number of available websites across disease categories. The web pages then underwent manual cleaning. Redundant pages were removed, and those unsuitable for research were excluded based on the following criteria: pages primarily featuring video content, pages related to clinical studies, pages resembling anecdotes rather than factual health information, or pages that restricted data extraction by Python (Python Software Foundation) libraries.After this process, a dataset comprising 538 web pages was finalized. These web pages represented a diverse range of diseases, including arthritis (81 pages), chronic obstructive pulmonary disease (79 pages), COVID-19 (66 pages), hypertension (66 pages), lung cancer (70 pages), prostate cancer (66 pages), and diabetes (110 pages).
+
+The selection of diverse disease categories was intended to minimize potential bias in the analysis. However, our previous study demonstrated that the selected diseases did not significantly impact classification results [
+
+]. Using the URLs of each web page, the content was extracted as text files using the "justext" library in Python, to remove additional links and extraneous content from websites, such as navigation links, headers, and footers.The process included the following three steps: (1) Classification of web page content into 3 thematic categories, semiology, epidemiology, and management by evaluating various transformer models, including bidirectional encoder representations from transformers (BERT), SciBERT, and BioBERT, as well as traditional models such as random forest (RF) and support vector machine (SVM), (2) automating the creation of PubMed queries combining "WellcomeBertMesh" and "KeyBERT" models, (3) automatic extraction of top 20 related literatures from PubMed, and (4) applying similarity checking techniques of cosine similarity and Jaccard distance to compare the content of extracted literature and web pages vectorized using BERT tokenizer. As a reliable source of truth, PubMed was a suitable choice to find evidence for health-related claims. PubMed, an open-source platform dedicated to facilitating searches and retrieval of health-related literature, encompasses over 36 million papers [
+
+].Classification of Web Page Contents
+
+One of the necessary stages before determining the veracity of a claim or information is to detect the sentences that need to be verified [
+
+]. These claims are crucial to the content's main point but require verification through an annotation schema and developing a benchmark for automated claim detection [ , ]. To detect sentences that need to be verified, two major steps were taken: (1) the identification of 3 thematic categories of content and (2) the classification of web page content according to these categories.The Content Categories
+
+To compare web page content with materials from the scientific literature database, it was essential to categorize the content, ensuring that comparisons were made within the relevant subject. Three distinct thematic categories have been identified for analysis: epidemiology, semiology, and management. In the epidemiology category, we included all sentences related to the statistics of a disease, the population, the frequencies, the causes, the risk assessment of the disease, and all public health-related information about the disease (eg, as of 2014, the global prevalence rate of rheumatoid arthritis was about 0.24%). In the semiology category, we considered all sentences related to signs (eg, high blood pressure is another sign of the disease) and symptoms (eg, this disease has symptoms such as pain, discomfort, weakness, fatigue). Finally, for the management category, we considered all the sentences linked to therapeutic approach (eg, drug treatment and surgical intervention, prevention, and the element of paraclinical diagnosis of diseases (eg, a complete medical examination carried out by a doctor can better determine if a person has chronic obstructive pulmonary disease and the degree of severity of the disease).
+
+Manual Annotation and Model Development
+
+Two authors (AB and AA) independently annotated 200 web pages on a sentence-by-sentence basis considering the 3 categories of epidemiology, semiology, management, and neutral until reaching a roughly balanced amount of data across all classes [
+
+]. We used the Cohen κ score to assess the agreement between the 2 reviewers AB and AA). Any discrepancies were resolved by the third author (JNN).Neutral sentences were those that did not correspond to any of the defined thematic categories.
+
+shows the distribution of sentences for each category. The portable serverless text annotation tool of MedTator-1.3-11 [ ] was used for the annotation process. A total of 3 transformer models of BERT, SciBERT, and BioBERT were used to classify the sentences into the 4 mentioned categories. The BERT model has demonstrated superior performance in several text classification tasks [ , , ]. SciBERT is an extension of BERT and is trained on a vast corpus of scientific literature spanning multiple domains [ ] and BioBERT is pretrained using an extensive corpus comprising PubMed abstracts (PubMed) and full-text articles from PubMed Central [ ]. We have also conducted a performance comparison between the transformer models and 2 traditional machine learning models: RF and SVM.| Category | Number of sentences |
+
+| Neutral | 3162 |
+
+| Semiology | 851 |
+
+| Epidemiology | 1171 |
+
+| Management | 1066 |
+
+The "BertTokenizer" library has been used to tokenize the incoming sentences, with the following parameters: We applied a maximum sequence length of 128 to standardize the size of each input sentence. To optimize the model's hyperparameters, we applied the Bayesian optimization approach using the 'BayesianOptimization' library in Python. The hyperparameter tuning spaces are detailed in
+
+.| Hyper-parameters | Range | Best trial |
+
+| Learning rate | 10–7, 10–2 | 3×10–5 |
+
+| Weight decay | 10–5, 10–1 | 10-3 |
+
+| Number of epochs | (1:5) | 3 |
+
+| Batch size | (8,16,32,64) | 32 |
+
+Automating PubMed Query Generation
+
+Overview
+
+Literature extraction involved identifying scientific articles within PubMed to support the process. To achieve this, the approach requires the formulation of a query by combining keywords and Medical Subject Headings (MeSH) terms, which can be extracted from web page content. This process included three steps: (1) Automating PubMed subquery creation from MeSH terms and creating a subquery using the "WellcomeBertMesh" model, (2) Automating PubMed subquery creation from keywords using KeyBert model and creating a subquery, and (3) Construction of the final query by combining the different subqueries.
+
+Automating PubMed Subquery Creation Using MeSH Terms Extracted by Transformers
+
+All the MeSH terms were extracted from the text using a pretrained model of "WellcomeBertMesh," which takes its inspiration from "BertMesh," which undergoes the pretraining using the entire text of biomedical publications and is built upon the foundation of the BioBert pretrained model [
+
+]. Given that our evidence for the websites primarily comprised health-related articles from PubMed, we selected this model. Its architecture is rooted in the latest advancements in the biomedical field, prominently featuring Microsoft's cutting-edge "PubMedBert" as its core framework [ ].To enhance the accuracy of the subquery, the identified MeSH terms were initially organized according to their MeSH categories to construct subsubqueries. The MeSH has a tree structure that is organized hierarchically, visually presenting descriptors in broader and narrower relationships. The top tier of the MeSH tree structure encompasses 19 comprehensive categories. While these terms are not included in MeSH data maintenance and distribution, they can be used to search PubMed by using the search term "category" [
+
+]. Therefore, we have considered the MeSH terms under each head category together using the "OR" operator in this subsubquery. Then, we constructed the subquery using the "AND" operator between extracted MeSH terms in different categories. The pseudo-code for this step is presented in .Automating PubMed Subquery Creation Using Key Phrases Extracted by Transformers
+
+The key phrases from web page contents have been extracted using the transformer model "KeyBERT" library, which is described in previous literature as having the best performance in extracting the key phrases [
+
+], especially for long texts [ ], which aligns with our need of extracting the key phrases of the scientific papers. The extracted keywords were combined with the "AND" operator to create a subquery.shows the proposed pseudo-code to extract the keywords for the creation of the subquery.
+
+Construction of the Final Query
+
+The subqueries extracted from the preceding processes were combined using the "OR" operator to construct the final query.
+
+presents a comprehensive overview of the process used to construct the final PubMed query, summarizing the structure and strategy behind its creation.Automating Related Literature Extraction
+
+The final query was used to retrieve a compilation of articles, from which the top open access 20 resulting papers were extracted. The "PMC_ids" of papers were extracted using the "Entrez" library of Python that provides integrated access to PubMed Medline [
+
+]. To evaluate the quality of our query results, we conducted a comprehensive review of the obtained full-text papers. In our assessment of the extracted papers in PubMed, those subjected to filtering within the systematic reviews and meta-analysis category exhibited more related papers to the subject of the research, compared with papers that were not subject to such filtering. Consequently, we selected them to encompass a wider range of relevant articles.Finally, the automatically extracted papers were manually checked to be pertinent considering the title of the papers, the irrelevant papers were removed and excluded from the final process.
+
+Similarity Detection and Fact-Checking
+
+For the process of computing the similarity measure between different sentences, for each disease, we randomly selected 5 web pages in our dataset. For each of the 3 predefined thematic categories in a web page, 1 PubMed query was generated and with each query, the 20 most related, open access articles within the type of systematic reviews and meta-analysis were extracted. The following steps were then carried out: (1) Categorizing the extracted related literature content based on the 3 thematic categories. This was necessary to analyze sentences (from websites and scientific articles) that are relevant to the same topics. (2) Comparing by thematic category, the content from scientific articles and web pages to identify similar sentences.
+
+Finally, after conducting a manual evaluation of the identified similar sentences, we calculated the average number of categorized sentences for each randomly selected web page, as well as the average number of credible sentences detected. Credible sentences refer to those in the related literature that demonstrated similarity with the sentences from the web pages.
+
+Categorizing the Extracted Literature
+
+The more performant fine-tuned model on the web page contents was used to categorize literature contents into 3 thematic categories. This approach enabled us to facilitate a direct comparison between sentences sharing the same thematic context.
+
+Comparing the Content From Literature and Web Pages to Identify Similar Sentences
+
+For the sentence comparison, we used the BERT vectorizer to transform the texts into vectors. This allowed us to encode the semantic significance of sentences as numerical values, facilitating the application of different similarity detection algorithms [
+
+].Both scientific articles and web page sentences were transformed into vector representations, taking into account their respective thematic categories. Subsequently, each web page sentence was compared with scientific article sentences of the same category using the cosine similarity and Jaccard technique. A similarity threshold of 87% was chosen to determine sentence selection, ensuring that sentences with over 87% similarity were chosen.
+
+shows the proposed pseudo-code for the similarity-checking part.
+
+For each disease, we randomly selected 5 web pages and extracted both their related papers and similar sentences. It was due to the inherent variability and specificity of medical information related to each disease. Diseases often exhibit unique characteristics, nuances, and clinical considerations. By prioritizing diseases, we aimed to provide a more granular and clinically relevant assessment of the similarity between the sentences. The outcomes, comprising sentences from the web pages and their corresponding similar sentences, underwent a manual verification by the authors to ensure semantic similarity between them. Subsequently, the proportion of semantically similar sentences between a web page and its related reference papers was calculated.
+
+Ethical Considerations
+
+This research relied solely on publicly accessible data and did not involve any human or animal participants, making it exempt from the need for ethical approval. The study strictly adheres to established data privacy norms to prevent any compromise of confidentiality or privacy. In addition, the project does not include any direct involvement or interactions with individuals, thereby minimizing potential ethical issues. The University of Montreal's Research Committee has carefully examined our methodology and affirmed that this study falls outside the scope of Medical Research Involving.
+
+Results
+
+This section elaborates on the results of each part of the proposed pseudo-codes.
+
+Classification of Web Page Contents
+
+The annotation process for web page contents achieved a Cohen κ score of 87% among the 2 annotators (AA and AB), indicating high agreement between the annotators and ensuring the reliability of the data used for model evaluation.
+
+The performance of transformer-based models (BERT, BioBERT, and SciBERT) was compared to traditional machine learning models (RF and SVM) for categorizing web page content into four categories. BERT emerged as the most effective model, consistently achieving superior precision, recall, and F1-scores across all categories. Traditional models, in contrast, demonstrated lower performance, particularly in terms of F1-scores, indicating limitations in balancing precision and recall effectively.
+
+illustrates the performance of the classification models used to classify the content of web pages. The performance matrix includes metrics such as precision, recall, and F1-score.
+
+| BERTa | BioBERT | SciBERT | RFb | SVMc | ||||||||||||||
+
+| Classes | Precision | Recall | F1-score | Precision | Recall | F1-score | Precision | Recall | F1-score | Precision | Recall | F1-score | Precision | Recall | F1-score | |||
+
+| Neutral | 0.96 | 0.93 | 0.95 | 0.88 | 0.83 | 0.85 | 0.85 | 0.81 | 0.83 | 0.51 | 0.92 | 0.66 | 0.72 | 0.81 | 0.77 | |||
+
+| Semiology | 0.91 | 0.94 | 0.93 | 0.81 | 0.81 | 0.81 | 0.77 | 0.79 | 0.78 | 0.96 | 0.05 | 0.09 | 0.71 | 0.59 | 0.64 | |||
+
+| Epidemiology | 0.92 | 0.94 | 0.93 | 0.80 | 0.76 | 0.76 | 0.75 | 0.74 | 0.75 | 0.8 | 0.1 | 0.1 | 0.69 | 0.62 | 0.65 | |||
+
+| Management | 0.95 | 0.96 | 0.96 | 0.83 | 0.89 | 0.89 | 0.83 | 0.87 | 0.85 | 0.59 | 0.58 | 0.59 | 0.74 | 0.73 | 0.74 |
+
+aBERT: Bidirectional Encoder Representations from Transformers.
+
+bRF: random forests.
+
+cSVM: support vector machines.
+
+According to
+
+, among the transformer models, the BERT model had a promising performance with more than 93% recall for neutral sentences, 94% for semiology and epidemiology, and 96% for the management category. The model had an F1-score of 95% for neutral sentences, 93% for semiology and epidemiology, and 96% for management. The model had 96% precision for neutral sentences, 91% for semiology, 92% for epidemiology, and 95% for management. Also, traditional models did not have high performance, the precision values for both RF and SVM were relatively low in some classes, indicating a high rate of false positives. Also, the F1-scores for both RF and SVM were generally lower compared with the BERT model, indicating that they may not achieve a good balance between precision and recall. Therefore, the BERT model was selected for the classification of the web page contents.The confusion matrix for the BERT model is shown in
+
+, providing a detailed visualization of its classification performance across the different categories.shows the confusion matrix for the BERT classifier, which correctly classified 0.93 of the neutral sentences, 0.94 for both the semiology and epidemiology sentences, and 0.96 for management sentences as true positives.
+
+Automating PubMed Query Generation
+
+To extract relevant literature for the web pages categorized thematically, a PubMed query was generated for each of the 7 diseases. Each query retrieved the 20 most related papers. The titles of the retrieved papers were manually evaluated, and less than 10% were deemed irrelevant, demonstrating the effectiveness of the generated queries. These irrelevant articles were excluded from further analysis.
+
+This result highlights the utility of using MeSH terms and key phrases in constructing PubMed queries, which efficiently yielded pertinent literature. The generated weblinks for accessing the papers followed the format: " with PMIDs obtained directly from the PubMed queries.
+
+Similarity Detection and Fact-Checking
+
+illustrates the average percentage of credible information found in the 5 randomly selected web pages categorized by related diseases. Credible information is defined as sentences in the web pages that were successfully matched with corresponding sentences in PubMed articles.
+
+On average, 23% of the sentences on each web page were identified as similar to statements in the scientific literature. While this demonstrates the potential of the system to detect credible content, a significant challenge arose with false positives. Some sentences achieved a similarity score exceeding 80% but were semantically dissimilar upon closer inspection.
+
+For instance, the following sentences from an extracted paper and a web page had a similarity score of 88% yet conveyed different meanings:
+
+1. "Previous studies have documented residual symptoms that continue 12 weeks after the onset of acute COVID-19, known as post-acute or long COVID-19."
+
+2. "The acute phase of COVID itself can last for up to 14 days."
+
+This highlights the need for more sophisticated approaches to accurately distinguish between syntactic similarity and genuine semantic alignment.
+
+As an illustrative example, for the rheumatoid arthritis category, we randomly selected 5 web pages, each containing an average of 27 sentences distributed across 3 thematic categories: epidemiology, semiology, and management (represented by the blue line). Among these, an average of 7 sentences per web page were deemed credible and successfully matched to corresponding statements in the scientific literature (depicted by the red line).
+
+Discussion
+
+Principal Findings
+
+In the present pilot study, our objective was to automate aspects of the fact-checking process for online health information. While previous research [
+
+, ] has explored automation in various stages of fact-checking, such as evidence retrieval or claim identification, this pilot serves as an initial step toward achieving full automation in the fact-checking process. Our approach includes the automation of identifying verifiable sentences through a classification process. Notably, our study used a fine-tuned BERT model, which exhibited notable efficacy in categorizing health-related sentences. Although BioBERT and SciBERT models have been reported to outperform BERT in various downstream tasks [ , ], in our investigation, the BERT model demonstrated superior performance. This discrepancy could be attributed to BERT training on general-purpose texts, such as Wikipedia or Book Corpus [ ], which align more closely with the content of websites targeted at general populations. In contrast, BioBERT and SciBERT are trained on more specialized texts, such as scientific publications [ , ].Previous research [
+
+, , ] has shown that the identification of claim-worthy sentences or the recognition of key information needing verification from reliable sources is a fundamental first step in automating the fact-checking process akin to our approach. This process is commonly structured as a text classification task. The previous studies used human annotators [ ] or crowdsourcing [ ] to tag claim-worthy sentences and trained machine learning models to classify them. A previous study [ ] focused on detecting claims within news and public information, assigning each sentence a likelihood score for containing significant factual claims. Also, automating the fact-checking process is far from straightforward, as it necessitates the utilization of artificial intelligence tools to struggle with the complexity of text and context [ ]. Studies often considered the problem as a binary classification to split the contents into credible or non-credible information, however, the decision is more complex since there may be several ambiguities in the sentences. In addition, several parts of the process depend on human judgment, which needs further research in the area. Building on this groundwork, our study applied a BERT-based classification approach to detect health information requiring verification and automatically proposing a sentence for this process. Previous studies relied on reviewer selections to develop claim and evidence datasets, lacking attempts to automate claim identification with real-world resources [ , , ].In addition, rather than constructing a manual reference dataset as the evidence for verifiable sentences, we leveraged the PubMed database as our source of truth. We automated the detection of evidence for claims made on web pages in an unsupervised approach, streamlining the verification process. This aligns with previous studies [
+
+, ] that used PubMed publications as evidence, using transformer models to generate queries and retrieve documents from PubMed. We demonstrated the effectiveness of using transformer models to extract MeSH terms and key phrases from web page content, enabling the efficient generation of PubMed queries. This approach facilitated the retrieval of related articles from scientific references without requiring supervision. According to a previous study [ ], to verify the veracity of the claims, it is crucial to translate them into queries against the reference databases. However, other studies [ , , ] created a knowledge database as the references to compare with the claims. Notably, Sarrouti et al [ ] introduced a dataset comprising evidence-claim pairs, manually annotated as SUPPORT, REFUTE, and NEUTRAL. They used BERT-based models to create a realistic testing ground for evidence-based fact-checking systems.To assess the alignment between claim sentences and extracted references, we measured their similarity, a practice supported by [
+
+]. This study underscores the necessity for a model in claim verification to measure the semantic similarity between claims and verified factual knowledge or references. To compare the semantic similarity, we used a transformer-based representation that converted the textual content into vectorial representation, allowing us to capture the contextual nuances of each sentence consistent with previous approaches [ , , ]. This approach is more efficient and produces semantically richer sentence representations than simply averaging the vectors of words that appear in each sentence, and facilitates the similarity detection for the algorithms [ ]. We successfully identified factual evidence for 23% of the health-related information extracted from web pages, indicating the complexity inherent in health information. Further research is required to enhance contextual comparison between claims and verified references. Also, the cosine similarity outperformed the Jaccard distance measure for comparing the claims and evidence in this study, which is different from the previous study [ ], as they reported that the Jaccard distance was better at the similarity selection measure. The reason may be due to differences in the nature of the datasets in the 2 studies.Limitations
+
+This study had several limitations. First, we faced a challenge in identifying sentences within the papers that closely matched the content of the web pages. Numerous methods have been devised to tackle this issue [
+
+, , ]; however, a comprehensive consideration of the complete meaning of sentences requires further investigation. In addition, 77% of the sentences did not have matching counterparts in the academic literature that we retrieved. Regarding this proportion, 2 possible assumptions can be made: either the sentences themselves were not valid or the algorithm was unable to locate their related counterparts. Another potential reason could be that the sentences, though addressing a common subject such as the same medical condition, exhibited variations in meaning or contextual interpretation. Consequently, it would be premature to assert that these unmatched sentences are inherently not credible, given the vast volume of published papers that renders comprehensive verification computationally infeasible. Expanding the number of selected papers for comparison could therefore increase the likelihood of identifying additional relevant sentences in the literature. Nonetheless, quantifying the proportion of credible sentences offers valuable insights to aid users in their trust assessment.It is worth acknowledging that authors in the realm of health-related data often simplify and rephrase content to cater to their target audience, making it more challenging to identify credible references for their statements. Therefore, the researchers propose exploring other models such as text generation models as potential solutions to address this particular challenge including WordNet or sequence-to-sequence (Seq2Seq) models.
+
+A second limitation was the sample size of the academic papers used in the comparison. Due to the extensive volume of health-related publications, the assessment was limited to a selection of 20 papers. Expanding this scope to include more papers per content type could enhance the discovery of factual evidence in PubMed publications. Thus, further investigation into paper retrieval approaches is recommended.
+
+A third limitation was that, although the thematic categorization of web page content, such as epidemiology, semiology, and management, ensured that the generated PubMed queries were more precise and contextually relevant, the need for quality assessment of the extracted PubMed articles remains evident. While our method provides users with essential information to assess the accuracy of health information, the ultimate determination of its truthfulness may depend on individual judgment, expert evaluation, source credibility, scientific article quality (eg, journal quality, impact factor for the domain) and the contemporaneity of the information (eg, date of publication, retracted).
+
+The retrieved articles may vary in quality, ranging from high-impact studies to potentially outdated or retracted articles that could influence the reliability of the fact-checking process and the conclusions drawn from matched content. Addressing these characteristics within an automated process remains a key challenge. In our previous research, the credibility of the sources was automatically assessed [
+
+]. In this study, while we evaluate comparability with scientific articles, developing a credibility scoring strategy for these articles is also necessary. Combining an algorithm that evaluates website credibility and assigns a credibility score to scientific articles with 1 that determines truthfulness could significantly enhance the effectiveness of fact-checking. These models can change the structure of sentences and may improve the possibility of finding more similar sentences. Finally, while the process could not be automated entirely since each step needed human supervision for the results, the suggested techniques have the potential to substantially alleviate the human effort required to locate valid information.Conclusions
+
+Our approach aimed to empower users in the decision-making process regarding the truthfulness of information by providing relevant evidence and enabling informed judgments. As a pilot, this research serves as an initial step toward exploring the feasibility of automating fact-checking processes in health information. Specifically, the methods presented here could be applied to create tailored fact-checking workflows for specific disease areas, such as diabetes, arthritis, or cancer, which were among the categories included in this study. For instance, thematic categorization (eg, management and epidemiology) could improve the precision and relevance of fact-checking tools in health care contexts. Using state-of-the-art models such as transformers may improve the performance of the model since the BERT embedding captures the meaning of the sentences [
+
+]. The investigation also revealed that incorporating PubMed publications as a trustworthy resource can enhance the discovery of similar credible information as evidence. Finally, while the process could not be entirely automated and required human supervision, the suggested techniques demonstrate significant potential for integration into fact-checking tools. This integration could reduce the effort required to validate health information, ultimately increasing accessibility and reliability for end-users. Future work should focus on expanding the dataset and testing the approach in real-world scenarios to further refine its applicability across various health domains.Acknowledgments
+
+The authors express their sincere gratitude to Factually Health Company for generously providing a factual dataset covering 7 diseases and to IVADO Labs for their support.
+
+Data Availability
+
+The datasets generated and analyzed during this study are available from the corresponding author on reasonable request.
+
+Conflicts of Interest
+
+This research was funded by the Mitacs acceleration program in partnership with Factually Health Company, and the IVADO Funding for Collaborative Research in Data Science to Serve Sustainable Development.
+
+References
+
+- Cuan-Baltazar JY, Muñoz-Perez MJ, Robledo-Vega C, Pérez-Zepeda MF, Soto-Vega E. Misinformation of COVID-19 on the internet: infodemiology study. JMIR Public Health Surveill. Apr 09, 2020;6(2):e18444. [FREE Full text] [CrossRef] [Medline]
+
+- Himelein-Wachowiak M, Giorgi S, Devoto A, Rahman M, Ungar L, Schwartz HA, et al. Bots and misinformation spread on social media: implications for COVID-19. J Med Internet Res. May 20, 2021;23(5):e26933. [FREE Full text] [CrossRef] [Medline]
+
+- Lee DKL, Ramazan O. Fact-checking of health information: the effect of media literacy, metacognition and health information exposure. J Health Commun. Jul 03, 2021;26(7):491-500. [CrossRef] [Medline]
+
+- Barve Y, Saini JR. Healthcare misinformation detection and fact-checking: a novel approach. IJACSA. 2021;12(10). [CrossRef]
+
+- Ecker UKH, Lewandowsky S, Cook J, Schmid P, Fazio LK, Brashier N, et al. The psychological drivers of misinformation belief and its resistance to correction. Nat Rev Psychol. Jan 12, 2022;1(1):13-29. [CrossRef]
+
+- Sarrouti M, Abacha AB, Mrabet Y, Demner-Fushman D. Evidence-based fact-checking of health-related claims. Association for Computational Linguistics; 2021. Presented at: Findings of the Association for Computational Linguistics: EMNLP 2021; 2025 January 22:3499-3512; Punta Cana, Dominican Republic. [CrossRef]
+
+- Sumayyia MD, Al-Madaney MM, Almousawi FH. Health information on social media. Perceptions, attitudes, and practices of patients and their companions. Saudi Med J. Dec 2019;40(12):1294-1298. [FREE Full text] [CrossRef] [Medline]
+
+- Suarez-Lledo V, Alvarez-Galvez J. Prevalence of health misinformation on social media: systematic review. J Med Internet Res. Jan 20, 2021;23(1):e17187. [FREE Full text] [CrossRef] [Medline]
+
+- Hang CN, Yu PD, Chen S, Tan CW, Chen G. MEGA: Machine Learning-Enhanced Graph Analytics for infodemic risk management. IEEE J Biomed Health Inform. Dec 2023;27(12):6100-6111. [CrossRef] [Medline]
+
+- Altuncu E, Nurse J, Bagriacik M, Kaleba S, Yuan H, Bonheme L, et al. aedFaCT: scientific fact-checking made easier via semi-automatic discovery of relevant expert opinions. arXiv:2305.07796. 2023. [CrossRef]
+
+- Eysenbach G. How to fight an infodemic: the four pillars of infodemic management. J Med Internet Res. Jun 29, 2020;22(6):e21820. [FREE Full text] [CrossRef] [Medline]
+
+- Guo Z, Schlichtkrull M, Vlachos A. A survey on automated fact-checking. Transactions of the Association for Computational Linguistics. 2022;10:178-206. [CrossRef]
+
+- Walter N, Cohen J, Holbert RL, Morag Y. Fact-checking: a meta-analysis of what works and for whom. Political Communication. Oct 24, 2019;37(3):350-375. [CrossRef]
+
+- Hassan N, Arslan F, Li C, Tremayne M. Toward automated fact-checking: detecting check-worthy factual claims by ClaimBuster. ACM; 2017. Presented at: Proceedings of the 23rd ACM SIGKDD international conference on knowledge discovery and data mining; 2017 August 13-17:1803-1812; Halifax NS Canada. [CrossRef]
+
+- Samadi M, Mousavian M, Momtazi S. Deep contextualized text representation and learning for fake news detection. Information Processing & Management. Nov 2021;58(6):102723. [CrossRef]
+
+- Zhang J, Featherstone JD, Calabrese C, Wojcieszak M. Effects of fact-checking social media vaccine misinformation on attitudes toward vaccines. Prev Med. Apr 2021;145:106408. [CrossRef] [Medline]
+
+- Zhong B. Going beyond fact-checking to fight health misinformation: A multi-level analysis of the Twitter response to health news stories. International Journal of Information Management. Jun 2023;70:102626. [CrossRef]
+
+- Akhtar M, Cocarascu O, Simperl E. PubHealthTab: a public health table-based dataset for evidence-based fact checking. Association for Computational Linguistics; 2022. Presented at: Findings of the Association for Computational Linguistics: NAACL 2022; 2025 January 22:1-16; Seattle, United States. [CrossRef]
+
+- Martín A, Huertas-Tato J, Huertas-García Á, Villar-Rodríguez G, Camacho D. FacTeR-Check: semi-automated fact-checking through semantic similarity and natural language inference. Knowledge-Based Systems. 2022. [CrossRef]
+
+- Sathe A, Ather S, Le TM, Perry N, Park J. Automated fact-checking of claims from Wikipedia. European Language Resources Association; 2020. Presented at: Proceedings of the Twelfth Language Resources and Evaluation Conference; 2025 January 22:6874-6882; Marseille, France.
+
+- Deka P, Jurek-Loughrey A, P D. Improved methods to aid unsupervised evidence-based fact checking for online heath news. JDI. 2022;3(4):474-504. [CrossRef]
+
+- Thorne J, Vlachos A, Christodoulopoulos C, Mittal A. FEVER: a large-scale dataset for fact extraction and VERification. ACL Anthology. 2018:1-9. [CrossRef]
+
+- Das A, Liu H, Kovatchev V, Lease M. The state of human-centered NLP technology for fact-checking. Information Processing & Management. Mar 2023;60(2):103219. [CrossRef]
+
+- Nakov P, Corney D, Hasanain M, Alam F, Elsayed T, Barrón-Cedeño A, et al. Automated fact-checking for assisting human fact-checkers.. arXiv. Preprint posted online on March 13, 2021. [CrossRef]
+
+- Hang CN, Yu PD, Tan CW. TrumorGPT: query optimization and semantic reasoning over networks for automated fact-checking. IEEE; 2024. Presented at: 2024 58th Annual Conference on Information Sciences and Systems (CISS); 2024 March 13-15:1-6; Princeton, NJ, USA. [CrossRef]
+
+- Deka P, Jurek-Loughrey A, Deepak. Unsupervised keyword combination query generation from online health related content for evidence-based fact checking. ACM; 2021. Presented at: iiWAS2021: The 23rd International Conference on Information Integration and Web Intelligence; 2021 November 29:267-277; Linz Austria. [CrossRef]
+
+- Boyer C, Baujard V, Nater T, Scherrer J, Appel R. HONcode: a standard to improve the quality of medical/health information on the internet and HON's 5th survey on the use of internet for medical and health purposes. In: J Med Internet Res. 1999. Presented at: 6th Internet World Congress for Biomedical Sciences (INABIS 2000); 2000 December 7-16; Canada. [CrossRef]
+
+- Padhy S, Rathore SS. An attention‐based deep learning model for credibility assessment of online health information. Computational Intelligence. Jul 24, 2023;39(5):832-859. [CrossRef]
+
+- Bayani A, Ayotte A, Nikiema JN. Automated credibility assessment of web-based health information considering health on the net foundation code of conduct (HONcode): model development and validation study. JMIR Form Res. 2023;7:e52995. [FREE Full text] [CrossRef] [Medline]
+
+- Giustini D, Barsky E. A look at Google Scholar, PubMed, and Scirus: comparisons and recommendations. J Can Health Libr Assoc. Sep 01, 2005;26(3):85-89. [CrossRef]
+
+- Konstantinovskiy L, Price O, Babakar M, Zubiaga A. Toward automated factchecking. Digital Threats. Apr 15, 2021;2(2):1-16. [CrossRef]
+
+- Fernando KRM, Tsokos CP. Dynamically weighted balanced loss: class imbalanced learning and confidence calibration of deep neural networks. IEEE Trans Neural Netw Learn Syst. Jul 2022;33(7):2940-2951. [CrossRef] [Medline]
+
+- He H, Fu S, Wang L, Liu S, Wen A, Liu H. MedTator: a serverless annotation tool for corpus development. Bioinformatics. Mar 04, 2022;38(6):1776-1778. [FREE Full text] [CrossRef] [Medline]
+
+- González-Carvajal S, Garrido-Merchán EC. Comparing BERT against traditional machine learning text classification.. arXiv. Preprint published online May 26, 2020. [CrossRef]
+
+- Koroteev MV. BERT: a review of applications in natural language processing and understanding.. arXiv. Preprint published online March 22, 2021. [CrossRef]
+
+- Beltagy I, Lo K, Cohan A. SciBERT: a pretrained language model for scientific text. ACL Anthology. 2019:3615-3620. [CrossRef]
+
+- Lee J, Yoon W, Kim S, Kim D, Kim S, So C, et al. BioBERT: a pre-trained biomedical language representation model for biomedical text mining. Bioinformatics. 2020;36(4):1234-1240. [FREE Full text] [CrossRef] [Medline]
+
+- You R, Liu Y, Mamitsuka H, Zhu S. BERTMeSH: deep contextual representation learning for large-scale high-performance MeSH indexing with full text. Bioinformatics. 2021;37(5):684-692. [FREE Full text] [CrossRef] [Medline]
+
+- Dhammi IK, Kumar S. Medical subject headings (MeSH) terms. Indian J Orthop. Sep 2014;48(5):443-444. [FREE Full text] [CrossRef] [Medline]
+
+- Priyanshu A, Vijay S. arXiv. 2022. [CrossRef]
+
+- Giarelis N, Kanakaris N. A comparative assessment of state-of-the-art methods for multilingual unsupervised keyphrase extraction. In: Artificial Intelligence Applications and Innovations. Cham. Springer International Publishing; 2021:635-645.
+
+- Schuler GD, Epstein JA, Ohkawa H, Kans JA. Entrez: molecular biology database and retrieval system. Methods Enzymol. 1996;266:141-162. [CrossRef] [Medline]
+
+- Qadrud-Din J, Rabiou A, Walker R, Soni R, Gajek M, Pack G, et al. Transformer based language models for similar text retrieval and ranking.. arXiv. Preprint published online on May 10, 2020. [CrossRef]
+
+- Pathak A, Shaikh MA, Srihari R. Self-supervised claim identification for automated fact checking.. arXiv.. :213-227. Preprint published online on February 3, 2021. [CrossRef]
+
+- Kotonya N, Toni F. Explainable automated fact-checking for public health claims. ACL Anthology. 2020:7740-7754. [CrossRef]
+
+- Barve Y, Saini JR. Detecting and classifying online health misinformation with 'Content Similarity Measure (CSM)' algorithm: an automated fact-checking-based approach. J Supercomput. 2023;79(8):9127-9156. [FREE Full text] [CrossRef] [Medline]
+
+- Vijjali R, Potluri P, Kumar S, Teki S. Two stage transformer model for COVID-19 fake news detection and fact checking.. arXiv. Preprint published online on November 26, 2020. [CrossRef]
+
+- Nabożny A, Balcerzak B, Wierzbicki A, Morzy M, Chlabicz M. Active annotation in evaluating the credibility of web-based medical information: guidelines for creating training data sets for machine learning. JMIR Med Inform. 2021;9(11):e26065. [FREE Full text] [CrossRef] [Medline]
+
+- Jawahar G, Sagot B, Seddah D. What does BERT learn about the structure of language? HAL open scince; 2019. Presented at: Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics; 2019 July 28 to August 2:3651-3657; Florence (Italy). [CrossRef]
+
+Abbreviations
+
+| BERT: bidirectional encoder representations from transformers |
+
+| MeSH: medical subject heading |
+
+| RF: random forest |
+
+| SVM: support vector machines |
+
+Edited by T Mackey; submitted 27.01.24; peer-reviewed by P Deka, CN Hang, O Ismaila; comments to author 14.03.24; revised version received 08.05.24; accepted 24.12.24; published 21.02.25.
+
+Copyright©Azadeh Bayani, Alexandre Ayotte, Jean Noel Nikiema. Originally published in JMIR Infodemiology ( 21.02.2025.
+
+This is an open-access article distributed under the terms of the Creative Commons Attribution License ( which permits unrestricted use, distribution, and reproduction in any medium, provided the original work, first published in JMIR Infodemiology, is properly cited. The complete bibliographic information, a link to the original publication on  as well as this copyright and license information must be included.

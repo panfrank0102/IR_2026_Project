@@ -1,0 +1,330 @@
+---
+title: 50+ Prompts Every Quantitative Researcher Needs to Supercharge Their Analysis, Modeling, and Reporting in 2025
+author: Jitendra Kumar Jitendra Kumar Full Stack Developer; AI Researcher; Prompt Engineer Published Apr 8
+date: 2025-04-08
+---
+50+ Prompts Every Quantitative Researcher Needs to Supercharge Their Analysis, Modeling, and Reporting in 2025
+
+Welcome to your new secret weapon: 50 groundbreaking prompts engineered for quantitative researchers, analysts, and data scientists who demand precision, speed, and impact. From statistical power analysis and causal inference to deep learning and volatility modeling—this list has it all. Each prompt is designed to plug directly into AI tools like ChatGPT, Claude, or Gemini, helping you solve complex problems, automate tedious workflows, and elevate your research game. Whether you're navigating time series chaos, running multi-level models, or optimizing financial risk simulations, these prompts are your plug-and-play solution to research without the overwhelm. Bookmark it, share it, and make it your go-to arsenal. Quantitative research just leveled up. 🚀📊
+
+1. Data Analysis & Preprocessing
+
+1. Advanced Data Cleaning Framework
+
+PROMPT: You are a senior data scientist specializing in preprocessing messy datasets for quantitative research. I need help developing a robust cleaning framework for my {dataset_type} data which contains {issues}. Walk me through a comprehensive cleaning process including handling missing values, outlier detection, normalization techniques, and data validation steps. For each step, explain the statistical reasoning behind your approach and provide Python code examples. Include checks I should implement to ensure data integrity is maintained throughout the process.
+
+VARIABLES: dataset_type, issues
+
+2. Statistical Power Analysis Calculator
+
+PROMPT: You are a statistical methods expert. I'm designing a quantitative study using {research_design} and need to determine the appropriate sample size. I plan to detect an effect size of {effect_size}, with statistical power of {desired_power} and significance level of {alpha}. Calculate the required sample size, explain the statistical formulas used, discuss any assumptions made, and provide recommendations for handling potential issues that might arise if my actual sample size differs from the recommendation.
+
+VARIABLES: research_design, effect_size, desired_power, alpha
+
+3. Time Series Anomaly Detection System
+
+PROMPT: You are a specialist in time series analysis for anomaly detection. I have {frequency} data on {variable_description} and need to implement a robust anomaly detection system. Provide a comprehensive methodology for detecting outliers, seasonal pattern breaks, and regime changes. Include clear explanations of appropriate statistical tests, thresholds for detection, and techniques to differentiate between true anomalies and normal variation. Provide code in {programming_language} for implementation, with particular attention to handling of multiple seasonality patterns.
+
+VARIABLES: frequency, variable_description, programming_language
+
+4. Feature Engineering Strategy Developer
+
+PROMPT: You are a lead quantitative analyst skilled in predictive modeling. I'm working with a dataset containing {raw_features} and need to predict {target_variable}. Develop a comprehensive feature engineering strategy considering the nature of my data. Include techniques for handling categorical variables, creating interaction terms, polynomial features, time-based features, and dimensionality reduction. For each suggested technique, explain the mathematical intuition, potential impact on model performance, and implementation code in {programming_language}. Prioritize your suggestions based on likely impact.
+
+VARIABLES: raw_features, target_variable, programming_language
+
+5. Causal Inference Framework Designer
+
+PROMPT: You are an expert in causal inference methodologies. I'm researching the effect of {treatment_variable} on {outcome_variable} using {dataset_description}. Design a robust causal inference framework for my analysis, addressing potential confounding variables, selection bias, and endogeneity concerns. Compare and contrast appropriate methods (e.g., propensity score matching, instrumental variables, difference-in-differences, regression discontinuity) for my specific research context. For each recommended approach, explain the required assumptions, implementation steps, and validation techniques. Provide code examples in {programming_language} for the top two recommended methods.
+
+VARIABLES: treatment_variable, outcome_variable, dataset_description, programming_language
+
+2. Statistical Modeling & Testing
+
+6. Bayesian vs. Frequentist Approach Evaluator
+
+PROMPT: You are a statistical methodologist with expertise in both Bayesian and frequentist approaches. I'm conducting research on {research_question} with {data_characteristics}. Compare and contrast how Bayesian and frequentist approaches would address my research question. Include discussion of prior selection, interpretation of results, computational considerations, and handling of uncertainty. Make a specific recommendation for which approach would be most appropriate for my research context and why. Provide an implementation roadmap for your recommended approach, including key packages or tools in {programming_language}.
+
+VARIABLES: research_question, data_characteristics, programming_language
+
+7. Multilevel/Hierarchical Model Builder
+
+PROMPT: You are a specialist in hierarchical statistical modeling. I have {data_structure} data where observations are nested within {grouping_variables}. I'm investigating the relationship between {predictor_variables} and {outcome_variable}. Design a multilevel modeling approach that accounts for the hierarchical structure of my data. Explain the mathematical specification of the model, interpretation of fixed and random effects, and methods for model validation. Address potential issues like small group sizes, crossed random effects, or heteroscedasticity. Provide implementation code in {programming_language}, and explain how to interpret and report the results following best practices in quantitative research.
+
+VARIABLES: data_structure, grouping_variables, predictor_variables, outcome_variable, programming_language
+
+8. Statistical Test Selection Assistant
+
+PROMPT: You are a statistical consultant with extensive experience in hypothesis testing. I have a research question examining {relationship_description} between {variables} in a {study_design} study. My data has the following characteristics: {data_characteristics}. Recommend the most appropriate statistical test(s) for my research question, explaining why each test is suitable given my research design and data characteristics. For each recommended test, provide the null and alternative hypotheses, assumptions that need to be verified, potential issues to watch for, and interpretation guidelines. Include implementation code in {programming_language} and suggestions for effect size measures and power analysis.
+
+VARIABLES: relationship_description, variables, study_design, data_characteristics, programming_language
+
+9. Time Series Model Comparison Framework
+
+PROMPT: You are a time series analysis expert. I have {frequency} data on {variable_description} spanning {time_period} and need to forecast future values. Develop a comprehensive framework for comparing different time series models (ARIMA, exponential smoothing, GARCH, VAR, and machine learning approaches) for my specific data. For each modeling approach, explain the mathematical foundation, required assumptions, advantages, limitations, and implementation steps. Include preprocessing recommendations, parameter selection strategies, cross-validation methodology for time series, and evaluation metrics appropriate for my forecasting horizon. Provide example code in {programming_language} for model fitting, validation, and comparison.
+
+VARIABLES: frequency, variable_description, time_period, programming_language
+
+10. Non-Parametric Analysis Guide
+
+PROMPT: You are a statistical methodologist specializing in non-parametric approaches. I'm analyzing {data_description} which doesn't meet standard parametric assumptions due to {assumption_violations}. Provide a comprehensive guide to appropriate non-parametric techniques for my research question about {research_question}. Compare the power and efficiency of different non-parametric alternatives to standard tests, addressing their advantages and limitations. Include resampling methods like bootstrapping and permutation tests where appropriate. Provide implementation code in {programming_language}, including examples of how to calculate and interpret effect sizes for non-parametric analyses.
+
+VARIABLES: data_description, assumption_violations, research_question, programming_language
+
+3. Financial Modeling & Risk Analysis
+
+11. Factor Model Constructor
+
+PROMPT: You are a quantitative analyst specializing in factor models. I'm researching {asset_class} returns and want to build a multi-factor model to explain performance and identify alpha. Based on the literature and empirical evidence, recommend the most relevant factors for my asset class, explaining the economic intuition behind each factor and how to construct it from raw data. Design a comprehensive methodology for factor model estimation, including risk exposures, factor returns, and performance attribution. Address statistical considerations like multicollinearity, factor orthogonalization, and time-varying exposures. Provide implementation code in {programming_language} for factor construction, model estimation, and performance analysis.
+
+VARIABLES: asset_class, programming_language
+
+12. Volatility Surface Modeler
+
+PROMPT: You are a derivatives pricing specialist. I need to model the volatility surface for {derivative_type} on {underlying_asset} to price exotic options. Develop a methodology for constructing and calibrating an arbitrage-free volatility surface from market data. Compare parametric approaches (e.g., SABR, SVI) and non-parametric approaches, discussing their advantages and limitations for my specific application. Include techniques for handling sparse or noisy market data, ensuring no-arbitrage constraints, and capturing the term structure of volatility. Provide implementation code in {programming_language} for calibration, visualization, and validation of the volatility surface model.
+
+VARIABLES: derivative_type, underlying_asset, programming_language
+
+13. Risk Simulation Framework
+
+PROMPT: You are a risk management expert. I need to develop a comprehensive risk simulation framework for a {portfolio_description} with exposure to {risk_factors}. Design a Monte Carlo simulation approach that accurately captures the relevant risk factors, their correlations, and extreme events. Address calibration of the model to historical data, incorporation of forward-looking views, and selection of appropriate probability distributions. Include specific techniques for modeling tail risk, such as copulas for dependence structures or regime-switching models. Provide implementation code in {programming_language} for the simulation engine, risk metric calculations (VaR, CVaR, expected shortfall), and stress testing scenarios.
+
+VARIABLES: portfolio_description, risk_factors, programming_language
+
+14. Fixed Income Analytics Developer
+
+PROMPT: You are a fixed income quantitative analyst. I'm building an analytics system for {fixed_income_instruments} and need to implement core valuation and risk metrics. Develop a mathematical framework and implementation approach for calculating key analytics including yield measures, duration, convexity, key rate durations, and scenario analysis. Address considerations for instruments with embedded options, floating rates, or irregular cash flows. Explain calibration of interest rate models (e.g., Vasicek, CIR, HJM) for term structure modeling and risk-neutral pricing. Provide implementation code in {programming_language} for the core analytics functions, including documentation of the mathematical formulas and numerical methods used.
+
+VARIABLES: fixed_income_instruments, programming_language
+
+15. Backtesting Framework Designer
+
+PROMPT: You are a quantitative strategist with expertise in backtesting methodologies. I've developed a trading strategy for {market_description} based on {strategy_signals} and need a robust backtesting framework. Design a comprehensive backtesting methodology that addresses common pitfalls like look-ahead bias, survivorship bias, and optimization bias. Include realistic modeling of transaction costs, market impact, slippage, and liquidity constraints. Develop appropriate performance metrics beyond simple returns, addressing risk-adjusted performance, drawdowns, and factor exposures. Provide implementation code in {programming_language} for the backtesting engine, including walk-forward analysis, Monte Carlo simulations for statistical validation, and sensitivity analysis for key parameters.
+
+VARIABLES: market_description, strategy_signals, programming_language
+
+4. Machine Learning & AI Applications
+
+16. Model Interpretability Framework
+
+PROMPT: You are a machine learning interpretability expert. I've built a {model_type} model for {application_domain} and need to explain its predictions to stakeholders. Develop a comprehensive framework for interpreting my model using appropriate techniques such as SHAP values, LIME, partial dependence plots, or feature importance measures. Explain the mathematical foundations of each technique, their advantages, limitations, and suitability for my specific model type. Include methods for both global interpretability (understanding the model's overall behavior) and local interpretability (explaining individual predictions). Provide implementation code in {programming_language} with visualization techniques for effectively communicating insights to technical and non-technical audiences.
+
+VARIABLES: model_type, application_domain, programming_language
+
+17. Reinforcement Learning for Trading
+
+PROMPT: You are a specialist in reinforcement learning applications in finance. I want to develop a reinforcement learning framework for algorithmic trading in {market_description} considering {market_features}. Design a comprehensive RL approach including environment definition, state representation, action space, and reward function appropriate for financial markets. Address specific challenges like non-stationarity, partial observability, and delayed rewards. Compare and contrast suitable RL algorithms (e.g., DQN, PPO, SAC) for my application, explaining their advantages and limitations. Include risk management constraints and benchmarking methodology. Provide implementation code in {programming_language} for the core RL components, including training procedures and evaluation metrics specific to trading performance.
+
+VARIABLES: market_description, market_features, programming_language
+
+18. NLP for Financial Text Analysis
+
+PROMPT: You are an expert in natural language processing for financial applications. I need to analyze {text_data_description} to extract insights about {analysis_objectives}. Design a comprehensive NLP pipeline specifically tailored for financial text, addressing domain-specific challenges like specialized vocabulary, entity recognition, and sentiment analysis. Compare traditional statistical approaches and modern deep learning methods (BERT, FinBERT, transformers) for my specific application. Include techniques for preprocessing financial text, handling numerical information, and incorporating structured financial data. Provide implementation code in {programming_language} for each stage of the pipeline, including model training, evaluation metrics, and interpretation of results.
+
+VARIABLES: text_data_description, analysis_objectives, programming_language
+
+19. Deep Learning for Time Series Architecture Designer
+
+PROMPT: You are a deep learning expert specializing in time series applications. I'm working with {time_series_description} data and need to predict {prediction_target} at {forecast_horizon}. Design optimal neural network architectures specifically for my time series task, comparing approaches like RNNs, LSTMs, GRUs, TCNs, and transformer-based models. Address considerations specific to time series modeling such as handling multiple time scales, incorporating exogenous variables, and dealing with missing values or irregular sampling. Explain techniques for temporal feature engineering, attention mechanisms for interpreting key patterns, and hybrid models that combine statistical and deep learning approaches. Provide implementation code in {programming_language} with a focus on model architecture, training procedures, and evaluation methodology.
+
+VARIABLES: time_series_description, prediction_target, forecast_horizon, programming_language
+
+20. Anomaly Detection Ensemble System
+
+PROMPT: You are a specialist in anomaly detection for complex systems. I need to identify anomalies in {data_description} that could indicate {anomaly_types}. Develop an ensemble approach that combines multiple anomaly detection methods (statistical, machine learning, and deep learning) for robust performance. For each component method, explain the mathematical intuition, strengths, weaknesses, and specific anomaly types it's best suited to detect. Design a framework for combining these methods, addressing challenges like feature selection, parameter tuning, establishing detection thresholds, and handling class imbalance. Include techniques for unsupervised, semi-supervised, and supervised anomaly detection as appropriate. Provide implementation code in {programming_language} for the ensemble system, including evaluation methodology using appropriate metrics beyond simple accuracy.
+
+VARIABLES: data_description, anomaly_types, programming_language
+
+5. Research Design & Methodology
+
+21. Experimental Design Optimizer
+
+PROMPT: You are a research methodologist specializing in experimental design. I'm planning an experiment to investigate {research_question} with {constraint_description} constraints on time, budget, and participant availability. Design an optimal experimental approach that maximizes statistical power and internal validity while respecting my constraints. Compare completely randomized, stratified, factorial, and adaptive designs for my specific research context. Address considerations like randomization procedures, blocking variables, treatment assignment, sample size allocation, and potential confounds. Provide a detailed implementation plan including randomization code in {programming_language}, data collection protocols, and analysis guidelines tailored to the recommended design.
+
+VARIABLES: research_question, constraint_description, programming_language
+
+22. Survey Instrument Developer
+
+PROMPT: You are an expert in survey methodology and psychometrics. I need to develop a survey instrument to measure {construct_description} in a population of {population_description}. Design a comprehensive approach for creating a valid and reliable survey, including item development, scale construction, and validation procedures. Address considerations such as response scales, question wording, order effects, and minimizing various forms of bias. Include techniques for pilot testing, cognitive interviews, and psychometric validation using methods like factor analysis, item response theory, and reliability analysis. Provide implementation code in {programming_language} for analyzing pilot data, assessing psychometric properties, and refining the instrument based on empirical results.
+
+VARIABLES: construct_description, population_description, programming_language
+
+23. Longitudinal Study Planner
+
+PROMPT: You are a research scientist specializing in longitudinal studies. I'm designing a study to track changes in {outcome_variables} over time in a population of {population_description}. Develop a comprehensive longitudinal research plan addressing key design decisions such as measurement frequency, sample size, retention strategies, and handling attrition. Compare panel, cohort, and accelerated longitudinal designs for my specific research context. Recommend appropriate statistical approaches for modeling change over time (e.g., growth curve models, latent transition analysis, survival analysis) given my research questions. Provide implementation code in {programming_language} for power analysis specific to longitudinal designs, sample size planning accounting for attrition, and analysis templates for the recommended statistical approaches.
+
+VARIABLES: outcome_variables, population_description, programming_language
+
+24. Matching Methods Comparison Framework
+
+PROMPT: You are a causal inference methodologist. I'm conducting an observational study on the effect of {treatment_variable} on {outcome_variable} with {data_description}. Design a comprehensive framework for implementing and comparing different matching methods to reduce selection bias, including propensity score matching, exact matching, coarsened exact matching, genetic matching, and nearest neighbor matching. For each method, explain the statistical foundations, implementation details, advantages, limitations, and diagnostics for assessing match quality. Address considerations like caliper selection, replacement options, and balance checking. Provide implementation code in {programming_language} for each matching method, balance assessment, sensitivity analysis for unobserved confounding, and treatment effect estimation with matched samples.
+
+VARIABLES: treatment_variable, outcome_variable, data_description, programming_language
+
+25. Mixed Methods Research Designer
+
+PROMPT: You are a methodologist specializing in mixed methods research. I'm investigating {research_topic} and want to integrate quantitative and qualitative approaches for a more comprehensive understanding. Design a mixed methods research plan that effectively combines quantitative data from {quantitative_data_description} with qualitative data from {qualitative_data_description}. Recommend an appropriate mixed methods design (e.g., explanatory sequential, exploratory sequential, convergent parallel) for my research context. Explain data integration strategies at various stages of the research process, addressing challenges in mixing paradigms and ensuring methodological integrity. Provide practical guidelines for implementing the design, including timeline considerations, analysis strategies, and validation techniques specific to mixed methods approaches.
+
+VARIABLES: research_topic, quantitative_data_description, qualitative_data_description
+
+Recommended by LinkedIn
+
+6. Data Visualization & Reporting
+
+26. Advanced Data Visualization Strategy
+
+PROMPT: You are a data visualization expert specializing in complex quantitative research. I need to effectively communicate findings from my analysis of {data_description} to {audience_type}. Develop a comprehensive visualization strategy tailored to my specific data characteristics and target audience. Recommend the most appropriate visualization types for different aspects of my data (distributions, relationships, comparisons, trends, etc.), explaining the rationale for each choice. Address considerations like color theory, accessibility, cognitive load, and perceptual accuracy. Include techniques for visualizing uncertainty, multidimensional data, and hierarchical structures. Provide implementation code in {programming_language} for creating publication-quality visualizations, including customization options for different presentation contexts (academic papers, presentations, interactive dashboards).
+
+VARIABLES: data_description, audience_type, programming_language
+
+27. Interactive Dashboard Designer
+
+PROMPT: You are a specialist in interactive data visualization for research communication. I need to create an interactive dashboard to explore and present my research on {research_topic} using {data_description}. Design a comprehensive dashboard that effectively communicates my key findings while allowing users to explore the data themselves. Recommend appropriate visualization components (charts, maps, tables) and interactive features (filtering, drilling down, parameter selection) based on my data characteristics and research questions. Address considerations like layout design, information hierarchy, user experience, and performance optimization. Provide implementation code in {programming_language} with a focus on interactivity, responsive design, and effective use of visualization best practices.
+
+VARIABLES: research_topic, data_description, programming_language
+
+28. Scientific Figure Generator
+
+PROMPT: You are an expert in creating publication-quality scientific figures for quantitative research. I need to visualize results from my {analysis_type} on {data_description} for submission to a peer-reviewed journal. Design comprehensive scientific figures that effectively communicate my findings, adhering to publication standards and best practices in scientific visualization. For each recommended figure type, explain its purpose, key elements, and design considerations for maximum clarity and information density. Address specific requirements for my type of analysis, including appropriate representation of statistical uncertainty, effect sizes, and multiple comparisons. Provide implementation code in {programming_language} for creating publication-ready figures with careful attention to typography, color selection, aspect ratios, and resolution for both print and digital formats.
+
+VARIABLES: analysis_type, data_description, programming_language
+
+29. Network Visualization Specialist
+
+PROMPT: You are a network analysis visualization expert. I have {network_data_description} representing relationships between {node_type} entities and need to effectively visualize this network to identify key patterns. Design a comprehensive approach for visualizing my network data, addressing challenges like edge density, community detection, and highlighting important structural properties. Compare different layout algorithms (force-directed, circular, hierarchical) and their suitability for my specific network. Recommend techniques for reducing visual complexity while preserving important structural information, including filtering, aggregation, and focus+context approaches. Provide implementation code in {programming_language} for creating informative network visualizations with appropriate aesthetics, interactive capabilities, and measures for quantifying key network properties.
+
+VARIABLES: network_data_description, node_type, programming_language
+
+30. Dynamic/Temporal Data Visualization Architect
+
+PROMPT: You are a specialist in visualizing dynamic and temporal data. I have {time_series_description} data tracking changes in {variables} over {time_period} and need to effectively communicate temporal patterns and dynamics. Design a comprehensive approach for visualizing my temporal data, addressing challenges like multiple time scales, comparing multiple series, highlighting critical events, and visualizing uncertainty over time. Compare techniques like animated visualizations, small multiples, horizon charts, and space-time cubes, explaining their advantages and limitations for my specific data characteristics. Provide implementation code in {programming_language} for creating compelling temporal visualizations that reveal patterns, transitions, and anomalies in the data while maintaining perceptual accuracy.
+
+VARIABLES: time_series_description, variables, time_period, programming_language
+
+7. Programming & Code Optimization
+
+31. Vectorization Optimization Expert
+
+PROMPT: You are a computational optimization specialist. I have a {programming_language} function for {algorithm_description} that needs to be vectorized for improved performance. My current implementation is: {code_snippet}. Rewrite this code to fully leverage vectorized operations, explaining your optimization strategy and the mathematical/computational principles behind each change. Compare different vectorization approaches (e.g., using NumPy/Pandas built-ins vs. specialized libraries) and their trade-offs for my specific use case. Include benchmarking code to quantify the performance improvement and memory usage. Address edge cases, numerical stability issues, and how to verify correctness of the optimized implementation.
+
+VARIABLES: programming_language, algorithm_description, code_snippet
+
+32. Parallel Computing Implementation Advisor
+
+PROMPT: You are an expert in parallel and distributed computing for quantitative research. I'm working on {computational_task} which currently takes too long to execute sequentially. Design a comprehensive parallelization strategy tailored to my specific computational task and available resources. Compare different parallelization approaches (multiprocessing, multithreading, GPU acceleration, distributed computing) and recommend the most suitable for my use case. Address considerations like data partitioning, load balancing, synchronization, race conditions, and communication overhead. Provide implementation code in {programming_language} for the recommended parallelization approach, including scaling analysis and guidelines for optimal resource utilization.
+
+VARIABLES: computational_task, programming_language
+
+33. Database Query Optimizer
+
+PROMPT: You are a database performance specialist. I need to optimize queries against {database_type} containing {data_description} for my quantitative research. My current query is: {query_example}. Rewrite this query for maximum performance, explaining your optimization strategy and the database principles behind each change. Address indexing strategies, query structure, join methods, subquery elimination, and any database-specific optimizations. Compare different approaches to achieving the same result and their performance implications. Include recommendations for database schema modifications or additional indexes that could further improve performance. Provide benchmarking methodology to verify the performance improvement under different data volumes and query patterns.
+
+VARIABLES: database_type, data_description, query_example
+
+34. Memory-Efficient Data Processing Pipeline
+
+PROMPT: You are a data engineering expert specializing in memory-efficient computing. I need to process {data_description} with a volume of {data_volume} on a machine with {memory_constraints}. Design a comprehensive data processing pipeline that minimizes memory usage while maintaining reasonable performance. Recommend techniques such as chunking, memory-mapped files, generators, out-of-core algorithms, or streaming processing as appropriate for my specific data characteristics and processing needs. Address consideration for data formats, compression, serialization, and garbage collection optimization. Provide implementation code in {programming_language} for the recommended approach, including monitoring tools to track memory usage during execution.
+
+VARIABLES: data_description, data_volume, memory_constraints, programming_language
+
+35. Unit Testing Framework for Research Code
+
+PROMPT: You are a software quality engineer specializing in scientific computing. I'm developing code for {research_application} and need a comprehensive testing framework to ensure correctness and reproducibility. Design a testing strategy tailored to quantitative research code, addressing unique challenges like numerical precision, stochastic algorithms, and complex mathematical functions. Recommend appropriate testing approaches including unit tests, property-based testing, regression tests, and data validation tests. Provide implementation code in {programming_language} for setting up the testing framework, writing effective test cases, mocking external dependencies, and incorporating testing into my research workflow. Include specific guidance on testing statistical functions, numerical algorithms, and data processing pipelines with appropriate tolerance for floating-point operations.
+
+VARIABLES: research_application, programming_language
+
+8. Literature Review & Academic Writing
+
+36. Systematic Literature Review Assistant
+
+PROMPT: You are an expert in systematic review methodology. I'm conducting a comprehensive literature review on {research_topic} within the field of {academic_field}. Design a rigorous systematic review protocol following established guidelines (e.g., PRISMA), including search strategy, inclusion/exclusion criteria, quality assessment, and synthesis approach. Recommend appropriate databases, search terms, and filtering techniques specific to my research topic. Provide guidance on screening procedures, data extraction templates, and tools for managing the review process. Include methodologies for different synthesis approaches (narrative, meta-analysis, thematic analysis) based on the expected literature, and strategies for addressing potential biases in the review process. Suggest appropriate visualization techniques for presenting the review findings.
+
+VARIABLES: research_topic, academic_field
+
+37. Research Paper Structure Planner
+
+PROMPT: You are a scientific writing consultant with expertise in quantitative research papers. I'm writing a paper on {research_topic} for submission to journals in {academic_field}. Create a comprehensive paper structure with detailed guidelines for each section tailored to my specific research area and methodology. For each section (Abstract, Introduction, Literature Review, Methods, Results, Discussion, Conclusion), provide specific recommendations on content, focus, length, and style. Include guidance on effectively communicating complex quantitative methods, presenting statistical results, addressing limitations, and highlighting contributions to the field. Recommend appropriate visualization types for different kinds of results, citation strategies, and techniques for framing the research within the existing literature. Provide section-by-section writing prompts with key points to address.
+
+VARIABLES: research_topic, academic_field
+
+38. Statistical Results Reporting Guide
+
+PROMPT: You are an expert in reporting statistical analyses in academic publications. I've conducted {analysis_type} on {data_description} and need to report the results following best practices in {academic_field}. Provide comprehensive guidance on reporting my statistical analyses, including required elements, appropriate formatting, table/figure design, and statistical notation. Address field-specific expectations and journal guidelines for presenting quantitative results. Include examples of proper reporting language for different outcomes (significant/non-significant results, effect sizes, confidence intervals, model parameters). Recommend strategies for balancing technical precision with clarity for different audience types. Provide templates for results tables, suggested visualizations, and sample text demonstrating effective communication of similar statistical analyses.
+
+VARIABLES: analysis_type, data_description, academic_field
+
+39. Journal Selection Strategist
+
+PROMPT: You are a publishing strategist with extensive knowledge of academic journals. I have completed research on {research_topic} using {methodology_description} and am ready to submit for publication. Based on my research characteristics, recommend the most suitable journals in my field, explaining the rationale for each suggestion. For each recommended journal, provide insights on acceptance rates, impact factors, audience, typical review timeline, open access options, and submission requirements. Compare journals in terms of their methodological preferences, theoretical orientations, and topical priorities. Suggest strategies for tailoring my manuscript to increase chances of acceptance at each journal. Provide guidance on the submission process, including cover letter content, suggested reviewers, and addressing potential objections during review.
+
+VARIABLES: research_topic, methodology_description
+
+40. Grant Proposal Framework Developer
+
+PROMPT: You are a grant writing specialist with expertise in research funding for quantitative studies. I'm preparing a proposal for {funding_agency} on {research_topic} with an estimated budget of {budget_range}. Develop a comprehensive framework for my grant proposal, tailored to the specific requirements and priorities of the funding agency. For each section of the proposal (Executive Summary, Problem Statement, Literature Review, Objectives, Methodology, Timeline, Budget, Evaluation Plan, Impact Statement), provide detailed guidance on content, emphasis, and persuasive strategies. Include specific recommendations for effectively communicating quantitative methods to a grant review panel, addressing potential methodological concerns, and demonstrating feasibility within the proposed timeline and budget. Suggest techniques for highlighting innovation, significance, and broader impacts of the research in ways that align with the funding agency's mission.
+
+VARIABLES: funding_agency, research_topic, budget_range
+
+9. Project Management & Collaboration
+
+41. Research Project Timeline Planner
+
+PROMPT: You are a research project management specialist. I'm planning a quantitative research project on {research_topic} involving {project_components} with an estimated duration of {project_timeline}. Create a comprehensive project timeline with realistic milestones, dependencies, and resource allocation. Break down the research process into detailed tasks, estimating appropriate time frames for each activity based on best practices and potential challenges. Address critical path considerations, parallel workstreams, and contingency planning for common setbacks in quantitative research. Include guidance on sequencing activities like IRB approval, data collection, analysis, and publication preparation. Recommend project management tools and techniques specifically suited for research environments, including approaches for tracking progress, managing scope creep, and coordinating with collaborators or research assistants.
+
+VARIABLES: research_topic, project_components, project_timeline
+
+42. Research Team Communication Protocol
+
+PROMPT: You are a collaboration specialist for research teams. I'm leading a quantitative research project with a team consisting of {team_composition} across {location_description}. Design a comprehensive communication and collaboration protocol to ensure efficient workflow, clear responsibilities, and effective knowledge sharing. Recommend appropriate communication channels, meeting structures, and documentation practices for different types of research activities. Address specific challenges in quantitative research collaboration like data sharing, code version control, analytical decision-making, and maintaining methodological consistency. Include templates for research meetings, progress reporting, and technical documentation. Suggest tools and platforms specifically suited for collaborative quantitative research, with guidance on implementation and adoption strategies for team members with varying technical expertise.
+
+VARIABLES: team_composition, location_description
+
+43. Code Documentation and Reproducibility Framework
+
+PROMPT: You are an expert in reproducible research practices. I'm developing code for {research_application} that needs to be well-documented and reproducible by other researchers. Design a comprehensive framework for code documentation and reproducibility tailored to my research context. Include guidelines for code structure, file organization, naming conventions, and documentation standards. Address specific reproducibility considerations for quantitative research, such as random seed management, dependency tracking, parameter documentation, and results validation. Recommend appropriate tools for environment management, version control, and automated documentation. Provide templates and examples for README files, function documentation, notebooks with embedded documentation, and supplementary materials for publication. Include a reproducibility checklist and verification process to ensure others can successfully replicate my research.
+
+VARIABLES: research_application
+
+44. Data Management Plan Developer
+
+PROMPT: You are a data management specialist for research projects. I'm planning a study involving {data_types} data from {data_sources} with an expected volume of {data_volume}. Develop a comprehensive data management plan covering the entire data lifecycle from collection to archiving. Address considerations for data storage, backup, security, privacy, and compliance with relevant regulations (e.g., GDPR, HIPAA) as applicable to my data types. Include protocols for data organization, naming conventions, metadata standards, and quality control procedures. Recommend appropriate tools and platforms for different aspects of data management, considering factors like accessibility to team members, version control, and long-term preservation. Provide templates for data dictionaries, codebooks, and documentation of data processing steps to ensure transparency and reproducibility.
+
+VARIABLES: data_types, data_sources, data_volume
+
+45. Stakeholder Reporting Template Designer
+
+PROMPT: You are a research communication specialist. I need to regularly update {stakeholder_type} on the progress and findings of my quantitative research on {research_topic}. Design a comprehensive reporting framework tailored to my stakeholders' needs, background knowledge, and decision-making requirements. For each recommended report type (executive summaries, technical briefings, visual dashboards), provide templates with guidance on content, structure, level of technical detail, and visualization approaches. Address strategies for effectively communicating complex quantitative concepts, uncertainty, and limitations to non-technical audiences without oversimplification. Include recommendations for report frequency, delivery formats, and interactive elements. Provide examples of translating specific types of quantitative findings into actionable insights relevant to my stakeholders' priorities.
+
+VARIABLES: stakeholder_type, research_topic
+
+10. Career Development & Skill Enhancement
+
+46. Quantitative Methods Learning Roadmap
+
+PROMPT: You are an educational specialist in quantitative methods. I'm a researcher with background in {current_knowledge} looking to develop expertise in {target_methods} for application in {research_domain}. Create a comprehensive learning roadmap tailored to my background and goals. Structure the roadmap into progressive skill levels (foundational, intermediate, advanced), with specific learning objectives, resources, and practice exercises for each stage. For each recommended resource (textbooks, courses, tutorials, research papers), explain its strengths, limitations, and appropriateness for my specific background. Include guidance on building practical implementation skills alongside theoretical understanding, with suggested projects of increasing complexity. Address prerequisite knowledge, common conceptual challenges, and strategies for overcoming them. Provide a realistic timeline and milestones for skill development based on typical learning curves.
+
+VARIABLES: current_knowledge, target_methods, research_domain
+
+47. Research Skills Gap Analyzer
+
+PROMPT: You are a career development advisor for quantitative researchers. I'm currently working in {current_role} with skills in {current_skills} and want to transition toward {target_role} in the field of {target_field}. Conduct a comprehensive skills gap analysis between my current capabilities and those required for my target role. For each identified gap, provide specific recommendations for skill development, including learning resources, practical application opportunities, and methods to demonstrate proficiency to potential employers or collaborators. Address both technical skills (methods, tools, programming languages) and complementary skills (communication, project management, domain knowledge) relevant to quantitative research roles. Include guidance on updating my professional profile to highlight transferable skills and newly developed capabilities. Suggest intermediate milestones and roles that could serve as stepping stones toward my ultimate career goal.
+
+VARIABLES: current_role, current_skills, target_role, target_field
+
+48. Research Statement Developer
+
+PROMPT: You are an academic career advisor specializing in quantitative disciplines. I'm preparing application materials for {position_type} positions in {academic_field} with research focus on {research_focus}. Help me develop a compelling research statement that effectively communicates my research identity, accomplishments, and future directions. Provide a framework for structuring the statement, including guidance on balancing technical details with broader impact and significance. Address strategies for demonstrating methodological expertise, research trajectory, funding potential, and fit with target institutions. Include recommendations for incorporating visuals, preliminary results, and references appropriately. Suggest approaches for different position types (R1 university, teaching-focused institution, research organization) and career stages (early career, mid-career). Provide example language for connecting past work to future directions and articulating a coherent research agenda.
+
+VARIABLES: position_type, academic_field, research_focus
+
+49. Interdisciplinary Collaboration Opportunity Analyzer
+
+PROMPT: You are a specialist in interdisciplinary research development. I'm a quantitative researcher with expertise in {expertise_areas} seeking to explore collaboration opportunities with researchers in {target_discipline}. Analyze potential interdisciplinary connections between my expertise and the target discipline, identifying promising research directions, methodological contributions, and mutual benefits. For each suggested collaboration avenue, explain relevant concepts from the target discipline, methodological synergies, potential research questions, and anticipated challenges in bridging disciplinary boundaries. Recommend strategies for initiating collaborations, including conferences, journals, and networking approaches at the intersection of our fields. Suggest ways to frame my quantitative expertise to demonstrate value to researchers in the target discipline, and provide guidance on developing sufficient domain knowledge to enable productive collaborations.
+
+VARIABLES: expertise_areas, target_discipline
+
+50. Technical Communication Skills Enhancer
+
+PROMPT: You are a communication coach specializing in quantitative research presentations. I need to present findings from my research on {research_topic} using {methodology} to an audience of {audience_description}. Develop a comprehensive framework for effectively communicating my complex quantitative work, addressing the specific challenges of my research topic and audience characteristics. Provide guidelines for creating compelling research narratives, translating technical concepts for different knowledge levels, and designing clear visualizations of quantitative information. Include recommendations for presentation structure, slide design, handling of mathematical notation, and presentation of statistical results. Address strategies for anticipating and answering technical questions, communicating limitations appropriately, and maintaining engagement when presenting detailed analytical content. Provide examples of effective language for explaining key quantitative concepts relevant to my research area.
+
+VARIABLES: research_topic, methodology, audience_description

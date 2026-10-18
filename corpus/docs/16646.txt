@@ -1,0 +1,204 @@
+---
+title: Mechanism of substrate transport and inhibition of the human LAT1-4F2hc amino acid transporter
+author: Author notes
+date: 2024-02-26
+---
+Abstract
+
+LAT1 (SLC7A5) is one of the representative light chain proteins of heteromeric amino acid transporters, forming a heterodimer with its heavy chain partner 4F2hc (SLC3A2). LAT1 is overexpressed in many types of tumors and mediates the transfer of drugs and hormones across the blood-brain barrier. Thus, LAT1 is considered as a drug target for cancer treatment and may be exploited for drug delivery into the brain. Here, we synthesized three potent inhibitors of human LAT1, which inhibit transport of leucine with IC50 values between 100 and 250 nM, and solved the cryo-EM structures of the corresponding LAT1-4F2hc complexes with these inhibitors bound at resolution of up to 2.7 or 2.8 Å. The protein assumes an outward-facing occluded conformation, with the inhibitors bound in the classical substrate binding pocket, but with their tails wedged between the substrate binding site and TM10 of LAT1. We also solved the complex structure of LAT1-4F2hc with 3,5-diiodo-l-tyrosine (Diiodo-Tyr) at 3.4 Å overall resolution, which revealed a different inhibition mechanism and might represent an intermediate conformation between the outward-facing occluded state mentioned above and the outward-open state. To our knowledge, this is the first time that the outward-facing conformation is revealed for the HAT family. Our results unveil more important insights into the working mechanisms of HATs and provide a structural basis for future drug design.
+
+Similar content being viewed by others
+
+Introduction
+
+L-type amino acid transporter 1 (LAT1, also known as SLC7A5) mediates the pH-independent and sodium-independent exchanging transport of the large neutral amino acids, thyroid hormones, and pharmaceutical drugs across the plasma membrane1,2,3. As a light chain protein, LAT1 is covalently linked with the heavy chain protein 4F2hc (also known as SLC3A2) through a conserved disulfide bond, forming a heterodimeric LAT1-4F2hc complex that belongs to the heteromeric amino acid transporters (HAT) family. 4F2hc is essential for plasma membrane localization, stability, and the transport activity of LAT14. LAT1 is highly expressed in the placenta3,5,6 and at the blood-brain barrier (BBB)7, mediating the transport of drugs and hormones across the BBB8. LAT1 is also overexpressed in many types of tumor cells6, continuously supplying amino acids for tumor cell growth and stimulating the activity of the mechanistic target of rapamycin (mTOR) by transporting leucine into cells9,10,11. Therefore, LAT1 is a potential drug target in cancer but it may also be exploited for drug delivery into the brain. The inward-open conformation cryo-EM structures of the human LAT1-4F2hc complex in its apo state or with the non-specific inhibitor 2-amino-2-norbornanecarboxylic acid (BCH) bound and some eukaryotic homologs of the HAT family were solved12,13,14,15. However, structures of LAT1 or other HAT family members in other conformations with or without inhibitors bound are not available yet. The atomic structures of prokaryotic homologs were commonly used to generate the homology models of LAT116,17,18,19,20,21,22,23,24, due to the lack of an experimental structure with LAT1 in an outward-facing conformation.
+
+There are more than 100 inhibitors of LAT1 reported8, most of which are amino acid derivatives. However, only few of them are potent and selective, including the most advanced compound JPH203, a triiodothyronine (T3)-derived amino acid, which is currently being evaluated in a Phase II clinical trial (UMIN000034080) in patients with advanced biliary tract cancers25,26. Apart from JPH203 and JPH203-related structures, other amino acid-based LAT1 inhibitors were also reported, including, for example, substrate tyrosine derivatives such as Diiodo-Tyr23, certain meta-substituted phenylalanine derivatives27, and KMH-23328. In addition to amino acid-based inhibitors, other modified amino acids have also been reported to be improved LAT-1 substrates, such as certain conformationally restricted phenylalanine derivatives29. In particular, the alkylating agent DL-2-amino-7-bis[(2-chloroethyl)amino]-l,2,3,4-tetrahydro-2-naphthoic acid has been shown to be a potent competitive inhibitor of BCH transport in murine L1210 leukemic cells, and to possess enhanced in vitro antitumor activity and reduced myelo-suppressive activity when compared to the clinically approved drug melphalan30.
+
+In this work, we designed and synthesized three bicyclic meta-tyrosine-based LAT1 inhibitors, designated JX-075, JX-078, and JX-119. We next solved the cryo-EM structures of the human LAT1-4F2hc complex bound with each of these three inhibitors at a resolution of 2.7 Å. These inhibitor-bound structures adopt an outward-occluded conformation and have undergone significant conformational changes compared with the inward-facing conformation, while the interaction interfaces between LAT1 and 4F2hc remain largely conserved. The amino acid moiety of the inhibitors is bound to the classical binding site in unwound regions of the transmembrane helix (TM) 1 and 6 (TM1 and TM6), while the hydrophobic tail moiety is stuck between the substrate binding site and TM10, thus preventing the rotation of TM10 of LAT1 during the transport cycle. Additionally, we also solved the structure of the LAT1-4F2hc complex bound with Diiodo-Tyr. Structural comparison suggested that this structure might represent an intermediate conformation between the outward-facing occluded and outward-open states. In summary, these results provide important structural insights into the working mechanism of HATs and clues for drug design.
+
+Results
+
+Synthesis and biochemical characterizations of LAT1 inhibitors
+
+Merging previous literature findings with our own recent observation of the moderate LAT1 inhibitory activity of O-benzyl-l-meta-tryrosine with the half maximal inhibitory concentration (IC50) of 15 μM (Müller, J., Rubin, M., Gertsch, J., Altmann, K.-H., unpublished data) eventually led to the design and synthesis of the three bicyclic meta-tyrosine derivatives JX-075, JX-078, and JX-119 (Fig. 1a). For the details of the synthesis of these compounds, please see the supplementary information. The constrained L-meta-tyrosine derivatives JX-075, JX-078, and JX-119 all inhibit transport of [3H]-L-leucine into HT-29 cells, which are known to express high levels of LAT1, with IC50 values between 100 and 250 nM (Table 1 and Supplementary Fig. S1). In addition, JX-075, JX-078, and JX-119 did not induce measurable leucine efflux at a concentration of up to 100 μM, indicating that none of these compounds is a substrate for LAT1 (Supplementary Fig. S2).
+
+Structural determination of LAT1-4F2hc complex with inhibitors bound
+
+To investigate the interactions of LAT1 with the above inhibitors, we solved the cryo-EM structures of the human LAT1-4F2hc complex bound with each compound at resolution of up to 2.7 or 2.8 Å (Supplementary Figs. S3–S6). The details of sample preparation, data collection and processing, and model building can be found in the "Materials and methods" section. While the global structures of the LAT1-4F2hc complexes with inhibitors bound are similar to each other and also similar to the previously solved structures of the LAT1-4F2hc complex, as an important difference, LAT1 now exhibits an outward-occluded conformation (Fig. 1b and Supplementary Figs. S7 and S8). For reasons of clarity, only the structure of LAT1 with JX-078 bound is used for structural analysis in the following discussion (Fig. 1b, c).
+
+JX-078 bound LAT1
+
+The inhibitor JX-078 is bound in the center of LAT1 in a similar way as BCH (Supplementary Fig. S9), with the carboxyl oxygen atoms and the ammonium group being hydrogen bonded with main chain atoms in the unwound regions of TM1 and TM6, respectively. The carboxyl oxygen atom of JX-078 is also hydrogen bonded with the hydroxyl oxygen of Tyr289 on TM7 through a water molecule, similar to the bacterial homolog31 (Fig. 2a). The hydrophobic tail of JX-078 is surrounded by the side chains of the conserved hydrophobic residues Ile140 on TM3, Phe252 on TM6, and Val396 and Ile397 on TM10, pushing away TM10 and partially disrupting the secondary structure of TM3 and TM10. This results in the outward-occluded conformation by locking TM10 in place; the latter is believed to rotate during the transition between the inward-facing and the outward-facing conformation (Fig. 2b, c and Supplementary Figs. S9 and S10). The side chain of the gating residue Phe252 on TM6 sits above the bound inhibitor, thereby blocking the putative transport path. JX-075 and JX-119 displayed a similar binding pattern (Fig. 2d).
+
+LAT1 with Diiodo-Tyr bound
+
+To further investigate the inhibition mechanism of LAT1, we chose Diiodo-Tyr, which has been reported to inhibit LAT1 with an IC50 of 7.9 μM, as a promising candidate23. The cryo-EM structure of the Diiodo-Tyr bound LAT1-4F2hc complex was solved at 3.4 Å overall resolution, which also exhibits an outward-facing occluded conformation with a slight but distinct difference in the inhibitor binding pattern (Fig. 3a). Again, the α-carboxylate group and the protonated α-amino group of the inhibitor form hydrogen bonds with main chain atoms in the unwound regions of TM1 and TM6 of LAT1, respectively. The phenolic hydroxyl group is hydrogen bonded with the side chain of Tyr259 on TM6. The side chain of Diiodo-Tyr interacts with Phe252 on TM6 and Phe400 on TM10 (Fig. 3b, c) without disrupting the secondary structure of TM10. Diiodo-Tyr might lock LAT1 in an outward-facing conformation due to steric constraints imposed by the bulky iodine substituents. The Tyr259 and Phe400 of LAT1 are not very conserved among light chains of HAT, suggesting the binding site for Diiodo-Tyr can be used to develop homolog-specific inhibitors (Supplementary Fig. S11).
+
+Outward-occluded conformation of LAT1
+
+The outward-occluded structure of the LAT1-4F2hc complex with JX-078 bound shows dramatic changes compared to the inward-open conformation (Fig. 4a, Supplementary Fig. S10a, and Movie S1). The extracellular domain (ECD) of 4F2hc rotates by about 5.3° compared with the inward-open conformation. The interfaces between LAT1 and 4F2hc are partially conserved in the outward-occluded conformation, including the intracellular interface and membrane region interface, whereas the extracellular interface exhibits an obvious shift (Fig. 4b). Lys533 of 4F2hc and Glu303 of LAT1, a residue pair interacting with each other in the inward-facing conformation, are now hydrogen bonded with Ser307 of LAT1 and Lys256 of 4F2hc in the JX-078 bound structure, respectively. Arg535 of 4F2hc is hydrogen bonded only with Thr163 of LAT1, no longer interacting with Gln304 of LAT1. The extracellular interface is conserved between the JX-078 bound and the Diiodo-Tyr bound structures (Supplementary Fig. S12a), which also shows dramatic changes compared with the inward-open conformation (Supplementary Fig. S10b and Movie S2). The different interaction patterns between LAT1 and 4F2hc stabilize different conformations of the light chain LAT1, supporting our previous hypothesis that 4F2hc might stabilize the scaffolding domain of LAT1 and facilitate substrate transport13.
+
+In the JX-078 bound outward-occluded conformation, the core domain of LAT1 formed by TMs 1, 2, 6, and 7 rotates by about 27°, compared with the inward-open conformation in a rocking bundle mode32,33, closing the intracellular vestibule and opening the extracellular vestibule (Fig. 4c). At the intracellular side of the outward-facing conformation, residues Arg348 and Arg355 on TM 8 are hydrogen bonded with residues Glu266 and Glu265 on the intracellular linker between TM6 and TM7 (IL6–7), respectively. Arg419 on TM10 and Arg427 on the intracellular linker between TM10 and TM11 (IL10–11) are hydrogen bonded with Glu105 on TM2 directly or via a water molecule, respectively (Fig. 4c). In addition to the hydrophilic interactions, the outward-facing conformation of LAT1 is also stabilized by hydrophobic interactions at the intracellular side, which involve Leu46 and Ile50 on the loop preceding TM1 (ILpre_TM1), Ile58 on TM1, Leu260 and Val263 on TM6, Met267 on IL6–7, Phe344, and Phe351 on TM8, Ile366, and Val374 on the intracellular linker between TM8 and TM9 (IL8–9), and Val502 on the C terminal loop (C_term_loop). The ILpre_TM1, which is near to C_term_loop, is only visible in the current outward-facing conformation (Fig. 4d) and invisible in the inward-facing conformation. Almost all of the above residues are conserved or conservatively substituted among all of the light chains of HAT (Supplementary Fig. S11), suggesting that the interactions described here also stabilize the outward-facing conformation of the other light chain members.
+
+The asymmetric movement of TM1 and TM6 of LAT1
+
+The Diiodo-Tyr bound LAT1-4F2hc complex exhibits an outward-occluded conformation similar to the JX-078 bound complex. However, clear conformational differences are visible between the two structures. Compared to the JX-078 bound structure, the ECD of 4F2hc rotates by 2.2° in the Diiodo-Tyr bound structure, whereas there is an about 6° rotation around the intracellular end of the core domain, when the hash domains (TMs 3, 4, 8, and 9) are superimposed (Fig. 5a, Supplementary Figs. S10c, S12b, and Movie S3). Further detailed structural comparison between the core domains indicates that TM6a and TM1b in the Diiodo-Tyr bound structure undergo a 15.5° and 3.7° rotation with respect to the JX-078 bound structure, respectively, whereas the other parts can be superimposed very well (Fig. 5b). The side chain of the gating residue Phe252 in the Diiodo-Tyr bound structure, though keeping the occluded conformation, is further pushed away from the substrate binding site with respect to that in the JX-078 bound structure (Fig. 5b).
+
+Discussion
+
+LAT1 is overexpressed in many cancer cells and regarded as a promising anticancer drug target as the inhibition of LAT1 significantly decreases the viability of cancer cells. In this work, we synthesized three potent LAT1 inhibitors, JX-075, JX-078, and JX-119, and solved the complex structures of these inhibitors with the LAT1-4F2hc complex using cryo-EM. We also solved the cryo-EM structure of the LAT1-4F2hc complex bound with Diiodo-Tyr. All of these complex structures exhibit an outward-occluded conformation for LAT1. For JX-075, JX-078, and JX-119, their hydrophobic tails are stuck between the substrate binding site and TM10 of LAT1, thus blocking the rotation of TM10. In Diiodo-Tyr, the two meta hydrogen atoms of tyrosine are replaced by bigger iodine atoms, generating a steric effect between the inhibitor tail and TM6 that locks LAT1 in an outward-occluded state. Therefore, these structures might represent two different inhibitory mechanisms, providing important clues for future drug design.
+
+Another central question for transporters is how the inhibitors get in the current binding site. As the bacterial homologs of the eukaryotic transporters are suggested to be in equilibrium between the outward-facing and the inward-facing conformations33, LAT1 may also exist in such an equilibrium. The binding of the inhibitor breaks the equilibrium by selectively locking the outward-facing conformation. The other possibility is that the inhibitors enter into the central binding site through the intracellular vestibule. The binding of the inhibitors induces the transition from the inward-facing conformation to the outward-facing conformation. Then the long tail of the inhibitor prevents the transition from the outward-occluded conformation to the outward-open conformation as it is stuck between the substrate binding site and either TM10 (for JX inhibitors), which requires a longer length of the tail, or TM6 (for Diiodo-Tyr) which does not require a tail length as long as the former. This might explain why the Diiodo-Tyr bound structure exhibits a more open conformation than the JX-bound structures.
+
+The transporters pass through different conformations to transport substrates across the cell membrane according to the well-established alternating access model. However, the concrete steps for the substrate loading and release are unclear in HAT transporters. In the Diiodo-Tyr bound structure the gating residue Phe252 stays in an occluded state, while TM6a undergoes a further opening rotation with respect to that in the JX bound structures. The former structure might thus represent an intermediate state between the JX bound outward-occluded state and the outward-open state. Based on the structural analysis, we propose a working model for HATs (Fig. 6): during the transition from the inward-facing conformation to the outward-facing conformation that might be triggered by substrate binding, the core domain rotates to the hash domain to close the inward gates. Meanwhile, the unwound regions of TM1 and TM6 undergo a conformational change to accommodate the substrate in the outward-facing conformation of the transporter. Then TM1b and TM6a undergo further rotation to induce the transition to the outward-open conformation and push the gating residue Phe252 away from the occluded configuration, triggering substrate release. During this process, the positions of TM1a and TM6b remain nearly unchanged, whereas TM2 and TM7 undergo a minor rotation. The ECD of the heavy chain 4F2hc also undergoes a rotation to help stabilize LAT1 during a transport cycle.
+
+In summary, the high-resolution inhibitor-bound structures of the LAT1-4F2hc complex in an outward-occluded conformation reported in this work represent a major step towards a detailed understanding of the working mechanism of human HATs, and provides clues for the transporter-directed drug design.
+
+Data availability
+
+Atomic coordinates and cryo EM density maps of the LAT1-4F2hc complex bound with JX-075 (PDB: 7DSK; whole map: EMD-30835, TM-focused refined map: EMD-30836), JX-078 (PDB: 7DSL; whole map: EMD-30837, TM-focused refined map: EMD-30838), JX-119 (PDB: 7DSN; whole map: EMD-30839, TM-focused refined map: EMD-30840), Diiodo-Tyr (PDB: 7DSQ; whole map: EMD-30841, TM-focused refined map: EMD-30842) have been deposited to the Protein Data Bank ( and the Electron Microscopy Data Bank ( respectively. Correspondence and requests for materials should be addressed to Q.Z. (zhouqiang@westlake.edu.cn) or K.H.A. (karl-heinz.altmann@pharma.ethz.ch).
+
+References
+
+Kanai, Y. et al. Expression cloning and characterization of a transporter for large neutral amino acids activated by the heavy chain of 4F2 antigen (CD98). J. Biol. Chem. 273, 23629–23632 (1998).
+
+Mastroberardino, L. et al. Amino-acid transport by heterodimers of 4F2hc/CD98 and members of a permease family. Nature 395, 288–291 (1998).
+
+Prasad, P. D. et al. Human LAT1, a subunit of system L amino acid transporter: molecular cloning and transport function. Biochem. Biophys. Res. Commun. 255, 283–288 (1999).
+
+Nakamura, E. et al. 4F2 (CD98) heavy chain is associated covalently with an amino acid transporter and controls intracellular trafficking and membrane topology of 4F2 heterodimer. J. Biol. Chem. 274, 3009–3016 (1999).
+
+Ritchie, J. W. A. & Taylor, P. M. Role of the System L permease LAT1 in amino acid and iodothyronine transport in placenta. Biochem. J. 356, 719–725 (2001).
+
+Yanagida, O. et al. Human L-type amino acid transporter 1 (LAT1): characterization of function and expression in tumor cell lines. Biochim. Biophys. Acta 1514, 291–302 (2001).
+
+Boado, R. J., Li, J. Y., Nagaya, M., Zhang, C. & Pardridge, W. M. Selective expression of the large neutral amino acid transporter at the blood-brain barrier. Proc. Natl Acad. Sci. USA 96, 12079–12084 (1999).
+
+Singh, N. & Ecker, G. F. Insights into the structure, function, and ligand discovery of the large neutral amino acid transporter 1, LAT1. Int. J. Mol. Sci. 19, 32 (2018).
+
+Dodd, K. M. & Tee, A. R. Leucine and mTORC1: a complex relationship. Am. J. Physiol. 302, E1329–E1342 (2012).
+
+Wang, Q. & Holst, J. L-type amino acid transport and cancer: targeting the mTORC1 pathway to inhibit neoplasia. Am. J. Cancer Res. 5, 1281–1294 (2015).
+
+Zheng, L. F. et al. Recent advances in understanding amino acid sensing mechanisms that regulate mTORC1. Int. J. Mol. Sci. 17, 15 (2016).
+
+Lee, Y. et al. Cryo-EM structure of the human L-type amino acid transporter 1 in complex with glycoprotein CD98hc. Nat. Struct. Mol. Biol. 26, 510–517 (2019).
+
+Yan, R., Zhao, X., Lei, J. & Zhou, Q. Structure of the human LAT1-4F2hc heteromeric amino acid transporter complex. Nature 568, 127–130 (2019).
+
+Yan, R. H., Zhou, J. Y., Li, Y. N., Lei, J. L. & Zhou, Q. Structural insight into the substrate recognition and transport mechanism of the human LAT2-4F2hc complex. Cell Discov.  (2020).
+
+Yan, R. et al. Cryo-EM structure of the human heteromeric amino acid transporter b(0,+)AT-rBAT. Sci. Adv. 6, eaay6379 (2020).
+
+Dickens, D. et al. Transport of gabapentin by LAT1 (SLC7A5). Biochem. Pharmacol. 85, 1672–1683 (2013).
+
+Krause, G. & Hinz, K. M. Thyroid hormone transport across L-type. amino acid transporters: What can molecular modelling tell us? Mol. Cell. Endocrinol. 458, 68–75 (2017).
+
+Napolitano, L. et al. Potent inhibitors of human LAT1 (SLC7A5) transporter based on dithiazole and dithiazine compounds for development of anticancer drugs. Biochem. Pharmacol. 143, 39–52 (2017).
+
+Ilgu, H. et al. Effects of mutations and ligands on the thermostability of the L-Arginine/Agmatine antiporter AdiC and deduced insights into ligand-binding of human L-type amino acid transporters. Int. J. Mol. Sci. 19, 11 (2018).
+
+Scalise, M., Galluccio, M., Console, L., Pochini, L. & Indiveri, C. The Human SLC7A5 (LAT1): the intriguing histidine/large neutral amino acid transporter and its relevance to human health. Front. Chem. 6, 12 (2018).
+
+Singh, N. et al. Discovery of potent inhibitors for the large neutral amino acid transporter 1 (LAT1) by structure-based methods. Int. J. Mol. Sci. 20, 26 (2019).
+
+Singh, N., Villoutreix, B. O. & Ecker, G. F. Rigorous sampling of docking poses unveils binding hypothesis for the halogenated ligands of L-type Amino acid Transporter 1 (LAT1). Sci. Rep. 9, 20 (2019).
+
+Geier, E. G. et al. Structure-based ligand discovery for the large-neutral amino acid transporter 1, LAT-1. Proc. Natl Acad. Sci. USA 110, 5480–5485 (2013).
+
+Napolitano, L. et al. Novel insights into the transport mechanism of the human amino acid transporter LAT1 (SLC7A5). Probing critical residues for substrate translocation. Biochim. Biophys. Acta 1861, 727–736 (2017).
+
+Oda, K. et al. L-type amino acid transporter 1 inhibitors inhibit tumor cell growth. Cancer Sci. 101, 173–179 (2010).
+
+UMIN Clinical Trials Registry. UMIN000034080—randomized controlled phase 2 clinical trial of JPH203 in patients with advanced biliary tract cancers. 
+
+Augustyn, E. et al. LAT-1 activity of meta-substituted phenylalanine and tyrosine analogs. Bioorg. Med. Chem. Lett. 26, 2616–2621 (2016).
+
+Huttunen, K. M. et al. A selective and slowly reversible inhibitor of L-type Amino Acid Transporter 1 (LAT1) potentiates antiproliferative drug efficacy in cancer cells. J. Med. Chem. 59, 5740–5751 (2016).
+
+Vistica, D. T. F. R., Dillon, N. & Petro, B. J. in Rational Basis for Chemotherapy (ed. Chabner, B. A.) 475–485 (A.R. Liss, 1983).
+
+Haines, D. R., Fuller, R. W., Ahmad, S., Vistica, D. T. & Marquez, V. E. Selective cytotoxicity of a system l specific amino-acid nitrogen-mustard. J. Med. Chem. 30, 542–547 (1987).
+
+Jungnickel, K. E. J., Parker, J. L. & Newstead, S. Structural basis for amino acid transport by the CAT family of SLC7 transporters. Nat. Commun. 9, 550 (2018).
+
+Forrest, L. R. & Rudnick, G. The rocking bundle: a mechanism for ion-coupled solute flux by symmetrical transporters. Physiology 24, 377–386 (2009).
+
+Kazmier, K., Claxton, D. P. & McHaourab, H. S. Alternating access mechanisms of LeuT-fold transporters: trailblazing towards the promised energy landscapes. Curr. Opin. Struct. Biol. 45, 100–108 (2017).
+
+Acknowledgements
+
+We thank the cryo-EM facility, the high-performance computing center and the mass spectrometry & metabolomics core facility of Westlake University for providing the supports. We are indebted to Dr. B. Pfeiffer (ETH Zurich) for NMR support and to Kurt Hauenstein (ETH Zurich) for general technical support. The MoBIAS platform of the Department of Chemistry and Applied Biosciences at ETH Zurich is acknowledged for HRMS analyses. This work was supported by the National Key R&D Program of China (2020YFA0509300) from Ministry of Science and Technology of China, the National Natural Science Foundation of China (31971123, 32022037, 81920108015, and 31930059), the Swiss National Science Foundation through the National Centre of Competence in Research (NCCR) TransCure (K.H.A., J.M., J.G., and S.S.), the Key R&D Program of Zhejiang Province (2020C04001), the China Postdoctoral Science Foundation (2020M681937), the National Postdoctoral Program for Innovative Talents of China (BX20200304).
+
+Author information
+
+Authors and Affiliations
+
+Contributions
+
+Q.Z. and K.H.A. conceived the project. Q.Z., K.H.A., R.Y., J.M., and J.G. designed the experiments. R.Y., Y.L., J.M, Y.Z., S.S., L.X., and X.Z. did the experiments. All authors contributed to data analysis. Q.Z., K.H.A., and R.Y. wrote the manuscript.
+
+Corresponding authors
+
+Ethics declarations
+
+Conflict of interest
+
+The authors declare no competing interests.
+
+Additional information
+
+Publisher's note Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
+
+Supplementary information
+
+Rights and permissions
+
+Open Access This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons license, and indicate if changes were made. The images or other third party material in this article are included in the article's Creative Commons license, unless indicated otherwise in a credit line to the material. If material is not included in the article's Creative Commons license and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this license, visit 
+
+About this article
+
+Cite this article
+
+Yan, R., Li, Y., Müller, J. et al. Mechanism of substrate transport and inhibition of the human LAT1-4F2hc amino acid transporter. Cell Discov 7, 16 (2021). 
+
+Received:
+
+Accepted:
+
+Published:
+
+DOI: 
+
+This article is cited by
+
+-
+
+Pharmacological and structural insights into nanvuranlat, a selective LAT1 (SLC7A5) inhibitor, and its N-acetyl metabolite with implications for cancer therapy
+
+Scientific Reports (2025)
+
+-
+
+Structural basis of anticancer drug recognition and amino acid transport by LAT1
+
+Nature Communications (2025)
+
+-
+
+Molecular mechanism of thyroxine transport by monocarboxylate transporters
+
+Nature Communications (2025)
+
+-
+
+The Multifaceted Role of L-Type Amino Acid Transporter 1 at the Blood–Brain Barrier: Structural Implications and Therapeutic Potential
+
+Molecular Neurobiology (2025)
+
+-
+
+Structural basis for the inhibition mechanism of LAT1-4F2hc complex by JPH203
+
+Cell Discovery (2024)

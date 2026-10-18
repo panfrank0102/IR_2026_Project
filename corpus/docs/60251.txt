@@ -1,0 +1,607 @@
+---
+title: Banks and FinTech Acquisitions
+date: 2025-01-21
+---
+Abstract
+
+This paper investigates ex-ante factors influencing international bank acquisition of FinTech companies from 2010–2018. Using hand-collected data, we show that bank boards with a larger female presence as well as those that have CEOs with longer tenure are more likely to pursue FinTech acquisitions. The financial performance also matters as banks with greater capital strength and liquidity are more likely to be acquirers. In line with prior expectations, banks with higher IT spending, suggesting greater in-house development of digital solutions, are less likely to target FinTech acquisitions. In addition, younger CEOs and banks with lower IT spending are also found to be more likely to make multiple FinTech acquisitions. The nationality diversity in the boardroom matters for cross-border bank-FinTech deals.
+
+Similar content being viewed by others
+
+Explore related subjects
+
+Discover the latest articles and news from researchers in related subjects, suggested using machine learning.Avoid common mistakes on your manuscript.
+
+1 Introduction
+
+The recent emergence of technology-driven innovation in financial services, or "FinTech", is significantly reshaping the banking industry.Footnote 1 The digital shift marked by huge technological advances during the past decade is seen as unavoidable and unstoppable, forcing established banks to rethink their position in a rapidly changing landscape.Footnote 2 Embracing new digital technology to successfully transform the old way of performing key functions represents an opportunity for traditional banks to leverage existing strengths and compete with new market participants. Such a transformation enables banks to promptly embrace the digital era and enhance their technological flexibility. The potential of FinTech adoption to improve banks' productivity and efficiency, by reducing costs, is also likely to make the overall financial system more resilient and inclusive, opening the doors to under-banked and unbanked segments of the population (Carney 2017; Philippon 2019; Demir et al. 2020; Frost 2020).
+
+With the aim of effectively responding to rising competition and pressure to innovate, incumbent banks can follow various approaches to engage with FinTech, such as ad-hoc partnerships, increasing investments in new technologies, and the acquisition of existing FinTech firms.Footnote 3 Among this range of strategies, we particularly focus on acquisition activity and investigate a comprehensive set of ex-ante factors driving international banks to acquire FinTech players as compared to a group of non-acquiring banks. What are the main driving forces behind banks' likelihood to acquire FinTech? Are domestic/cross-border acquisitions and single/multiple deals driven by different factors? This paper seeks to answer these two main research questions.
+
+An acquisition strategy can shorten (costly) in-house development of new solutions, while effectively increasing a bank's digital footprint. Moreover, despite the usual evaluation challenges associated with acquisitions, which can potentially be exacerbated in the case of FinTech, this strategy presents some key advantages in terms of exclusivity, rapid access to new clients/markets, and data security.Footnote 4 According to KPMG (2018), FinTech mergers and acquisitions (M&As) in the banking industry are gaining momentum and are likely to be preferred over partnerships in order to meet strategic objectives.Footnote 5 Examples of relevant deals, that occurred in 2017–2018 and are included in our dataset, are the acquisition by Deutsche Bank of Quantiguous Solutions, a FinTech start-up specializing in digital banking solutions, and those by ING and JPMorgan Chase with two providers active in the digital payments services (Payvision and WePay, respectively).Footnote 6
+
+In this study, we investigate a broad set of potential ex-ante factors driving banks to acquire FinTech companies. This paper contributes to the literature by extending the growing, yet still limited, empirical evidence on the relationship between FinTech and banking (Buchak et al. 2018; Claessens et al. 2018). Indeed, most of the existing studies are descriptive in nature (Vives 2017; Stulz 2019; Thakor 2020; amongst others). Moreover, prior research on bank M&As mainly focuses on (i) the ex-post valuation of M&As, in terms of performance and efficiency; and (ii) bank-specific characteristics associated with becoming a target in M&As (Hernando et al. 2009; Goddard et al. 2012; amongst others), while limited attention has been devoted to ex-ante factors.Footnote 7 Our paper relates to the literature on firm boundaries (Rhodes-Kroph and Robinson 2008; Robinson 2008; Bena and Li 2014). For instance, Robinson (2008) develops a model that explains firms' preference for strategic alliances over internal projects. Although we focus on M&As, rather than strategic alliances, these also lead to organizational changes where a set of resources is moved across firm boundaries. In a similar fashion, Rhodes-Kropf and Robinson (2008) investigate the element of "who buys whom" in the M&A activity. Bena and Li (2014) further underline the importance of understanding the ex-ante drivers of M&As in the corporate innovation context given their potential impact on the synergy (outcome) of the acquisitions. We thus contribute to the extant literature by informing on the specific features that lead banks to make acquisitions aimed at replacing (or complementing) outdated legacy technology and the shift toward digital banking business which can better address customers' evolving demands. In addition, we gain insights into the underlying strategic approach followed by international banks in terms of their governance features, balance-sheet characteristics, and macroeconomic/institutional factors that determine the decision to buy a FinTech company. Furthermore, by examining a cross-country sample, we are also able to capture a greater degree of heterogeneity than in prior studies on bank M&As, which mostly focus on a single country/region (for instance, Focarelli et al. 2002; Pasiouras et al. 2011). To the best of our knowledge, our analysis substantially advances the understanding of banks' acquisition of FinTech companies and highlights the variation in the determining factors related to such activity.
+
+In addition, we also extend the literature on CEOs' individual characteristics and corporate behavior.Footnote 8 Existing studies mainly focus on non-financial firms, so we add to this by focusing on the banking industry. Furthermore, the paper contributes to the scarce literature on CEOs' personal traits and innovation.Footnote 9 Finally, our analysis contributes to the literature on the relationship between board diversity and corporate acquisitions. Prior literature mainly looks at the impact of female directors on (i) corporate governance and firm performance (for instance, Adams and Ferreira 2009; Bennouri et al. 2018; Green and Homroy 2018); and (ii) firm risk-taking (Huang and Kisgen 2013; Sila et al. 2016; amongst others).Footnote 10 More limited is the empirical evidence on the relationship between female board representation and corporate acquisitions. Board nationality diversity may also play a relevant role, given the greater possibility to exploit directors' diverse functional backgrounds and skill sets, which can be beneficial when engaging in complex assessments, such as those involving innovation-driven acquisitions (Bantel and Jackson 1989). The question of how bank governance features in general, including board diversity, affects FinTech acquisitions is not explored (as far as we are aware) in the literature.
+
+The first set of considered factors in our study embraces bank corporate governance characteristics. To the extent that technology acquisitions present unique features and challenges (Ranft and Lord 2002; Graebner et al. 2010), we believe that deals within the FinTech sector might present further distinctive characteristics, thereby requiring specific individual features. Nowadays, firm leaders must be sufficiently agile and prepared to quickly respond to the evolving environment, the changing customers' needs and the advances in technology. In the finance industry, the pace at which new technologies are tested and incorporated is faster than ever before (Goldstein et al. 2019). Motivated by this, we anticipate that CEO-specific characteristics have a significant impact on corporate and strategic decisions (Bertrand and Schoar 2003; Yim 2013; Acemoglu et al. 2014; Serfling 2014; Wang and Yin 2018; Meyer-Doyle et al. 2019; Chen et al. 2020), including the likelihood to acquire a FinTech firm.Footnote 11 In addition to the CEO characteristics, board size and composition variables are employed as supported by prior literature. In particular, empirical research highlights the significant impact of board characteristics on decision-making including acquisition decisions (Ferreira 2011, 2015; Masulis et al. 2012; Levi et al. 2014; Chen et al. 2016; Estélyi and Nisar 2016).
+
+Second, we account for bank-specific factors. Focarelli et al. (2002) find that acquiring banks are on average more profitable than targets and driven by credit management objectives. Pasiouras et al. (2011) document a positive influence of profitability and growth prospects on banks' decision to acquire. Empirical research by Beccalli and Frantz (2013) finds that size, growth, cost efficiency and capital strength influence the banks' propensity to become acquirers. Lastly, with reference to the countries where the acquiring banks are located, we account for a set of macroeconomic and institutional factors, such as GDP growth, government effectiveness, and the number of physical bank branches.
+
+By using an international sample, focusing on banks acquiring and non-acquiring FinTech companies over 2010–2018, we aim to identify which features at the governance-, bank-, and country-level drive (or impair) the acquisition decision. We use probit and multinomial probit models to conduct the empirical analysis to address our research questions. In addition, we also shed some light on the acquisition behavior of banks that acquire Fintech companies more than once, as well as the specific drivers behind cross-border deals.
+
+We document a positive (inverse) association between the CEO tenure (CEO age) and the likelihood of banks' FinTech acquisitions. Specifically, an increase of one standard deviation in CEO tenure (CEO age) increases (decreases) the probability to acquire a FinTech firm by approximately 5.7% (23%). A CEO in his/her role for a long time may have better knowledge and/or be able to exercise more power in the decision-making process (Harford and Li 2007). Younger CEOs may be more likely to acquire FinTech companies driven by stronger career-related incentives or the aim to be positively distinguished from their older peers (Prendergast and Stole 1996; Acemoglu et al. 2014; Yim 2013; Serfling 2014). For board-specific characteristics, we find that banks with a greater female presence are more likely to pursue FinTech acquisitions. In line with the growing interest in the impact of gender diversity on firm innovation (for instance, Griffin et al. 2021), we document that a decrease by one standard deviation in the percentage of men on the banks' boards increases the probability to acquire a FinTech firm by approximately 19%. Interestingly, we find a significantly positive impact of board nationality diversity only for cross-border acquisitions, and this is most likely due to the nationally diverse board's enhanced knowledge of international markets, regulatory regimes, and broader network contacts (Masulis et al. 2012; Estélyi and Nisar 2016).
+
+For bank-specific factors, we show that banks with a stronger capital base and a higher degree of liquidity are more likely to acquire FinTech firms. This evidence suggests that a greater share of capital buffers may result in greater bank risk-taking, namely FinTech acquisition (Hannan and Pilloff 2004; Dell'Ariccia et al. 2014) and that banks can utilize their excess liquidity to pursue expansion via FinTech deals. Specifically, a one-standard-deviation increase of banks' leverage (liquidity) leads to an increase in the likelihood to acquire FinTech by approximately 7.3% (9%). In addition, banks with a higher IT expenditure, which suggest greater in-house development of FinTech solutions, are less likely to target FinTech companies. Additional analysis, also finds that banks with lower IT expenditure have a greater propensity to acquire FinTech companies through multiple acquisitions. Furthermore, less efficient banks appear more likely to undertake multiple purchases suggesting a stronger motivation to acquire advanced technology to enhance cost efficiency.
+
+Among macroeconomic and institutional factors, banks located in countries with weaker government effectiveness are more likely to acquire FinTech firms in cross-border deals. We contend that a less stringent regulatory framework presents a compelling feature in banks' decision to acquire innovation outside national borders.
+
+Lastly, we test whether our results are driven by banks that are, in general, more engaged in acquisition activity. In other words, FinTech-acquiring banks may merely be the same banks that actively undertake acquisitions even outside the FinTech industry. To address this concern, as a robustness check, we compare the number of non-FinTech acquisitions for each group (FinTech-acquiring and non-acquiring banks), and we confirm the lack of significant difference in the number of non-FinTech deals. Furthermore, we complement our main analysis by employing an alternative group of non-acquiring banks that are matched on the basis of a larger array of bank-specific characteristics. Our findings remain consistent.
+
+The remainder of the paper is structured as follows. Section 2 discusses the relationship between FinTech and traditional banking. Section 3 presents the data and methodology. Section 4 reports the empirical results and robustness tests. Section 5 concludes the paper and discusses the key policy implications.
+
+2 FinTech and Banking
+
+In recent years, the growing importance of FinTech has substantially impacted the banking industry and modern technological innovations, ranging from robotics to Artificial Intelligence (AI) and Machine Learning (ML), are redefining the traditional way of doing banking business. Increasing is the pressure to become more digital in order to address growing sophisticated financial needs and to face competition from both external (non-banks) and internal (neo-banks) market operators that are better equipped to leverage technology.Footnote 12 The potential for FinTech firms to offer cheaper and more tailored bank-like products to both individuals and corporates is posing a serious threat to traditional banks' activity, with implications in terms of overall financial stability.Footnote 13 The current position of incumbent banks is challenged especially in terms of market share, margins, and customer base, thereby creating the need for traditional banks to develop adequate strategic responses. While part of the ongoing debate underlines the disruptive character of FinTech, beneficial effects in terms of growing competition are also relevant. In this respect, timely adoption of technological innovations allows incumbents to gain an advantage relative to competitors while reducing the costs of intermediation and widening access to finance. The tension between stability and competition also fuels the heated discussion on FinTech and how to regulate it (Barba Navaretti et al. 2017).
+
+The relationship between FinTech and banking is still evolving and under scrutiny by regulators, academics, and practitioners. However, clear is the urgency for the banking industry, which for a long time has remained largely untouched by external disruptive forces, to invest in digital technologies and comprehensively adapt to the modern digital age. The necessity to meet fast-changing consumer behaviors, attract new (tech-savvy) clients and maximize the existing customer base represent fundamental objectives, which assume even greater relevance in a context characterized by exceptionally low-interest rates that compress bank margins and profitability. Banks can undertake multiple approaches in order to engage with FinTech, depending on the established outcome, as well as the specific characteristics and cultures of the organizations. Among various options, which range from alliances to in-house development of new digital technologies, incumbents can acquire FinTech companies.Footnote 14 The acquisition strategy ensures an exclusive relationship with the target, which is not achieved in the case of partial investments or other collaborative frameworks. Second, the acquisition of a FinTech firm allows traditional banks to reach, at a relatively low cost, new customers, and also can facilitate cross-selling opportunities. Rapidly accessing new markets is another positive outcome. Finally, the acquisition of a specialized FinTech firm allows banks to overcome the lack of in-house talent and expertise in new digital areas, and also entails advantages in terms of data and security protection, so that confidential information is not handled by third parties.
+
+FinTech innovations mainly regard three product segments directly related to core banking functions (namely; payments, clearing and settlement services; credit, deposit and capital-raising services; and investment management services), as well as more general market support services (such as Blockchain and AI technologies), not specific to the banking industry. Based on a 2018 survey by the BCBS, the greatest share (41%) of FinTech firms operate in the area of digital payments, followed by those in the category of "credit, deposits, and capital raising services" (18%) and specializing into "investment management services" (9%). The widespread use of smartphones and mobile internet has driven the development and provision of new innovative payment solutions, especially in the retail segment. New market players compete with incumbent banks by offering a growing number of user-friendly and accessible payment methods, including "mobile wallets" and innovative point-of-sale (POS) payment services, which are of particular interest to younger generations (millennials).Footnote 15 Peer-to-peer (P2P) arrangements, that directly link payers and payees and leverage distributed ledger technology (DLT), are making payments more convenient, instantaneous, and available 24/7 (Carstens 2020). The potential of new technology is also extending the options for cross-border, as well as wholesale payments. Cryptocurrencies, as opposed to fiat (standard) currencies, also represent a disruptive innovation within the fast-changing landscape of payments (Thakor 2020).
+
+FinTech credit (P2P/marketplace lending), facilitated by digital platforms and without bank intermediation, represents an alternative source of funding for both businesses and individuals (Claessens et al. 2018). Buchak et al. (2018), with reference to the U.S. residential mortgage market during 2007–2015, discuss the rapid increase (from 10 to 25%) in online FinTech lenders' share. In a related study, Fuster et al. (2019) find that FinTech lenders are faster than traditional banks in processing mortgages, without necessarily assuming a higher risk. As per Tang (2019), P2P lending complements bank lending in the case of small loans and credit expansion (associated with FinTech activity) and is likely to be limited to borrowers who already access traditional bank lending. Cornelli et al. (2020) in examining the development of alternative FinTech and BigTech credit worldwide, argue that these other forms of credit complement rather than substitute more traditional channels of credit. Thakor (2020) argues that established banks will not be replaced by P2P lenders, but predicts that the latter will contribute to making the credit market more competitive, potentially enhancing the efficiency of financial intermediation. Thus, in order to avoid significant loss in lending volumes, traditional banks will either have to (i) build their own platforms; (ii) acquire platforms; and/or (iii) partner with existing platforms. If FinTech operators benefit from the lower cost of search and verification, economies of scale in dealing with large amounts of data, and more secure transmissions of information, incumbent banks retain some key competitive advantages (for instance, in liquidity management services).
+
+Connected to the multi-product nature of banking, established banks offer a wide range of bundled services and activities (for example, deposits, payment services, loans) to a consolidated large customer base, which enables the exploitation of powerful economies of scope (Barba Navaretti et al. 2017). Moreover, banks' funding costs are likely to be cheaper thanks to their convenient access to deposits and the presence of explicit and implicit public guarantees (Vives 2017). In this context, difficulties for online lending platforms to raise funds, especially during crisis times, could create an incentive for these innovative operators to sell themselves to banks, who in turn are keen to acquire digital advanced technologies (Financial Times 2020).Footnote 16 Finally, the relatively light regulatory environment under which FinTech companies operate may become eroded as they become larger and start to resemble established banks. In this respect, FinTech firms' competitive advantage (and consequently lower costs) will diminish, and potential problems in dealing with more complex and burdensome regulation could arise (Barba Navaretti et al. 2017).
+
+3 Empirical research design
+
+3.1 Data and sample construction
+
+A significant part of our study is represented by the collection and preparation of the dataset. To address our research questions, and increase data availability and flexibility, we construct a unique dataset based on multiple sources. Data on bank acquisitions are collected from S&P Global Market Intelligence (hereafter "S&P"). We only retain data for deals that are fully completed at the time of our data collection and whose target industry type is classified as "Financial Technology" by S&P. Based on their specialization, S&P classifies FinTech firms into nine sub-categories: (i) Banking Technology; (ii) Business Process Outsourcing; (iii) Digital Lending; (iv) Financial Media & Data Solution; (v) Human Resources & Payroll Technology; (vi) Insurance & Healthcare Technology; (vii) Investment & Capital Markets Technology; (viii) Payments; and (ix) Security Technology. Deals involving firms active in these categories qualify for our dataset.
+
+Table 1 reports the distributions by country and by FinTech specialization of the acquisitions included in our study. FinTech firms specializing in "Payments" represent the most attractive targets for bank acquisitions, accounting for nearly 40% of the overall sample. Acquisitions of payment-specializing FinTech firms are also fairly equally spread across countries. In addition, while FinTech companies specializing in "Investment & Capital Markets Technology" represent a substantial portion of the total number of acquisitions in our sample (20%), they are predominantly targeted by U.S. banks. As in Pasiouras et al. (2007) and Beccalli and Frantz (2013), we only select acquisitions performed by bank-holding companies and commercial banks, in order to avoid the comparison among entities with significantly different business models. The average size of the deal is $207 million and the majority of the considered banks acquired 100% of the FinTech target's equity.
+
+Our final sample consists of 105 international FinTech acquisitions made by 80 banks in 15 OECD countries during the period 2010–2018.Footnote 17 The limited size of the sample is primarily a feature of the focus of our research on a specific sub-category of banks' acquisitions, that gradually grew in importance over the last decade.Footnote 18 Moreover, we concentrate on a relatively stringent definition of "FinTech", therefore leaving out acquisitions of targets active in related sectors (for instance, information technology), but not applied to finance. Table 2 details the multiple steps undertaken in order to filter our data and construct the sample.
+
+Our study requires additional data. We need a counterfactual and therefore relevant information on FinTech-non-acquiring banks. For this purpose, over the period 2010–2018, we identify 7,755 FinTech-non-acquiring banks in S&P, i.e. 77,500 bank-level observations. The number of FinTech-acquiring banks is fairly small compared to the number of FinTech-non-acquiring banks. According to Palepu (1986), when in prediction studies the number of acquiring firms is skewed in favour of non-acquiring firms, a matched sample is preferable over a random sample as the information content of the former is greater than the latter. This leads to relatively more accurate parameter estimates (Cosslett 1981; Imbens 1992). Indeed, Manski and Lerman (1977) and Manski and McFadden (1981) demonstrate that matched samples yield more efficient estimates compared to random samples of the same size. Several studies employ matching techniques to investigate the likelihood of acquisitions or bankruptcy (Hasbrouck, 1985; Charitou et al. 2004; Pasiouras and Gaganis 2007; Pasiouras et al. 2007). We, therefore, follow the common approach of matching acquiring banks with non-acquiring banks based on bank size and country of location (Brook et al. 2000; Pasiouras et al. 2007). Specifically, in order to obtain a group of non-acquiring banks with a comparable size to those FinTech-acquiring, per country of location, we match the two samples based on a propensity score matching (PSM) approach. Similar to Boubakri et al. (2021), we employ a matching with no replacement, so that non-acquiring banks can only be used once in the matching procedure.Footnote 19
+
+For both groups, FinTech acquiring and non-acquiring banks, we also gather a comprehensive set of governance- and firm-level characteristics. For the CEO- and board-specific variables, the data are hand-collected from banks' annual reports and cross-checked with information from BoardEx. Bank-specific variables are obtained from Moody's Bank Analytics (Bureau van Dijk), which provides standardized accounting information expressed in a common currency, therefore levelling differences in cross-country reporting and accounting conventions. Lastly, we retrieve key macroeconomic and institutional measures from the World Bank database.
+
+3.2 Regression model and selected variables
+
+This paper investigates whether governance, bank-specific financial features, and country-level factors influence the ex-ante probability of acquiring a FinTech firm. In line with prior literature on M&As, we rely on a probit model to assess the determining factors of banks' acquisitions of Fintech firms (Cummins and Xie 2008; Elnahas and Kim 2017).Footnote 20 Specifically, we estimate the following regression model:
+
+where Y is a dummy variable describing the acquisition status. Y = 1 if a bank has acquired a FinTech firm in a given year, and Y = 0 otherwise. \({X}_{ijt}\) is a vector of CEO and board characteristics that we employ to gauge a bank's probability to acquire a FinTech firm. \({Z}_{ijt}\) is a vector of bank-specific and macroeconomic/institutional factors. All variables in vector Z refer to the year prior to the acquisition.Footnote 21i = 1,2, …N indicates banks, t = 1, 2…T labels the year and j = 1, 2…N the countries. All model specifications include year fixed-effects (γ) to control for global conditions and common shocks.Footnote 22
+
+For \({X}_{ijt}\) in Eq. (1), we consider a variety of CEO and board characteristics as possible key drivers of banks' acquisition of FinTech. Based on prior literature, we expect CEO characteristics to be relevant for the decision to acquire. Harris and Raviv (2005) argue that the acquisition decision is not delegated to lower-level managers and Graham et al. (2015) report that the CEO is the dominant decision-maker in M&As. Cain and McKeon (2016) find evidence of a significant association between the CEO's (personal) risk-taking, measured by the CEO's pilot license, and acquisition activity. They also document a positive link between CEO's tenure and acquisition decisions. The existing literature consistently provides evidence of the significance of board characteristics on corporate governance and corporate policies. For instance, Berger et al. (2014) document a significant relationship between the demographic characteristics of executive boards and banks' risk-taking.
+
+CEO age
+
+We employ CEO age (CEO_age) to assess whether this is a predictor of banks' acquisition behavior. We predict an inverse relationship between the age of a CEO and the probability of acquiring a FinTech firm, for three reasons. First, as suggested by Yim (2013), younger CEOs face stronger incentives to acquire a FinTech firm as they have longer career horizons. Moreover, younger CEOs are more overconfident which, ultimately, leads to a higher number of acquisitions at the early stages of their careers. Second, younger CEOs are more open to radical innovation and, consequently, should be more prone to shift bank innovation strategy to pursue FinTech acquisitions (Acemoglu et al. 2014). Lastly, the literature suggests that younger CEOs tend to make bolder and riskier investments as a way to be distinguished from older CEOs and signal to the market their superiority (Prendergast and Stole 1996; Serfling 2014). In our research setting, this evidence may be reflected in a higher propensity of younger CEOs to acquire FinTech companies.
+
+CEO duality
+
+Following Hagendorff et al. (2010) and Hagendorff and Vallascas (2011), we consider whether the CEO also serves as chairman of the board, as a proxy for CEO power and control over the board (CEO_duality). In particular, we include a dummy variable which is equal to one if a CEO is also the chair of the board and zero otherwise. Based on prior evidence, the effect of CEO duality on the likelihood of acquisition can be mixed. Masulis et al. (2007) suggest that the separation between the CEO and chairman of the board results in higher-quality acquisitions. In contrast, CEO duality may entail a clearer direction from a single leader and therefore a faster and more effective decision-making process (Boyd 1995). In this respect, we can expect the dual position of a CEO to be better able to exercise a strong influence on the board, thereby pushing towards FinTech acquisitions.
+
+CEO tenure
+
+Following Ozkan (2012) and Berger et al. (2014), we include CEO tenure (CEO_tenure), measured as the number of years since becoming the CEO of the bank. The effect of CEO experience on FinTech acquisitions is not clear-cut. On the one hand, the longer the CEO has been in control of the bank, the more he/she should know about the bank's capabilities and prospects. On the other hand, a relatively new CEO may be more likely to follow a more innovative acquisition strategy (Akhavein et al. 2005). Moreover, based on Harford and Li (2007), CEO tenure can also be a proxy for CEO power. Therefore, if a powerful CEO is more likely to undertake risky acquisitions, there may be a positive relationship between CEO tenure and the propensity to acquire FinTech.
+
+Foreign CEO
+
+We account for the nationality of CEOs by employing a dummy variable (CEO_foreigner), which assumes the value of one if a CEO's nationality is different from where the bank is headquartered and zero otherwise. A foreign CEO may positively influence bank acquisition activity, given greater international experience and knowledge. Nevertheless, a CEO's foreign experience does not necessarily imply superior managerial ability (Conyon et al. 2019).
+
+CEO education
+
+Educational background can be another relevant force behind a CEO's decision-making. More educated CEOs may have greater cognitive complexity and this can suggest a stronger aptitude to take on new ideas and technological innovations (Barker and Mueller 2002). King et al. (2016) find that CEOs with MBAs increase bank performance by undertaking riskier or more innovative business models. In relation to corporate risk-taking, Farag and Mallin (2018) find a positive relationship between CEO education and corporate risk-taking. To investigate this aspect, we construct a dummy variable (CEO_education) which equals one if a CEO has a doctoral degree, and zero otherwise.
+
+Board size
+
+We use board size (Board_size) measured as the number of directors elected to the board (Cornett et al. 2003; Dahya et al. 2019). The relationship between board size and FinTech acquisition is not clear a priori. On the one hand, a larger board size may enrich the pool of available knowledge (Hagendorff et al. 2010), thereby improving the assessment of suitable targets for acquisitions. On the other hand, larger boards have the potential to be environments where a lack of communication and coordination prevails (Jensen 1993; Yermack 1996; Giannetti and Zhao 2019). This, in turn, may affect the capability of the board to undertake effective decisions regarding acquisitions.
+
+Board gender diversity
+
+We measure gender diversity in the banks' boardroom (Gender_diversity) as the fraction of male directors over the total number of board members (Levi et al. 2014). In line with previous findings in the literature, we anticipate that the influence of board gender diversity on the decision to acquire FinTech can be mixed, both positive and negative. Women can be less risk-taking (Byrnes et al. 1999; Barber and Odean 2001) and less overconfident (Knight 2002) than men, and thus a female-predominant board may be slower to innovate via FinTech acquisition. Levi et al. (2014) and Chen et al. (2016) also document that a higher female board representation significantly reduces the likelihood to acquire. By contrast, Sapienza et al. (2009) find that women who are in the financial industry are less risk-averse than women in other industries. Adams and Funk (2012) show that women are more risk-loving than men and conclude that having a female director on the board need not lead to more risk-averse decisions. Berger et al. (2014) find that boards with a higher proportion of female executives tend to assume higher risk. Therefore, it is reasonable to expect that a larger fraction of female directors could positively contribute to the probability of acquisitions. Moreover, given that female directors are likely to improve board managerial skills (Zelechowski and Bilimoria 2004), boards that are more diversified are likely to be better equipped to identify the benefits of FinTech acquisitions.
+
+Board nationality diversity
+
+In addition to board gender diversity, in line with existing literature (Levi et al. 2014; García-Meca et al. 2015) we employ the fraction of foreign board members over the total number of members as a measure for board nationality diversity (National_diversity). Boards that are nationality-heterogeneous may exploit diverse functional backgrounds and skill-sets, which in turn can be beneficial when engaging in complex assessments, such as those involving innovation-driven acquisitions (Bantel and Jackson 1989). Masulis et al. (2012) empirically examine whether firms with foreign independent directors make better cross-border acquisitions, as suggested by Adams et al. (2010). They argue that the international expertise of foreign directors positively contributes to cross-border acquisitions. In addition, board diversity has the potential to expand board members' networks. This, in turn, may support banks in accessing capital for acquisitions, enlarging contacts with business elites and bank regulators, which may result in a competitive advantage (Richard 2000). We expect a positive impact of board nationality diversity on the banks' propensity to acquire FinTech firms, especially in cross-border deals.
+
+For \({Z}_{ijt-1}\) in Eq. (1), we follow previous studies (for instance, Focarelli et al. 2002; Pasiouras et al. 2011) that show the relevance of various bank-level features as driving factors of acquisitions, so we include several bank-specific variables (namely; equity to total assets; return on assets; cost to income ratio; liquidity; credit risk). Given our specific focus on FinTech acquisitions, we also account for the level of IT expenditure to account for potential in-house development of new digital solutions. In particular, we believe that the inclusion of this specific variable can help mitigate a potential bias caused by omitting relevant factors that could affect the decision to acquire FinTech as discussed in Sect. 2. Finally, relative to the country where the acquiring banks are located, we include macro- and institutional-level variables, such as (i) Gross Domestic Product (GDP) growth; (ii) government effectiveness; (iii) and the number of branches to 100,000 adults. All variables in vector Z refer to the year prior to the acquisition of FinTech-acquiring banks.
+
+Equity to total assets
+
+As in Hannan and Rhoades (1987) and Beccalli and Frantz (2013), we employ the equity to total assets ratio (E/TA) as a measure of bank capitalization. The effect of bank capital on the probability to engage in acquisitions, especially in FinTech, is not clear a priori. On the one hand, under the "excessive regulatory capital" hypothesis (Hannan and Pilloff 2004), banks that hold capital in excess of the regulatory requirements face a greater opportunity cost and may employ the extra capital for acquisition activities. Moreover, a larger capital buffer can entail greater bank risk-taking (Dell'Ariccia et al. 2014), and hence an increasing propensity to FinTech acquisitions. In this case, we expect a positive relationship between the level of bank capital and the probability of acquiring a FinTech firm. On the other hand, less capitalized banks with "less skin-in-the-game" (De Nicolò et al. 2010; Jiménez et al. 2014), may be prone to assume extra risk via FinTech acquisitions in the attempt of gambling for resurrection. In addition, to the extent that capital is an indicator of bank managerial efficiency, there could be an inverse relationship between E/TA and our dependent variable, given that banks with skillful managers are able to successfully operate with higher leverage.
+
+Return on assets
+
+As in Wheelock and Wilson (2000) and Focarelli et al. (2002), we employ the return on assets (ROA) to check whether profitable banks are more or less likely to engage in FinTech acquisitions. As for bank capitalization, the effect of bank profits on the ex-ante probability of acquiring a FinTech firm is not straightforward. For instance, we expect profitability to be positively associated with FinTech acquisition, given that more profitable banks may dispose of more resources to be channelled to acquisitions. However, there may be an inverse relationship as less profitable banks can engineer ways to boost bank profits via high-tech-driven acquisitions. In addition, recent studies (Molyneux et al. 2019, 2020) have shown that low interest rates, especially when prolonged, compress bank margins and profitability. This pushes banks to find alternative ways to support profits in low interest rate environments. Since our sample period covers a period of generally low interest rates worldwide, this may result in a negative link between profitability and FinTech acquisition.
+
+Cost to income
+
+In line with the extant literature (Focarelli et al. 2002; Molyneux 2003; Pasiouras and Gaganis 2007; Hernando et al. 2009; amongst others), we employ the cost to income ratio (Cost_to_income), defined as the operating cost that is necessary to generate one unit of income. We expect a negative relationship with our dependent variable, as efficient banks (with a lower cost to income ratio) are more likely to stay competitive by looking for innovative options to cut costs and improve expense management. In this regard, as highlighted in Vives (2017) and BCBS (2018), FinTech provides advanced technologies that can effectively enhance bank efficiency. However, since the banking industry is rather inefficient relative to other economic sectors (Philippon 2019), less efficient banks may exploit FinTech acquisitions to improve their condition. Moreover, as shown by Andreeva et al. (2019), banks with profitability issues have generally high cost to income ratios. Hence, a positive relationship may be revealed if innovation-driven acquisitions could help high cost to income ratio banks reduce their costs.
+
+Liquidity
+
+Following Pasiouras et al. (2011), we use the ratio of liquid assets to customers and short-term funding as a measure of bank liquidity (Liquidity). We expect a positive relationship between bank liquidity and the probability to acquire a FinTech firm, given that more liquid banks can employ the excess liquidity to pursue profitable acquisition opportunities.
+
+Credit risk
+
+We include the ratio of non-performing loans to gross loans (NPLs), as a measure of ex-post credit risk. We predict a positive relationship between NPLs and the probability to acquire a FinTech firm given that advances in digital technology improve monitoring and screening functions thanks to the enhanced ability to collect, process, and store information (Liberti and Petersen 2019; Pierri and Timmer 2020). However, high levels of NPLs act as a drag on bank capital resources, and this may reduce the potential for acquisition.
+
+IT expenditure
+
+To account for banks' in-house development of new digital solutions, we include the ratio of information technology (IT) expenditure to operating expenses (IT_expenditure). Banks with large and well-established IT departments tend to develop proprietary IT systems and technologies (Alt et al. 2018). Accordingly, we expect an inverse association between IT_expenditure and banks' propensity to acquire FinTech.
+
+GDP growth
+
+In line with Rossi and Volpin (2004), we employ the growth rate of nominal GDP (GDP_growth) as investment decisions made by banks may be affected by overall economic conditions. For instance, banks may be more likely to acquire FinTech companies if located in countries experiencing economic booms.
+
+Government effectiveness
+
+In line with prior studies (Beltratti and Paladino 2013; Deng and Yang 2015), we include a World Bank government effectiveness indicator (Gov_effectiveness) that reflects perceptions of the quality of (i) public services; (ii) civil service and its independence from political pressure; (iii) policy formulation and implementation; and (iv) credibility of the government's commitment to these policies. More or less stringent regulations and policies can influence banks' decisions to seek acquisition opportunities, including deals in the FinTech sphere.
+
+Number of bank branches
+
+Finally, we employ the number of bank branches per hundred thousand individuals (N.branches) as a proxy for the traditional bank business model (Chiorazzo et al. 2018). The influence of this indicator on banks' propensity to acquire FinTech is not clear a priori. We expect an inverse relationship if physical branches remain central to the prevalent bank business model, as means to build long-lasting relationships based on frequent personal interactions. In this sense, there may be a reduced incentive for digital innovation. A positive association may also be expected as banks with substantial branches may be able to realize greater synergies through linking acquired FinTech firms with existing infrastructures.
+
+3.3 Descriptive statistics
+
+With reference to both the group of FinTech-acquiring and matched non-acquiring banks, Table 3 reports the descriptive statistics for each variable included in the empirical analysis for the entire sample period (2010–2018). In addition, we report the t-test for the difference in the means between the two groups.
+
+Panel A of Table 3 refers to the CEO and board characteristics. Our results show that among various CEO characteristics, the CEO_age variable demonstrates a significant difference between the two groups. In particular, CEOs of FinTech-acquiring banks are on average 11 years younger than CEOs of non-acquiring banks and this difference is statistically significant. With respect to the board-specific variables, Board_size and Gender_diversity are significantly different for the two groups. Specifically, it appears that FinTech-acquiring banks tend to have a smaller board size and a greater female presence, compared to non-acquiring banks. The National_diversity variable does not appear to be significantly different between the two groups.
+
+Panel B of Table 3 compares the bank-specific characteristics of the two groups. On average, FinTech-acquiring banks tend to be better capitalized (higher E/TA) and more profitable (higher ROA), with greater liquid assets and lower NPLs in comparison to non-acquiring banks. Surprisingly, no significant differences are revealed in terms of Cost_to_income or IT_expenditure.
+
+Lastly, Panel C refers to the macroeconomic and institutional variables. While the difference in government effectiveness is marginally significant, the other two variables (i.e. GDP_growth and N.branches) display more significant differences.
+
+4 Empirical results
+
+4.1 Bank propensity to acquire FinTech
+
+In this section, by using a probit regression (Eq. (1)), we investigate the ex-ante driving factors of bank FinTech acquisitions. In Sect. 3.3, in a univariate setting, we explored the differences between the two groups of FinTech-acquiring and non-acquiring banks. However, central to our analysis is the aim of capturing the simultaneous impact of the selected factors on our dependent variable. We, therefore, proceed by investigating the marginal effects of our variables in a multivariate framework.
+
+Table 4 reports the estimated results. We begin by separately investigating the effects of CEO- and board-specific factors (columns 1 and 2) to then include bank, macroeconomic and institutional variables (columns 3 and 4). The reported results in columns 1 and 3 are without year-fixed effects, while those in columns 2 and 4 account for them. The relatively small differences between models with and without year-fixed effects suggest that our findings are not sensitive to time effects. Model specifications 1 and 2 show that a CEO with a longer tenure is more likely to acquire FinTech companies (the related coefficient is statistically significant at the 1% level). Specifically, an increase by one standard deviation in CEO_tenure increases the probability to acquire a FinTech firm by approximately 5.7%.Footnote 23 Our results, therefore, indicate that a CEO who has been in his/her role for a longer time may have a better knowledge of the bank-specific possibilities and prospects and/or be able to exercise more power in the decision-making process (Harford and Li 2007).
+
+We find a negative and statistically significant (at the 1% level) relationship between CEO_age and the likelihood to acquire FinTech firms. An increase by one standard deviation in CEO_age decreases the probability to acquire a FinTech firm by approximately 23%. As discussed in Sect. 3.2, younger CEOs may be more likely to acquire FinTech companies driven by stronger career-related incentives or the aim to be positively distinguished from their older peers. We also document a negative and statically significant (at the 1% level) relation between CEO_foreigner and propensity to acquire FinTech firms. Foreign CEOs are about 12% less likely to engage in these deals compared to CEOs who are born in the same country where the bank is headquartered. We contend that foreign CEOs might be too culturally distant from the country of the bank's headquarters, lacking the required familiarity with the economic environment. Consequently, it may be harder for foreign CEOs to identify profitable investment opportunities.Footnote 24
+
+Among the board characteristics, we find that Gender_diversity is inversely associated with the propensity towards FinTech acquisition, which is also consistent with the univariate evidence previously discussed. Banks with a larger proportion of female directors are more likely to acquire FinTech firms. Specifically, a decrease by one standard deviation in Gender_diversity increases the probability to acquire a FinTech firm by approximately 19% This relationship could be driven by several channels, according to prior literature. Female directors in banks may not be necessarily more risk-averse than male directors (Adams and Funk 2012; Berger et al. 2014), or female directors may effectively contribute to improving board managerial skills (Zelechowski and Bilimoria 2004). Therefore, bank boardrooms with more women may be better equipped to identify the benefits of FinTech acquisitions and the related shift towards increased digitalization. The presence of foreign directors does not reveal a significant impact on banks' likelihood to acquire FinTech, suggesting a lack of relevance of national diversity in the boardroom.
+
+Results for the most comprehensive model specifications (columns 3 and 4) confirm the relevance of CEO- and board-specific characteristics in explaining banks' propensity to acquire FinTech. The inclusion of additional bank, macroeconomic, and institutional factors does not alter the overall results. The magnitude of coefficients on the CEO- and board-specific variables slightly decrease, but CEO_tenure, CEO_age, CEO_foreigner, and Gender_diversity remain highly statistically significant. Moreover, when controlling for year-fixed effects (column 4), the coefficient on CEO_education turns statistically significant at the 5% level, suggesting that highly educated CEOs (CEOs with doctoral degrees) are more likely to acquire FinTech companies.
+
+Bank-, macroeconomic- and institutional-specific factors appear to play a significant role in driving FinTech acquisition. For bank-level characteristics, E/TA and Liquidity, for which we previously find positive and significant differences between the treated and control groups, reveal highly significant results (at the 1% level) in the probit regressions (columns 3 and 4). An increase of one standard deviation in E/TA and Liquidity increases the bank's probability to acquire a FinTech firm by approximately 7.3% and 9%, respectively. Banks with a stronger capital base and a higher degree of liquidity are more likely to acquire FinTech firms. In this respect, our results appear to be consistent with the "excessive regulatory capital" hypothesis (Hannan and Pilloff 2004), as well as with the argument that larger capital buffers result in greater bank risk-taking, represented by FinTech acquisitions in our case (De Nicolò et al. 2010). The positive coefficient on the Liquidity variable is consistent with our prior expectation that banks with higher liquid resources can use these for acquisition opportunities.
+
+Moreover, the negative impact of NPLs becomes statistically significant, at the 5% level, after controlling for year-fixed effects (column 4). As we discussed in Sect. 3.2, this evidence might be due to the detrimental impact that high ex-post credit risk has on bank capital and consequently on the likelihood to undertake acquisitions. Moreover, this negative impact on acquisition activity becomes more evident after controlling for year-fixed effects possibly due to some market-wide risks that banks might commonly face. Unsurprisingly, we find an inverse association between IT expenditure and our dependent variable, whose statistical significance varies depending on the model specification. As discussed in Sect. 3.2, we include IT_expenditure as a measure of a bank's in-house development of FinTech solutions, as an alternative strategy to externally acquire FinTech. Accordingly, the negative coefficient on IT_expenditure would suggest that a bank with larger spending on in-house technology is less likely to acquire FinTech companies.
+
+With regard to the macroeconomic and institutional factors, we find a positive relationship with GDP_growth and an inverse association with Gov_effectiveness. This indicates that banks' investment decisions are related to overall economic conditions. More specifically, banks located in countries with higher GDP growth and lower government effectiveness are more likely to acquire FinTech firms. Banks experiencing a positive business cycle and upside economic trends might be more prone to engage in acquisitions due to the greater availability of resources. Banks in countries with less stringent regulations and policies appear to seek more acquisition opportunities.
+
+4.2 Additional analyses
+
+In this section, we further exploit the information we have in our acquisition dataset. By means of multiprobit regressions, we, therefore, perform additional analyses on domestic versus cross-border acquisitions and single versus multiple acquisitions. Our econometric identification takes the following form:
+
+where Y = 0 indicates FinTech-non-acquiring banks. Y = 1 refers to banks that acquire a domestic (single) FinTech firm in a given year, whilst Y = 2 indicates banks that engage in cross-border (multiple) FinTech acquisitions. The corporate governance, bank- and country-specific characteristics employed in Eq. (2) are the same as in Eq. (1).
+
+4.2.1 Domestic versus cross-border acquisitions
+
+Cross-border acquisitions, as opposed to domestic deals, may entail more challenges due to differences in culture, regulation, or legal systems (Mantecon 2009). Institutional and cultural values might be unfamiliar to the acquirer and differences might exist in terms of accounting practices and/or disclosure requirements, as well as the legal environment. The greater degree of uncertainty and information asymmetry involved in cross-border acquisitions can thus lower the value of the exchanged assets and explain the underperformance of buyers in these deals (Andrade et al. 2001; Denis et al. 2002). On the other hand, the acquisition of foreign assets can represent a significant opportunity for the acquirer in terms of improved risk management, enhanced technology and conducive government policies (Moeller et al. 2005). Therefore, although domestic and cross-border acquisitions conceptually occur for the same reason, namely the increased value and/or utility from the perspective of the acquiring firm, deals across national borders might present specific peculiarities (Erel et al. 2012). As a result, the ex-ante drivers of domestic and cross-border acquisitions may be different. While prior contributions have focused on (i) the differences between domestic and cross-border bank acquisitions (Altunbaş and Marqués, 2008; Hernando et al. 2009); (ii) the drivers of cross-border deals (Focarelli and Pozzolo 2001; Molyneux 2003; Gulamhussen et al. 2016); and (iii) the impediments to international acquisitions (Buch and DeLong 2004), there exists a void in the literature on the potential difference between the determining factors of banks' FinTech acquisitions within and across countries.
+
+Among our selected driving factors, we expect the two nationality-related variables, CEO_foreigner and National_diversity, to display substantial differences between domestic and cross-border acquisitions. We predict CEO_foreigner to be especially relevant for cross-border acquisitions, given the enhanced foreign knowledge and international networks of foreign CEOs (Estélyi and Nisar 2016). With a similar underlying explanation, we also expect that National_diversity, at the board level, plays a more prominent role in the case of cross-border deals. As argued by Masulis et al. (2012), who empirically examine whether firms with foreign directors make better cross-border acquisitions, we expect that the international expertise of foreign directors is more likely to result in cross-border acquisitions, including FinTech deals.
+
+Focarelli and Pozzolo (2001), as well as Buch and DeLong (2004), highlight the significance of the regulatory landscape for cross-border bank M&As, attaching a pivotal role to national governments and regulation, especially, in cross-border deals. In our setting we, therefore, expect Gov_effectiveness to be a relevant factor in driving banks' cross-border acquisitions. On the one hand, we expect banks in countries with a higher Gov_effectiveness are more likely to target domestic FinTech companies to be benefited from the effectiveness of the domestic government. On the other hand, the lack of national government effectiveness may push banks to acquire FinTech firms cross-border to gain from greater regulatory effectiveness. We also include N.branches as the prevailing bank business model of the country where banks operate would also affect their acquisition strategy towards FinTech players with the aim of advancing their digital transformation.
+
+Table 5 presents how CEO_foreigner, National_diversity, Gov_effectiveness, and N.branches are associated with domestic (column 1) and cross-border (column 2) acquisitions.Footnote 25 Overall, the results are consistent with our expectations. A foreign CEO appears to be less likely to acquire a FinTech company within the same country where the bank is located, but more prone to acquire one in a different country (although only the coefficient in column 1 is statistically significant). For National_diversity, we document a positive and statistically significant (at the 5% level) relationship in the case of cross-border acquisitions and an inverse association in the case of domestic deals.
+
+The results for country-level variables also provide interesting insights. We document a significantly negative impact of Gov_effectiveness only for cross-border acquisitions (column 2). This evidence supports our expectation that banks located in countries with a lower Gov_effectiveness are more likely to target FinTech firms outside national borders. In the case of N.branches, findings are lacking statistical significance both for domestic and cross-border acquisitions.
+
+4.2.2 Single versus multiple acquisitions
+
+Furthermore, we test whether the ex-ante driving factors differ between single and multiple FinTech acquisitions. Ahern (2008) documents that "serial acquirers" are the norm and not the exception. In particular, the author finds that only 38% of M&A deals from 1980 to 2004 are undertaken by first-time acquirers. In our sample, we have 65 single acquisitions and 42 multiple deals.Footnote 26 The rationale for a firm to engage in multiple acquisitions is still unclear and central to an ongoing debate in the finance literature (Aktas et al. 2009). In this respect, the motives for multiple FinTech deals remain unexplored and it is therefore challenging to develop a priori expectations. However, considering consistent evidence provided in the relevant literature on the positive relation between CEO overconfidence and acquiring behavior (Malmendier and Tate 2008; Aktas et al. 2009), we anticipate that an overconfident and/or powerful CEO would be more likely to undertake multiple acquisitions. Among the selected CEO characteristics, we, therefore, expect a specific relevance of CEO age and duality in the case of multiple FinTech acquisitions. Younger CEOs are potentially also more open to radical innovation and thus aggressively undertake FinTech acquisitions (Acemoglu et al. 2014). In addition, the higher overconfidence associated with younger CEOs may play a relevant role (Billet and Qian 2008). With regard to CEO_duality, we expect that this contributes to the bank's likelihood to acquire multiple times due to faster and more effective decision-making stemming from a single leader (Boyd 1995).
+
+A priori, we also expect two bank-specific factors to be relevant drivers for multiple FinTech acquisitions. First, we believe that less efficient banks (with a lower Cost_to_income) are more likely to be multiple acquirers in order to enhance efficiency by adopting advanced technology (Vives 2017). Second, we expect banks with a higher IT_expenditure to engage less in multiple acquisitions, given that they internally invest to develop new digital solutions and therefore have less incentive to make multiple FinTech acquisitions.
+
+Table 6 presents the results for our key variables in this additional test, for both single (column 1) and multiple (column 2) acquisitions. Our findings indicate that the age of the CEO maintains its relevance also in the case of multiple deals. A younger CEO is more likely to acquire more than once, as suggested by the negative and statistically significant (at the 1% level) coefficient in column 2. Furthermore, the duality characteristic appears to assume relevance in the case of multiple deals, thereby suggesting that a CEO who also serves as chairman of the board is more likely to engage in more than one FinTech acquisition.
+
+For bank-specific factors, we find that banks that are less efficient (with a higher Cost_to_income) and have a lower IT_expenditure are more likely to be multiple acquirers. Less efficient banks appear to be more aggressive in acquiring FinTech companies in order to achieve cost efficiency gains via the adoption of new technology. As discussed in Sect. 3.2, and in line with the results for our main regressions, an inverse and significant (at the 5% level) relationship is documented between IT_expenditure and the propensity to engage in multiple FinTech acquisitions.
+
+4.3 Robustness checks
+
+In the previous sections, we highlight the main ex-ante factors driving banks' FinTech acquisitions. However, although our main focus is on FinTech deals, it is possible that banks that are more likely to undertake acquisitions, in general, also undertake FinTech acquisitions. For instance, we document that banks' capital and liquidity are positively related to the propensity to acquire FinTech companies. Given that banks with higher capital and liquid assets can use these to exploit acquisition opportunities, it can be argued that our results are driven by high capital and liquid banks that are more likely to engage in acquisitions, regardless of whether the target is a FinTech company or not. To address this concern, we conduct two analyses. First, we compare the number of non-FinTech acquisitions of the two groups (FinTech-acquiring and non-acquiring banks). If the FinTech-acquiring incumbents are banks that, in general, are more active in the acquisition sphere, then we should expect these banks to have a significantly higher number of non-FinTech acquisitions.
+
+Table 7 reports the number of non-FinTech acquisitions undertaken by the FinTech-acquiring and non-acquiring banks. On average, during the same sample period, the two groups acquire a similar number of non-FinTech firms (1.76 and 1.89, respectively), and the corresponding mean difference is lacking statistical significance. This test addresses the potential concern that FinTech-acquiring banks are merely more engaged in acquisition activity, not just limited to FinTech.
+
+Next, we build an alternative group of FinTech-non-acquiring banks using a different matching procedure and examine whether our main findings are confirmed. While our original matching strategy is based on bank size and country of location, here we include additional bank-specific characteristics that would be related to the acquisition activity of banks. In particular, we consider E/TA, ROA, Cost_to_income, Liquidity, and NPLs and obtain a matched group of FinTech-non-acquiring banks, with very similar balance-sheet characteristics.Footnote 27 In this setting, therefore, our focus is solely on the role of corporate governance factors as potential driving forces behind banks' propensity to acquire FinTech.
+
+Table 8 presents the estimated results of Eq. (1) using the alternative matching strategy. Given that the main bank-specific factors are employed in the matching criteria, they are excluded from the probit model. In Table 8, columns 1 and 2 report the results for CEO- and board-level characteristics, without and with year-fixed effects, respectively. Overall, our main findings are generally consistent also when employing an alternative and more parsimonious matching strategy. In particular, among the CEO characteristics, albeit a marginal change in terms of statistical significance, we document positive effects of CEO_tenure and CEO_education and inverse relations of CEO_age. Under this alternative matching exercise, and compared to our main findings, the coefficient on CEO_foreigner turns insignificant, while the positive relationship with CEO_duality gains some statistical significance.
+
+More robust results are shown for board characteristics. For instance, the impact of Gender_diversity is highly statistically significant (at the 1% level), once again suggesting the relevance of a greater presence of women drives FinTech acquisitions and therefore innovation. Board_size, which was lacking statistical significance in our main regressions, here assumes an inverse relation with the banks' propensity to acquire, which is marginally significant at the 10% level, in both model specifications. National_diversity in the boardroom, which appeared to be a relevant driver for cross-border acquisitions, here reveals an inverse relationship with the banks' likelihood to acquire FinTech. The corresponding statistically significant coefficients suggest that a wider nationality diversity may not necessarily improve boards' efficacy (Anderson et al. 2011), thereby holding back banks' decision to engage in FinTech deals.
+
+In a further robustness test, we examine whether our results remain consistent even after excluding the acquisitions of less than 100% of the FinTech target's equity. We confirm that there are 28 banks that acquired less than 100% of the target's equity in our sample. In untabulated results, we find that the results are overall aligned to those discussed for the main analysis, lending support to our main findings.
+
+5 Conclusions and policy implications
+
+This paper investigates the ex-ante drivers of banks' propensity to acquire FinTech firms. Using hand-collected bank governance and financial information, as well as various economic and institutional variables, our empirical analysis investigates the nuances underlying banks' decisions to acquire FinTech firms. We find that CEO tenure positively influences the decision to make a FinTech acquisition whereas CEO age has an inverse relationship. Bank boards with a greater female presence are also more likely to pursue FinTech acquisitions. The financial performance of acquirers is also key, as banks with greater capital strength and liquidity are more likely to acquire FinTech firms. Banks with a higher IT expenditure, which may indicate in-house development of advanced digital solutions, are less likely to target FinTech companies. Banks with younger CEOs and lower IT spending are more likely to undertake multiple FinTech acquisitions. A greater nationality diversity in the boardroom appears to be conducive to FinTech cross-border deals.
+
+Our investigation assumes particular relevance in the context where traditional banks are seeking to maintain their customer base, improve their efficiency, and adapt to the new digital era. The adoption of advanced technology can liberate resources otherwise constrained and support a re-focus on core activities where banks are better able to leverage their consolidated strengths. In this respect, exploiting the opportunities and flexibility associated with FinTech, by strategically engaging in acquisitions, is an increasingly compelling option for incumbents.
+
+Furthermore, in light of the latest developments worldwide (COVID-19 pandemic), banks' shift towards digitalization has rapidly accelerated in order to meet consumers' increasing preference for online and innovative services. A trend that, most likely, will persist once the pandemic is over. Based on this, understanding the reasons why banks opt to acquire FinTech firms to leverage their advanced technology is of particular interest to both policymakers and academics. At the least, we show that having solvent and more liquid banks, along with other governance and economic/institutional factors, all contribute to explaining banks' expansion into the FinTech business. Future research calls for investigation into the medium and long-term benefits of digital technology adoption in the banking industry, as well as the evolving regulation and supervision of these new business areas.
+
+Data Availability
+
+The data that support the findings of this study are available from the corresponding author upon reasonable request.
+
+Notes
+
+The Financial Stability Board (FSB 2017, p.7) defines FinTech as "technology-enabled financial innovation that could result in new business models, applications, processes, or products with an associated material effect on financial markets and institutions and the provision of financial services". This definition has also been adopted by the Basel Committee on Banking Supervision (BCBS).
+
+The current and third phase of FinTech, where non-bank players use new key technologies to provide financial services directly to clients, started around the 2008-global financial crisis (Thakor 2020). The initial phase, between 1866–1967, refers to the first transatlantic cable and the introduction of the telegraph. The second phase, between 1967–2008, regards the rise and development of electronic payments and clearing systems, as well as the Automated Teller Machines (ATMs) and online banking.
+
+Based on a KPMG survey (KPMG, 2017), "emergining FinTech" represents the greatest source of disruption for financial instutions, followed by "growing global regulatory complexity" and "new business models".
+
+Besides these considerations, our focus on acquisitions, rather than other forms of integration, has been also motivated by the data. Specifically, we were able to retrieve systematically organized and clearly filtered data on banks' FinTech acquisitions (refer to Sect. 3.1).
+
+The terms of the acquisition of Quantiguous Solutions, as well as those of WePay, have not been disclosed. ING has paid €260 million to acquire a 75% stake in Payvision.
+
+In a seminal contribution, Bantel and Jackson (1989) explore the relationship between the personal features of banks' top managers and innovation adoptions. The authors show that more innovative banks are led by more educated and diverse teams. Yadav et al. (2007) demonstrate that the CEO's attentional focus plays a crucial role in driving innovation. Outside the banking sphere, Galasso and Simcoe (2011) argue that overconfident CEOs, who potentially underestimate risks, are more likely to promote innovation. Custódio et al. (2019) argue that firms led by more generalist CEOs tend to produce more patents.
+
+The digitalisation process must be driven by the top, fostering innovation within the entire organisation, while changing the existing culture. For instance, the current CEO of JPMorgan Chase, Jamie Dimon, has declared the intention of the bank to become more aggressive and creative in its acquisition strategy, by especially targeting FinTech firms. Refer to 
+
+Neo-banks are digital financial firms that extensively use technology to provide retail banking services, mainly through smartphones and internet-based platforms. Successful examples of neo-banks are Atom and Monzo in the UK, N-26 in Germany, Webank in China, Simple and Varo Money in the U.S, KakaoBank in South Korea.
+
+As per Stulz (2019, p.86), the "typical FinTech company is a specialised firm that challenges a specific product line of banks". In contrast, BigTech companies, such as Alibaba, Amazon, Apple or Google, are large and established technological platforms in the market for digital services, not only limited to financial services.
+
+In addition, in order to access technology, banks can lead and/or participate as FinTech accelerators, incubators and training programmes.
+
+In some regions, the increasing competition between non-bank firms and banks in payment services has been also promoted by the phenomenon of "Open Banking", which has led banks to open up information on their customers to third parties.
+
+In order to fund their lending activity, online platforms rely on credit markets and/or individual investors, who could significantly cut down their investments, especially during highly distressed periods, such as the current pandemic situation.
+
+Table 1 in the Online Appendix reports the distribution over time of the FinTech and non-FinTech acquisitions undertaken by the banks in our sample.
+
+However, our sample size is comparable to that of previous studies that consider standard banks' acquisitions over more extended sample periods. For instance, Minnick et al. (2011) examine the impact of CEO compensation on banks' acquisition decisions utilising 159 deals during 1997–2005. Hagendorff and Vallascas (2011), in order to explore the relation between CEO pay incentives and bank risk-taking, employ a sample of 172 acquisitions during 1993–2007.
+
+Specifically, the counterfactual is created via a logit model and we apply one-to-one nearest neighbour, imposing a tolerance level on the maximum propensity score distance (caliper) between acquiring and non-acquiring banks equal to 0.01 (Dehejia and Wahba 2002; Anderson et al. 2017). As evident from Table 10 in Appendix A, following the PSM, the size difference between the FinTech-acquiring banks and the matched FinTech-non-acquiring banks is not statistically significant, with a 0.99 p-value. Figure 1 in Appendix A reinforces the evidence that the matching exercise has produced two groups of banks of comparable size, with no significant differences.
+
+In a robustness test, reported in the Online Appendix, we also perform our main analysis by using a logit regression model. Results are consistent.
+
+Refer to Table 9 in Appendix A for details on the way the selected variables are constructed.
+
+We consider a comprehensive set of factors to minimize potential omitted variable bias. In order to avoid potential multicollinearity issues, we perform a correlation analysis, for which the results are reported in Table 11 in Appendix A, and calculated the variance inflation factor, which is found to be 1.40.
+
+The economic magnitude of the results is computed on the basis of the most comprehensive model specification (namely, column 4).
+
+However, the CEO's nationality is proven to be relevant in the case of cross-border acquisitions. This aspect will be investigated in Sect. 4.2.1.
+
+As for the main regressions presented in Sect. 4.1, we include all our selected variables. However, in the interests of brevity, in the current section, we report and discuss only the results for the variables that are central to our additional analyses.
+
+In particular, 65 banks engage in a single acquisition whilst 15 banks engage in multiple acquisitions. On average, banks acquire 1.33 FinTech companies over the sample period. Five is the highest number of acquisitions undertaken by a single bank.
+
+As for our main matching strategy, we apply one-to-one nearest neighbor with no replacement and impose a tolerance level on the maximum propensity score distance (caliper) between the treatment and the control group equal to 0.01. Based on this alternative procedure, we match fewer (89) observations.
+
+References
+
+Adams RB, Ferreira D (2009) Women in the boardroom and their impact on governance and performance. J Financ Econ 94:291–309
+
+Adams RB, Funk P (2012) Beyond the glass ceiling: does gender matter? Manag Sci 58:219–235
+
+Adams RB, Hermalin BE, Weisbach MS (2010) The role of boards of directors in corporate governance: a conceptual framework and survey. J Econ Lit 48:58–107
+
+Akhavein J, Frame WS, White LJ (2005) The diffusion of financial innovations: an examination of the adoption of small business credit scoring by large banking organizations. J Bus 78:577–596
+
+Aktas N, de Bodt E, Roll R (2009) Learning, hubris and corporate serial acquisitions. J Corp Finan 15:543–561
+
+Alt R, Beck R, Smits MT (2018) FinTech and the transformation of the financial industry. Electron Markets 28:235–243
+
+Altunbaş Y, Marqués D (2008) Mergers and acquisitions and bank performance in Europe: the role of strategic similarities. J Econ Bus 60:204–222
+
+Amel D, Barnes C, Panetta F, Salleo C (2004) Consolidation and efficiency in the financial sector: a review of the international evidence. J Bank Financ 28:2493–2519
+
+Anderson RC, Reeb DM, Upadhyay A, Zhao W (2011) The economics of director heterogeneity. Financ Manag 40:5–38
+
+Anderson CW, Huang J, Torna G (2017) Can investors anticipate post-IPO mergers and acquisitions? J Corp Finan 45:496–521
+
+Andrade G, Mitchell M, Stafford E (2001) New evidence and perspectives on mergers. J Econ Perspect 15(2):103–120
+
+Arnaboldi F, Casu B, Gallo A, Kalotychou E, Sarkisyan A (2021) Gender diversity and bank misconduct. J Corp Financ 71:101834
+
+Bantel KA, Jackson SE (1989) Top management and innovations in banking: does the composition of the top team make a difference? Strateg Manag J 10:107–124
+
+Barba Navaretti G, Calzolari G, Pozzolo A (2017) Fintech and banking. Friends or foes? Eur Econ Banks Regul Real Sect 2:9–30
+
+Barber BM, Odean T (2001) Boys will be boys: gender, overconfidence, and common stock investment. Quart J Econ 116:261–292
+
+Barker VL, Mueller GC (2002) CEO characteristics and firm R&D spending. Manag Sci 48:782–801
+
+Beccalli E, Frantz P (2013) The determinants of mergers and acquisitions in banking. J Financ Serv Res 45:265–291
+
+Beltratti A, Paladino G (2013) Is M&A different during a crisis? Evidence from the European banking sector. J Bank Financ 37:5394–5405
+
+Bena J, Li K (2014) Corporate innovations and mergers and acquisitions. J Financ 69(5):1923–1960
+
+Bennouri M, Chtioui T, Nagati H, Nekhili M (2018) Female board directorship and firm performance: what really matters? J Bank Financ 88:267–291
+
+Berger AN, Kick T, Schaeck K (2014) Executive board composition and bank risk taking. J Corp Financ 28:48–65
+
+Bertrand M, Schoar A (2003) Managing with style: the effect of managers on firm policies. Quart J Econ 118:1169–1208
+
+Billet MT, Qian Y (2008) Are overconfident managers born or made? Evidence of self-attribution bias from frequent acquirers. Manag Sci 54:1037–1051
+
+Bliss RT, Rosen RJ (2001) CEO compensation and bank mergers. J Financ Econ 61:107–138
+
+Boyd BK (1995) CEO duality and firm performance: a contingency model. Strateg Manag J 16:301–312
+
+Brook Y, Hendershott RJ, Lee D (2000) Corporate governance and recent consolidation in the banking industry. J Corp Financ 6:141–164
+
+Buch CM, DeLong G (2004) Cross-border bank mergers: what lures the rare animal? J Bank Financ 28:2077–2102
+
+Buchak G, Matvos G, Piskorski T, Seru A (2018) Fintech, regulatory arbitrage, and the rise of shadow banks. J Financ Econ 130:453–483
+
+Byrnes JP, Miller DC, Schafer WD (1999) Gender differences in risk taking: a meta-analysis. Psychol Bull 125:367
+
+Cain MD, McKeon SB (2016) CEO personal risk-taking and corporate policies. J Financ Quant Anal 51:139–164
+
+Capron L, Mitchell W (2009) Selection capability: how capability gaps and internal social frictions affect internal and external strategic renewal. Organ Sci 20:294–312
+
+Cardillo G, Onali E, Torluccio G (2020) Does gender diversity on banks' boards matter? Evidence from public bailouts. J Corp Financ 71:101570
+
+Charitou A, Neophytou E, Charalambous C (2004) Predicting corporate failure: empirical evidence for the UK. Eur Account Rev 13(3):465–497
+
+Chen G, Crossland C, Huang S (2016) Female board representation and corporate acquisition intensity. Strateg Manag J 37:303–313
+
+Chen G, Huang S, Meyer-Doyle P, Mindruta D (2020) Generalist versus specialist CEOs and acquisitions: two-sided matching and the impact of CEO characteristics on firm outcomes. Strateg Manag J 6:1184–1214
+
+Chiorazzo V, D'Apice V, DeYoung R, Morelli P (2018) Is the traditional banking model a survivor? J Bank Financ 97:238–256
+
+Conyon MJ, Hass LH, Vergauwe S, Zhang Z (2019) Foreign experience and CEO compensation. J Corp Finan 57:102–121
+
+Cornett MM, Hovakimian G, Palia D, Tehranian H (2003) The impact of the manager–shareholder conflict on acquiring bank returns. J Bank Financ 27:103–131
+
+Cosslett SR (1981) Efficient estimation of discrete choice models. In: Manski CF, McFadden D (eds) Structural analysis of discrete data with econometric applications. MIT Press, Cambridge
+
+Cummins JD, Xie X (2008) Mergers and acquisitions in the US property-liability insurance industry: productivity and efficiency effects. J Bank Financ 32:30–55
+
+Custódio C, Ferreira MA, Matos P (2019) Do general managerial skills spur innovation? Manag Sci 65:459–476
+
+Dahya J, Golubov A, Petmezas D, Travlos NG (2019) Governance mandates, outside directors, and acquirer performance. J Corp Financ 59:218–238
+
+Datta S, Iskandar-Datta M, Raman K (2001) Executive compensation and corporate acquisition decisions. J Financ 56:2299–2336
+
+Dehejia RH, Wahba S (2002) Propensity score-matching methods for nonexperimental causal studies. Rev Econ Stat 84:151–161
+
+Dell'Ariccia G, Laeven L, Marquez R (2014) Real interest rates, leverage, and bank risk-taking. J Econ Theory 149:65–99
+
+Demir A, Pesqué-Cela V, Altunbas Y, Murinde V (2020) Fintech, financial inclusion and income inequality: a quantile regression approach. Eur J Financ 28:86–107
+
+Deng P, Yang M (2015) Cross-border mergers and acquisitions by emerging market firms: a comparative investigation. Int Bus Rev 24:157–172
+
+Denis DJ, Denis DK, Yost K (2002) Global diversification, industrial diversification, and firm value. J Financ 57:1951–1979
+
+DeYoung R, Evanoff DD, Molyneux P (2009) Mergers and acquisitions of financial institutions: a review of the post-2000 literature. J Financ Serv Res 36:87–110
+
+Elnahas AM, Kim D (2017) CEO political ideology and mergers and acquisitions decisions. J Corp Financ 45:162–175
+
+Erel I, Liao RC, Weisbach MS (2012) Determinants of cross-border mergers and acquisitions. J Financ 67:1045–1082
+
+Estélyi KS, Nisar TM (2016) Diverse boards: Why do firms get foreign nationals on their boards? J Corp Financ 39:174–192
+
+Farag H, Mallin C (2017) Board diversity and financial fragility: evidence from European banks. Int Rev Financ Anal 49:98–112
+
+Farag H, Mallin C (2018) The influence of CEO demographic characteristics on corporate risk-taking: evidence from Chinese IPOs. Eur J Financ 24:1528–1551
+
+Ferreira D (2011) Board diversity. In: Baker HK, Anderson R (eds) Corporate governance: a synthesis of theory, research and practice. Wiley, London
+
+Ferreira D (2015) Board diversity: should we trust research to inform policy? Corp Govern 23:108–111
+
+Financial Times (2020) Lending platforms face battle for independence. The crisis will squeeze earnings for online lenders, and big banks could be waiting to snap up some bargains. June 2020
+
+Focarelli D, Pozzolo AF (2001) The patterns of cross-border bank mergers and shareholdings in OECD countries. J Bank Financ 25:2305–2337
+
+Focarelli D, Panetta F, Salleo C (2002) Why do banks merge? J Money Credit Bank 34:1047–1066
+
+FSB (2027) Financial stability implications from FinTech. Supervisory and regulatory issues that merit authorities' attention. Financial Stability Board, June 2017
+
+Fuster A, Plosser M, Schnabl P, Vickery J (2019) The role of technology in mortgage lending. Rev Financ Stud 32:1854–1899
+
+Galasso A, Simcoe TS (2011) CEO overconfidence and innovation. Manag Sci 57:1469–1484
+
+García-Meca E, García-Sánchez IM, Martínez-Ferrero J (2015) Board diversity and its effects on bank performance: an international analysis. J Bank Financ 53:202–214
+
+Giannetti M, Zhao M (2019) Board ancestral diversity and firm-performance volatility. J Financ Quant Anal 54:1117–1155
+
+Goddard J, Molyneux P, Zhou T (2012) Bank mergers and acquisitions in emerging markets: evidence from Asia and Latin America. Eur J Financ 18:419–438
+
+Goldstein I, Jiang W, Karolyi GA (2019) To FinTech and beyond. Rev Financ Stud 32:1647–1661
+
+Graebner ME, Eisenhardt KM, Roundy PT (2010) Success and failure in technology acquisitions: lessons for buyers and sellers. Acad Manag Perspect 24:73–92
+
+Graham JR, Harvey CR, Puri M (2015) Capital allocation and delegation of decision-making authority within firms. J Financ Econ 115:449–470
+
+Green CP, Homroy S (2018) Female directors, board committees and firm performance. Eur Econ Rev 102:19–38
+
+Griffin D, Li K, Xu T (2021) Board gender diversity and corporate innovation: international evidence. J Financ Quant Anal 56:123–154
+
+Gulamhussen MA, Hennart J, Pinheiro CM (2016) What drives cross-border M&As in commercial banking? J Bank Financ 72:s6–s18
+
+Hagendorff J, Vallascas F (2011) CEO pay incentives and risk-taking: evidence from bank acquisitions. J Corp Financ 17:1078–1095
+
+Hagendorff J, Collins M, Keasey K (2010) Board monitoring, regulation, and performance in the banking industry: evidence from the market for corporate control. Corp Govern 18:381–395
+
+Harford J, Li K (2007) Decoupling CEO wealth and firm performance: The case of acquiring CEOs. J Financ 62:917–949
+
+Harris M, Raviv A (2005) Allocation of decision-making authority. Rev Financ 9:353–383
+
+Hasbrouck, J (1985) The characteristics of takeover targets q and other measures. J Bank Financ 9:351–362
+
+Hernando I, Nieto MJ, Wall LD (2009) Determinants of domestic and cross-border bank acquisitions in the European Union. J Bank Financ 33:1022–1032
+
+Huang J, Kisgen DJ (2013) Gender and corporate finance: Are male executives overconfident relative to female executives? J Financ Econ 108:822–839
+
+Imbens W (1992) An efficient method of moments estimator for discrete choice models with choice-base sampling. Econometrica 60:1187–1214
+
+Jensen MC (1993) The modern industrial revolution, exit, and the failure of internal control systems. J Financ 48:831–880
+
+Jiménez G, Ongena S, Peydró L, Saurina J (2014) Hazardous times for monetary policy: What do twenty-three million loans say about the effects of monetary policy on credit risk-taking? Econometrica 82:463–505
+
+King T, Srivastav A, Williams J (2016) What's in an education? Implications of CEO education for bank performance. J Corp Financ 37:287–308
+
+Knight J (2002) Sexual stereotypes. Nature 415:254–256
+
+Lee GK, Lieberman M (2010) Acquisition vs. internal development as modes of market entry. Strateg Manag J 31:140–158
+
+Levi M, Li K, Zhang F (2014) Director gender and mergers and acquisitions. J Corp Financ 28:185–200
+
+Liberti JM, Petersen M (2019) Information hard and soft. Rev Corp Financ Stud 8:1–41
+
+Malmendier U, Tate G (2008) Who makes acquisitions? CEO overconfidence and the market's reaction. J Financ Econ 89:20–43
+
+Manski CF, Lerman ST (1977) The estimation of choice probabilities from choice based samples. Econometrica 45:1977–1988
+
+Manski CF, McFadden D (1981) Alternative estimators and sample designs for discrete choice analysis. In: Manski CF, McFadden D (eds) Structural analysis of discrete data and econometric applications. The MIT Press, Cambridge
+
+Mantecon T (2009) Mitigating risks in cross-border acquisitions. J Bank Financ 33:640–651
+
+Masulis RW, Wang C, Xie F (2007) Corporate governance and acquirer returns. J Financ 62:1851–1889
+
+Masulis RW, Wang C, Xie F (2012) Globalizing the boardroom—The effects of foreign directors on corporate governance and firm performance. J Account Econ 53:527–554
+
+Meyer-Doyle P, Lee S, Helfat CE (2019) Disentangling the microfoundations of acquisition behavior and performance. Strateg Manag J 40:1733–1756
+
+Minnick K, Unal H, Yang L (2011) Pay for performance? CEO compensation and acquirer returns in BHCs. Rev Financ Stud 24:439–472
+
+Moeller SB, Schlingemann FP, Stulz RM (2005) Wealth destruction on a massive scale? A study of acquiring-firm returns in the recent merger wave. J Financ 60:757–782
+
+Molyneux P (2003) Determinants of cross-border mergers in European banking. In: Herrmann H, Lipsey R (eds) Foreign direct investment in the real and financial sector of industrial countries. Springer, Berlin, Heidelberg
+
+Molyneux P, Reghezza A, Xie R (2019) Bank margins and profits in a world of negative rates. J Bank Financ 107:105613
+
+Molyneux P, Reghezza A, Thornton J, Xie R (2020) Did negative interest rates improve bank lending? J Financ Serv Res 57:51–68
+
+Ozkan N (2012) Do CEOs gain more in foreign acquisitions than domestic acquisitions? J Bank Financ 36:1122–1138
+
+Palepu KG (1986) Predicting takeover targets: A methodological and empirical analysis. J Account Econ 8:3–35
+
+Palvia A, Vähämaa E, Vähämaa S (2015) Are female CEOs and chairwomen more conservative and risk averse? Evidence from the banking industry during the financial crisis. J Bus Ethics 131:577–594
+
+Pasiouras F, Gaganis C (2007) Financial characteristics of banks involved in acquisitions: Evidence from Asia. Appl Financ Econ 17:329–341
+
+Pasiouras F, Tanna S, Zopounidis C (2007) The identification of acquisition targets in the EU banking industry: An application of multicriteria approaches. Int Rev Financ Anal 16:262–281
+
+Pasiouras F, Tanna S, Gaganis C (2011) What drives acquisitions in the EU banking industry? The role of bank regulation and supervision framework, bank specific and market specific factors. Financ Mark Inst Instrum 20:29–77
+
+Prendergast C, Stole L (1996) Impetuous youngsters and jaded old-timers: Acquiring a reputation for learning. J Polit Econ 104:1105–1134
+
+Ranft AL, Lord MD (2002) Acquiring new technologies and capabilities: A grounded model of acquisition implementation. Organ Sci 13:420–441
+
+Rhodes-Kropf M, Robinson DT (2008) The market for mergers and the boundaries of the firm. J Financ 63(3):1169–1211
+
+Richard OC (2000) Racial diversity, business strategy, and firm performance. Acad Manag J 43:164–177
+
+Robinson DT (2008) Strategic alliances and the boundaries of the firm. Rev Financ Stud 21(2):649–681
+
+Rossi S, Volpin PF (2004) Cross-country determinants of mergers and acquisitions. J Financ Econ 74:277–304
+
+Sapienza P, Zingales L, Maestripieri D (2009) Gender differences in financial risk aversion and career choices are affected by testosterone. Proc Natl Acad Sci 106:15268–15273
+
+Serfling MA (2014) CEO age and the riskiness of corporate policies. J Corp Finan 25:251–273
+
+Sila V, Gonzalez A, Hagendorff J (2016) Women on board: Does boardroom gender diversity affect firm risk? J Corp Finan 36:26–53
+
+Stulz RM (2019) FinTech, BigTech, and the future of banks. J Appl Corp Financ 31:86–97
+
+Tang H (2019) Peer-to-peer lenders versus banks: Substitutes or complements? Rev Financ Stud 32:1900–1938
+
+Thakor AV (2020) Fintech and banking: What do we know? J Financ Intermed 41:100833
+
+Vives X (2017) The impact of FinTech on banking. Eur Econ 2:97–105
+
+Wang Y, Yin S (2018) CEO educational background and acquisition targets selection. J Corp Finan 52:238–259
+
+Wheelock DC, Wilson PW (2000) Why do banks disappear? The determinants of US bank failures and acquisitions. Rev Econ Stat 82:127–138
+
+Yadav MS, Prabhu JC, Chandy RK (2007) Managing the future: CEO attention and innovation outcomes. J Mark 71:84–101
+
+Yermack D (1996) Higher market valuation of companies with a small board of directors. J Financ Econ 40:185–211
+
+Yim S (2013) The acquisitiveness of youth: CEO age and acquisition behavior. J Financ Econ 108:250–273
+
+Zelechowski DD, Bilimoria D (2004) Characteristics of women and men corporate inside directors in the US. Corporate Governance 12:337–342
+
+Acemoglu D, Akcigit U, Celik MA (2014) Young, restless and creative: Openness to disruption and creative innovations. National Bureau of Economic Research (NBER) No. w19894
+
+Ahern KR (2008) The returns to repeat acquirers. Available at SSRN 1311907
+
+Andreeva D, Grodzicki M, Móré C, Reghezza A (2019) Euro area bank profitability: Where can consolidation help? Financial Stability Review, 2, European Central Bank
+
+Basel Committee on Banking Supervision (BCBS) (2018) Implications of fintech developments for banks and bank supervisors. February 2018
+
+Boubakri N, Chkir I, Saadi S, Zhu H (2021) Does national culture affect corporate innovation? International evidence. J Corp Financ 66. 
+
+Carney M (2017) The promise of Fintech–something new under the sun. In: Speech at Deutsche Bundesbank G20 Conference, by Bank of England Governor Mark Carney, January 25th
+
+Carstens A (2020) Shaping the future of payments. BIS Quarterly Review, March 2020
+
+Claessens S, Frost J, Turner G, Zhu F (2018) Fintech credit markets around the world: Size, drivers and policy issues. BIS Quart Rev
+
+Cornelli G, Frost J, Gambacorta L, Rau PR, Wardrop R, Ziegler T (2020) Fintech and big tech credit: A new database. BIS Working Paper No. 887
+
+De Nicolò G, Dell'Ariccia G, Laeven L, Valencia F (2010) Monetary policy and bank risk taking. IMF Staff Position Note, July
+
+Frost J (2020) The economic forces driving fintech adoption across countries. BIS Working Paper No. 838
+
+Hannan TH, Pilloff SJ (2004) Will the proposed application of Basel II in the United States encourage increased bank merger activity? Evidence from past merger activity. Division of Research & Statistics and Monetary Affairs, Federal Reserve Board
+
+Hannan TH, Rhoades SA (1987) Acquisition targets and motives: The case of the banking industry. Rev Econ Stat 67–74
+
+KPMG (2017) Forging the future. How financial institutions are embracing fintech to evolve and grow. October 2017
+
+KPMG (2018) Continuing to climb. Global banking M&A trends 2018. March 2018
+
+Philippon T (2019) The FinTech opportunity. In: The Disruptive impact of FinTech on retirement systems. Oxford University Press
+
+Pierri N, Timmer Y (2020) Tech in fin before fintech: Blessing or curse for financial stability? IMF Working Paper No. 20/14
+
+Acknowledgements
+
+We are grateful to Professor Dimitris Andriosopoulos, as well as seminar participants at Strathclyde Business School, for their valuable comments and suggestions. We thank Donna Irving for the excellent research assistance.
+
+Author information
+
+Authors and Affiliations
+
+Corresponding author
+
+Ethics declarations
+
+Conflicts of interests
+
+The authors have no relevant financial or non-financial interests to disclose.
+
+Additional information
+
+Publisher's Note
+
+Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
+
+Electronic supplementary material
+
+Below is the link to the electronic supplementary material.
+
+Rights and permissions
+
+Springer Nature or its licensor (e.g. a society or other partner) holds exclusive rights to this article under a publishing agreement with the author(s) or other rightsholder(s); author self-archiving of the accepted manuscript version of this article is solely governed by the terms of such publishing agreement and applicable law.
+
+About this article
+
+Cite this article
+
+Kwon, K.Y., Molyneux, P., Pancotto, L. et al. Banks and FinTech Acquisitions. J Financ Serv Res 65, 41–75 (2024). 
+
+Received:
+
+Revised:
+
+Accepted:
+
+Published:
+
+Issue Date:
+
+DOI: 

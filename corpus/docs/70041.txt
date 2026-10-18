@@ -1,0 +1,133 @@
+---
+title: USB issues on B550/X570 Motherboards
+date: 2025-06-06
+---
+USB issues on B550/X570 Motherboards
+
+Can we talk about USB issues affecting B550/X570 boards? I got a 5900X fairly early after release, and have been using it on an Asus B550-E motherboard. The USB 2.0 Ports on the rear of the motherboard don't work, nor do the USB 2.0 ports available via in the motherboard's two internal USB 2.0 headers.
+
+I have been trying various "fixes" for a month and nothing works. I've also tried all versions available that support the 5000 series, and none fix the issue. This problem is not limited to the Asus B550-E, or even all Asus B550 boards, this seems to be a widespread issue affecting many/most B550/X570 boards.
+
+Problem:
+
+Some / most of your USB ports will lose connection anywhere between every 5-10 seconds, and every several minutes. They will reconnect shortly after the disconnect. Windows will not play the "Hardware disconnect" or "Hardware connected" sound when this happens. What the user see is that their mouse, keyboard, external storage, etc will stop responding for a short time, then work normally. Many users call this "USB Stuttering" or "USB Disconnecting". Buildzoid called it "USB Hitching" in his video about the issue.
+
+EDIT: The problem is with 5000 series CPUs on these boards, the 3000 series are working. I recall some USB issues being posted about back when 3000 series was new, but it appears that has been solved at this point. This post is in relation to 5000 series CPUs on these boards. Unfortunately I cannot get my Title to reflect this.
+
+Solution?:
+
+There does not appear to be a no solution for all users in all instances. Buildzoid was able to solve the issue by turning off C-States on his Gigabyte board. This did not fix the issue on my Asus B550-E board. Some people have reported that turning off CSM in the BIOS has fixed the issue. Others say that disabling USB legacy support and XHCI Mode in the BIOS has fixed the issue. Others have said that a BIOS update has fixed the issue. None of these are catch-all solutions. All of them seem to be anecdotal, as in "this worked for me", but others with the same board still have the issue after changing the setting that another user said fixed their issue.
+
+More Information:
+
+The issue first occurred to me while I was installing Windows. My mouse and keyboard would become unresponsive. I didn't realize that the USB 3.x ports worked fine, so I suffered through the install while having my keyboard not type letters, or get stuck thinking I'm holding down a letter.
+
+This issue is not limited to Windows either. It occurs on Linux as well.
+
+This happening in Linux, and happening during the Windows installation onto a blank SSD, heavily implies that it isn't a driver issue and is instead a hardware issue (AGESA / BIOS / Chipset bug).
+
+Asus and Gigabyte both blame AMD for the issue. I cannot find anything about AMD acknowledging the issue though, let alone that they are working on a fix. When AGESA 1.1.8.0 BIOSes dropped for Asus boards this week, I really hoped that this would fix the issue, but it didn't.
+
+I stumbled across this article in my searching around for a solution to this problem. The article specifically sites the issue as being with motherboards "with USB ports in "stacks of 4", and that USB 2.0 may be the only types of ports effected. I had high hopes after read this, as I know that several B550 motherboards have stacks of 4 ports and specifically stacks of 4 USB 2.0 ports, including my board. It appears that this was speculation / based on anecdotal evidence though, as further research showed people were having issues with boards that don't have stacks of 4 ports. Additionally, the comments are filled with users reporting different outcomes than what the article is citing.
+
+There are hundreds of forums posts about this as well. But as far as I can tell, nothing from AMD about the issue, and nothing definitive from the motherboards manufacturers about the issue other than saying it's AMD's issue.
+
+Where do we go from here?
+
+Is B550 "broken" for USB in general? Were the X570 USB issues ironed out, even when paired with a 5000 series CPU?
+
+Has AMD said anything about this at all?
+
+**Edit: Here is why I've tried for troubleshooting so far:
+
+Since I haven't listed what I've tried so far, and it may help others to know what doesn't work if they stumble on this post, I'll list what I've tried here, none of which worked:
+
+-
+
+Stock BIOS defaults, Stock RAM speed, Stock CPU settings
+
+-
+
+XMP - 3600mhz (IF 1800)
+
+-
+
+Manually setting the RAM to 3600 (1800 IF)
+
+-
+
+Manually setting the RAM to 3800 (1900 IF)
+
+-
+
+Disabling onboard Sound, Bluetooth, and Wifi
+
+-
+
+Disconnecting everything from the motherboard except the RAM and cooler and booting into Linux on a USB stick with full stock settings in the BIOS.
+
+-
+
+CSM Enabled and Disabled
+
+-
+
+XHCI Enabled and Disabled
+
+-
+
+PCIe x16 1, 2, and M.2_1 set to Gen 3 instead of Auto
+
+-
+
+Two sticks of RAM (2x8GB)
+
+-
+
+Four sticks of RAM (4x8GB)
+
+-
+
+BIOS Versions 1210, 1216, and 1401 (newest)
+
+-
+
+Testing the USB 2.0 ports on the back of the motherboard after disabling other various ports one at a time: SATA ports, Front USB-C, front USB-A, rear USB-C, the USB 2.0 headers inside the PC on the motherboard, the rear USB-A 3.x, etc. Nothing made the four ports on the back of the board work for more than a minute or two.
+
+-
+
+Disabling C-States - this helps lower the frequency of the issue, but doesn't solve it.
+
+PC Specs:
+
+Asus B550-E
+
+Ryzen R9 5900X
+
+4x8GB Crucial Ballistix 3600mhz
+
+Kraken X73
+
+Corsair RM850x
+
+Lian Li O11 Dynamic
+
+Samsung 970 EVO 1TB
+
+Samsung 960 EVO 500GB
+
+Western Digital Easystore 8TB (shucked, connected via SATA)
+
+Edit: Final Update
+
+I no longer own an AMD 5900X. I was fed up with the issues, AMD's (lack of) support, and AMD's silence. I had to return the processor and motherboard as I was closing in on the end of the return period.
+
+AMD's support amounted to them contacting me each time Asus released a new BIOS version telling me to update to it and report back. I tried four BIOS versions in total, including one that was later pulled as it broke even more stuff. I kept asking AMD for an RMA due to the random reboots and WHEA errors, but they ignored these requests and wouldn't reply to my Ticket until after Asus released another BIOS update. Then they would just say something to the effect of "We think the latest BIOS will fix your issues, please update to the new BIOS".
+
+The last response I got from AMD said the following:
+
+We recommend you to watch out for future Chipset / BIOS updates. We have received several reports and AMD engineering is looking into this already.
+
+I wish we could provide you with an estimated time, but the only confirmation we've received is that the problem is already being investigated and engineering is working on it. Therefore, we do not have an ETA or any knowledge about possible updates or fixes.
+
+This basically says "Yeah, we know it's a problem, but we have no estimate on when a solution will arrive, or if a solution is even possible, keep looking for new BIOS updates". That answer may be okay for hobbyists and gamers, but it's not okay for a machine used for work.

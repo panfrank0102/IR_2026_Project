@@ -1,0 +1,79 @@
+---
+title: SQL- SubQuery's FETCH FIRST 1 ROWS ONLY operating on entire results instead of each row
+date: 2021-02-09
+---
+This quick report's subquery that has FETCH FIRST 1 ROWS ONLY to pull the first PO is only returning one row for the entire report; not for each part#:
+
+SA-807 has a qualifying row as well; we should see a Next Supply Qty and Next Supply Date as we ll as SA-811.
+
+select
+
+ip.contract,
+
+ip.part_no,
+
+ip.type_code_db,
+
+ip.part_product_code as Product_Code,
+
+ip.type_designation,
+
+sp.catalog_group as Sales_Group,
+
+ipp.safety_stock,
+
+ipcp.qty_available as Available_Inventory,
+
+ipp.safety_stock - ipcp.qty_available as Over_Short,
+
+( SELECT
+
+osd.qty_supply as Next_Supply_Qty
+
+from ORDER_SUPP_DEM_EXT_TMP_VIEW osd
+
+where osd.contract = ip.contract and osd.part_no = ip.part_no
+
+and ( osd.order_supply_demand_type = 'Shop Order' and osd.status_Desc in ('Planned', 'Started', 'Released')
+
+or osd.order_supply_demand_type = 'Purch Order' and osd.status_Desc in ('Planned', 'Released', 'Received') )
+
+order by osd.date_required
+
+FETCH FIRST 1 ROWS ONLY ) as Next_Supply_Qty,
+
+( SELECT
+
+osd.date_required as Next_Supply_Date
+
+from ORDER_SUPP_DEM_EXT_TMP_VIEW osd
+
+where osd.contract = ip.contract and osd.part_no = ip.part_no
+
+and ( osd.order_supply_demand_type = 'Shop Order' and osd.status_Desc in ('Planned', 'Started', 'Released')
+
+or osd.order_supply_demand_type = 'Purch Order' and osd.status_Desc in ('Planned', 'Released', 'Received') )
+
+order by osd.date_required
+
+FETCH FIRST 1 ROWS ONLY ) as Next_Supply_Date
+
+from INVENTORY_PART ip
+
+left join SALES_PART sp
+
+on ip.contract = sp.contract and ip.part_no = sp.part_no
+
+left join INVENTORY_PART_PLANNING ipp
+
+on ip.contract = ipp.contract and ip.part_no = ipp.part_no
+
+left join INV_PART_CONFIG_PROJECT_ALT ipcp
+
+on ip.contract = ipcp.contract and ip.part_no = ipcp.part_no
+
+where ip.contract = 'W'
+
+and ip.part_no LIKE 'SA-%'
+
+order by ip.contract, ip.part_no

@@ -1,0 +1,230 @@
+---
+title: WedSnap: A Wedding Photo Sharing App | UX Case Study
+author: Published
+date: 2019-02-15
+---
+WedSnap: A Wedding Photo Sharing App | UX Case Study
+
+A Picture is Worth a Thousand Words
+
+Your wedding day is important and if you're lucky enough, it will only happen once in your life. It's a day that couples often reflect on. They might get out their photo album, discuss who was there, what song they danced to, who had a little bit too much to drink, what they would have done differently, etc.
+
+I got married July 2014 in Alaska, where my wife, Blair, is from. Photography is something that is important to both of us, so of course we wanted to hire a great photographer. Anyone who's planned a wedding knows a great photographer doesn't come cheap. A picture is worth a thousand words, and a great photographer is worth a couple thousand dollars.
+
+We ended up going with a photographer that did a great job. We also had a friend come along to help out on our wedding day photo shoot. The final location of the shoot was Hatcher Pass (Blair's favorite place in the world). By the time we got there, we had begun experiencing the wedding day fatigue, but as we waited between shots, our friend quickly snapped a candid photo of us on her phone, capturing both us as a couple and the beauty of our surroundings. It ended up being one of our favorite pictures from the day and one we look at often.
+
+With all the money and stress that goes into planning the perfect day, sometimes the thing that means the most is that one photo your friend took on their phone when you weren't looking.
+
+Prompt:
+
+Design and develop an iOS app that allows a wedding couple to create an event and automatically collect photos that their wedding guests took during the time of their wedding event. Guests would download the app at the wedding using a QR code.
+
+Team:
+
+- Designers: Eric Cottrell, Megan Leanne, Sean Rockwood
+
+- iOS developers: John Tate and Markus Varner
+
+- Project managers: DevMountain instructors
+
+- Stakeholders: DevMountain UX Design and iOS Development program directors
+
+Timeline:
+
+We were given five weeks to design, test, develop, and then submit the app to the Apple app store.
+
+Planning and project management:
+
+Agile methodology which included:
+
+- Weekly sprints: defined what we wanted to accomplish by the end of each week
+
+- Daily stand-ups: met as a team to quickly discuss what we worked on the day before and what we would be working on that day, as well as any roadblocks or questions
+
+- Weekly retrospectives: at the end of each week we discussed what went well and opportunities to improve as a team
+
+Design process:
+
+We used the five stages of the Design Thinking method:
+
+Stage 1: Empathize
+
+To begin, we wrote down our assumptions and counter-assumptions of wedding photography and photo sharing. This informed both our survey and interview questions. From there, we set out to gather as much qualitative and quantitative research data as we could during the first week of this project.
+
+Research method:
+
+- Survey
+
+- Interviews
+
+- Usability testing of competitor products
+
+Survey Results
+
+We wrote our survey and sent it out across our social media and email, receiving the following results:
+
+The majority of survey participants mentioned they preferred the candid photos taken by their hired photographers over photos that guests shared with them.
+
+Interview Results
+
+When determining interviews, we spoke to a variety of people with different wedding experiences. Not every wedding is the same size, budget, and venue type, so we wanted to cover our bases.
+
+We interviewed newlyweds, a person in the process of planning their wedding, people who had recently attended a wedding, a wedding planner, and a developer who had experience designing mobile apps for music festivals. Each interview resulted in important insights that put us on the right track to shape a solution that provided benefits users. These insights included:
+
+- Couples preferred wedding photos from the professional over guests' photos
+
+- Couples rarely saw photos taken by guests, because they didn't have one place to request and have photos uploaded
+
+- Someone had recently attended a wedding that used a similar product to what we had been tasked to design, but said no one seemed to be downloading and using it because of poor phone reception and it required user registration
+
+- Majority of people said they wanted to have a classic, timeless wedding and wouldn't want to ask guests to download an app and assumed it would ruin their experience
+
+- A major pain point was gathering RSVPs
+
+Competitor Usability Test Results
+
+We conducted usability tests of, The Guest, which is basically what we planned to build. I conducted two usability tests and gained the following insights:
+
+- Text invitations were sent by an unknown number and didn't include clear details about event (only included couple's first names) and the guest received multiple messages that appeared to be spam (needed to be consolidated into one)
+
+- Consecutive alert modals requesting phone access appeared and users felt like it was too abrupt and were unclear why they would need or want to grant access
+
+- When creating an event, text boxes were unclearly labeled (fiance was referred to as "co-host")
+
+Stage 2: Define
+
+Based on our research, we crafted our user personas. It was clear that we would not only need to design an experience for the wedding couple, but also the wedding guest. The personas helped us to be intentional in our design and ensure that their unique goals were being met by our solution.
+
+Defining the Problem
+
+The research showed there was a strong preference for professional photography. We had confidence that we could design a strong product, but felt like we would be designing something where wasn't a strong need. We knew that we needed to solve the following problems:
+
+- Design a product that creates enough value to Jason Martindale so he'll download the app prior to attending the wedding
+
+- Design a product that enhances Claire and Jackson's experience on their wedding day without trying to replace professional photography
+
+During the interviews, we heard a number of people mention the pain of collecting RSVPs. We wanted to address this headache and include RSVP gathering in our final solution. This would provide more value to the couple and also give guests a reason to download the app prior to the wedding.
+
+We circled back with our developers about the RSVP-gathering functionality to get on the same page. We then got the buyoff of our stakeholders and were now ready to begin shaping the experience.
+
+Stage 3: Ideate
+
+User Story Mapping
+
+With personas in mind, we completed a unique user story map of each experience. We included our developers in this process and were able to talk through each one of the user tasks to determined what was feasible with our accelerated timeline. We determined our MVP and prioritized features in case we needed to cut anything down the road. With our goal to have a final product in the App Store within 4 weeks, we wanted to make sure we weren't biting off more than we could chew.
+
+By the end of the User Story Mapping, we felt confident in our MVP (minimum viable product). Looking at it up on the wall, it seemed that we had whittled it down to something doable in our allotted time.
+
+Key features of MVP
+
+- Wedding couple is able to create a wedding event, setting the time and date
+
+- Couple is able to invite guests and request RSVPs to their wedding using the contacts in their phones
+
+- RSVPs are collected and organized by guest responses for the couple
+
+- Guests are able to auto-share photos to the app during the time range of the event and would have three days after the event to delete photos before they are made public
+
+Stages 4 and 5: Prototype and Test
+
+With the User Story Map now in place, we began the wireframes. Based on the number of tasks we had outlined, we divided app into sections and completed 10x10 sketches of the screens. We reviewed our sketches the next morning and pulled elements from each to develop one cohesive design.
+
+Collaborating so closely on a design was a learning experience. It could be difficult at times to let go of ideas, but it was important to do some quick evaluation to determine how much of an impact certain ideas and elements of the design had on the overall user experience. If they weren't dealbreakers, we didn't need to use valuable time overanalyzing.
+
+We knew from the start of this project that we wanted to get low-fidelity wireframes in front of users as quickly as possible. You can spend all day nudging a text box one pixel to the right and 2 pixels up, but there is so much value in getting your designs in front of people early and often. Usability testing opens your eyes to so many way a design can be improved that you would not see otherwise.
+
+Complications and realizations
+
+As we set out to create the prototype for the first round of testing, it became clear that this was a much more complicated design than we had anticipated.
+
+The couple would now need to be two different users in order for both of them to invite guests from their phone contacts, making a total of three different users.
+
+Also, both the couple and guests would experience changes in view based on unique time logic. There are three different time periods to consider:
+
+- Pre-wedding where RSVPs are collected and phone access is granted
+
+- Three-day waiting period post-wedding where guest users can view and delete photos that were auto-shared to the app before they are published into the couple's photo album
+
+- After three-day waiting period when all guest photos are published into photo album for all to view
+
+We completed two rounds of low-fidelity wireframe testing. Common feedback included:
+
+- Users wanted to be able to have the option to swipe and press tabs as options to navigate between screens
+
+- Felt like there was a better screen for the alert requesting to send push notifications (felt like it was out of place during the onboarding process and the majority of users opted not to receive notifications)
+
+- Confusion around the three-day waiting period that allowed users to delete unwanted photos
+
+Overall, the user testing was positive and everyone felt like we had designed an intuitive experience. We realized a major factor in users opting out of receiving push notifications was due to the timing of the pop-up screen and text around the ask. This led us to design a value prop screen that would clearly explain why we were asking (it was important that they opt-in so we could send them a reminder to delete any unwanted photos post-wedding). Much of the confusion stemmed from unclear text, which we were able to easily rewrite.
+
+After two rounds of user feedback and updates, we felt confident in moving forward with high-fidelity wireframes. Before we did so, we needed a name for our product. We brainstormed different name options as a team, and by the end of our brainstorm session, we unanimously voted for WedSnap.
+
+High-Fidelity Visual Design
+
+The process of coming up with a design system as a group was a new experience. As mentioned earlier, the challenge of not being married to ideas became a little trickier when it came to visual design.
+
+We found ourselves overanalyzing most details and realized early on that we were more effective breaking away and then reviewing our designs. From there we took elements from each and determined our design system and style guide.
+
+A common theme among our initial designs was the amount of white space. We wanted white to be our primary color and for the overall design to be clean. Since the majority of weddings have themes with specific colors, we wanted our design to be neutral so it wouldn't take away or distract from the couple's wedding experience. We also wanted the look and feel of the event landing screen to resemble a classic, physical wedding invitation.
+
+We decided on secondary colors and fonts and broke off to design our layout and logo ideas. Below are some of my initial designs:
+
+After playing around with a logo design, I realized that the logo should be more square than rectangle. We ended up using one of Sean Rockwood's logo ideas that is very strong and fit what we wanted, so we came to a quick consensus.
+
+My logo ideas would serve as inspiration for the following illustrations that we included throughout our design to breakup text-filled screens.
+
+High-Fidelity Prototypes
+
+With the design system and style guide in place, we were off and running on the high-fidelity screens. It wasn't all smooth sailing, but we found ways to work efficiently.
+
+One thing that was extremely helpful, especially after receiving user feedback, was creating symbols of recurring elements on the screens. This made the revisions go much faster than they would have otherwise.
+
+Usability Testing Feedback
+
+In order to keep both the wedding couple and wedding guest's experiences as consistent as possible, we had named the middle tab "RSVP" for both top navigations. We realized when testing the high-fidelity prototype and giving the task to invite guests to the wedding event, that the users were confused. We decided that the wedding couple should have it labeled "Guests" and the guests would remain "RSVP".
+
+We also received feedback that the text was a bit too small for the fine print and the text field labels. We also ended up going with a less condensed typeface to improve readability.
+
+Some Things Don't Always Go as Planned
+
+With this feedback, we should have been able to make the revisions and handoff a final high-fidelity prototype to our development team, right? Unfortunately that was a wrong assumption.
+
+On the day we were set to hand off files, our developers asked a question about the process of a wedding couple inviting their fiance to join the event. We had discussed a solution weeks prior and were under the impression that it was doable. This led to rehashing what we had originally designed for the rest of the afternoon. Throughout the process we had provided updated prototypes to our developers without walking them through step by step. This was our mistake. It was a miscommunication between the whole team and it meant an extra day was needed to come up with a new solution that included designing more screens.
+
+It was a difficult lesson to learn late in the game, but an invaluable one. It was a reminder to never assume that everyone is on the same page and that shared understanding occurs when you're able to show the design and not just talk about it. Hindsight, we should have sent the prototypes and then walked through each screen and every interaction.
+
+Final Product
+
+Wedding Couple Account Creation
+
+Below is the high-fidelity prototype of account creation for the wedding couples, as well as the wedding event creation.
+
+Inviting Guests
+
+The wedding couple is able to invite guests to their wedding by allowing WedSnap access to their phone contacts.
+
+RSVP Status
+
+Wedding couple is able to see who of their guests have RSVP-ed.
+
+Photos Tab for Guests
+
+For three days after the wedding, guests are able to view all of the photos they took during the wedding and delete any they don't want the wedding couple to see. All remaining photos will be published after the three-day period.
+
+Lessons Learned
+
+In the end, WedSnap was a much bigger undertaking for our developers than we had anticipated. They worked tirelessly to have it submitted to the App Store at the end of the fifth week, but there are a few things that need to be fixed in order for it to be accepted and our development team needed to move on to other projects.
+
+It was a great learning experience that I won't soon forget. We designed a product that can provide a lot of value to couples planning their wedding, and also give them an efficient and cost-effective way to experience their big day through the eyes of their friends and families.
+
+Key Takeaways
+
+If I could go back to the beginning of this project, I would have:
+
+- Communicated our designs more thoroughly to the developers. Taking the opportunity in our standup meeting to walkthrough each prototype and confirm that everyone was on the same page would have benefited the team.
+
+- Pushed for a leaner MVP. This was a learning process for all of us and with the accelerated project timeline, we should have focused more on the initial ask of designing a photo sharing app instead of adding the RSVP functionality.
+
+- Tried not to get bogged down overanalyzing every visual design detail. If it doesn't hinder the user experience, that time and energy could be better spent improving the interaction design.
+
+Thank you for taking the time to read my case study. I'd love to hear any thoughts or feedback you have.

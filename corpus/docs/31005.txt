@@ -1,0 +1,368 @@
+---
+title: Leveraging FDA Labeling Documents and Large Language Model to Enhance Annotation, Profiling, and Classification of Drug Adverse Events with AskFDALabel
+author: Corresponding author
+date: 2025-01-01
+---
+Abstract
+
+Background
+
+Drug adverse events (AEs) represent a significant public health concern. US Food and Drug Administration (FDA) drug labeling documents are an essential resource for studying drug safety such as assessing a drug's likelihood to cause certain organ toxicities; however, the manual extraction of AEs is labor-intensive, requires specialized expertise, and is challenging to maintain, due to frequent updates of the labeling documents.
+
+Objective
+
+To automate the extraction of AE data from FDA drug labeling documents, we developed a workflow based on AskFDALabel, a large language model (LLM)-powered framework, and its demonstration in drug safety studies.
+
+Methods
+
+This framework incorporates a retrieval-augmented generation (RAG) component based on FDALabel to enhance standard LLM inference. Key steps include (1) selection of a task-specific template, (2) FDALabel database querying, and (3) content preparation for LLM processing. We evaluated the performance of the framework in three benchmark experiments, including drug-induced liver injury (DILI) classification, drug-induced cardiotoxicity (DICT) classification, and AE term recognition.
+
+Results
+
+AskFDALabel achieved F1-scores of 0.978 for DILI, 0.931 for DICT, and 0.911 for AE annotation, outperforming other traditional methods. It also provided cited labeling content and detailed explanations, facilitating manual verification.
+
+Conclusion
+
+AskFDALabel exhibited high consistency with human AE annotation, particularly in classifying and profiling DILI and DICT. Thus, it can significantly enhance the efficiency and accuracy of AE annotation, with promising potential for advanced AE surveillance and drug safety research.
+
+Supplementary Information
+
+The online version contains supplementary material available at 10.1007/s40264-025-01520-1.
+
+Key Points
+
+| AskFDALabel incorporates term-of-interest (TOI) recognition and retrieval-augmented generation (RAG) for an enhanced drug adverse event (AE) annotation. |
+
+| AE extraction through automation with AskFDALabel is highly consistent with the results from the manual curation by experts. |
+
+| Both drug-induced liver injury and drug-induced cardiotoxicity classification with AskFDALabel achieved a high F1-score above 90%. |
+
+Introduction
+
+Drug adverse events (AEs) are a major cause of death in the United States (US) [1]. Data from the US Food and Drug Administration (FDA) Adverse Events Reporting System (FAERS) reveal that the number of annual AE reported cases associated with "death" has surpassed 70,000 since 2020 [2]. Identifying, profiling, classifying, and monitoring AEs from various drug safety documents, such as drug labeling documents, individual case safety reports (ICSRs), literature, and other data sources, are at the center of current AE research, and are also critical for drug safety review in many regulatory agencies, including the FDA.
+
+FDA drug labeling documents serve as authoritative resources for AE research. These documents, submitted by manufacturer and then approved by the FDA, contain important drug safety information in sections such as "Boxed Warnings," "Warnings and Precautions," and "Adverse Reactions." Due to their comprehensiveness and reliability, these documents are the primary source for researchers and healthcare professionals as a key reference for understanding drugs' safety profiles [3]. Recently, the FDA National Center for Toxicological Research (NCTR) developed FDALabel [4], a tool widely recognized within and outside the FDA, enabling users to efficiently access and query over 150,000 drug labeling documents.
+
+Over the past decades, FDA drug labeling documents have been used extensively in AE studies. For example, the Side Effect Resource (SIDER) has curated AEs for 1430 marketed medicines, with most sourced from FDA drug labeling documents [5]. Wu et al. systematically analyzed and compared the AE profiles of 1164 drugs by mapping their labeling documents to Medical Dictionary for Regulatory Activities (MedDRA) [6]. Roberts et al. developed a benchmark for AE detection by manually annotating 200 drug labeling documents, which was used for the Adverse Reaction Extraction Challenge at the 2017 Text Analysis Conference (TAC) [7]. Similarly, Bayer et al. manually annotated another 200 drug labeling documents, by focusing on detecting AE terms particularly relevant to FDA reviewers [8].
+
+Additionally, FDA drug labeling documents have been widely used in drug toxicity classification and annotation. For example, during the past two decades, the research team at the NCTR has produced several drug-induced toxicity benchmark datasets by manually reading and analyzing drug labeling documents, such as those for drug-induced liver injury (DILI) [9–11], drug-induced cardiotoxicity (DICT) [12], drug-induced renal injury list (DIRIL) [13], and others, which offer large collections of manually curated drug toxicity annotations. These datasets have spurred numerous artificial intelligence (AI)/machine learning initiatives on drug toxicity prediction [14–18].
+
+Labeling-based AE annotation and profiling by human experts poses three main challenges. First, it typically requires a labor-intensive, time-consuming manual process of extracting and annotating AE data. Frequent updates to labeling documents necessitate regular repetition of this process, making the maintenance of up-to-date AE monitoring an expensive, if not impossible, process. Second, to reduce the cost of this process, some studies applied standardized terminologies like MedDRA for AE extraction, but this often led to missing some critical AEs, as the FDA does not mandate the use of MedDRA terminology in labeling [6, 19]. Last, the manual AE extraction from the labeling documents is expertise-dependent, which could lead to varying results among experts.
+
+Recent advancements in large language models (LLMs) have offered a transformative opportunity to modernize labeling-based AE research. LLMs have the potential to automate and streamline AE term extraction, profiling, and classification. These models can now analyze vast amounts of textual data with high consistency and accuracy, reducing the burden of manual curation and minimizing variation among human experts.
+
+With concerns for security, regulatory agencies such as the FDA have primarily been employing LLMs locally to analyze data. We developed AskFDALabel (version 1) [20], a framework to employ open-source LLMs in a secure environment with a retrieval-augmented generation (RAG) mechanism to enhance the efficiency and effectiveness of drug labeling document analysis for reviewers and research scientists. In the first version, we explored the potential to use locally hosted models (e.g., Llama [21] and Falcon [22]) with RAG to provide more relevant and accurate responses from FDA labeling documents [20]. Additionally, we fine-tuned the employed LLMs using low-rank adaptation (LoRA) and Alpaca strategy [23], which involved automatically generating training content through a larger LLM, such as GPT-3.5.
+
+In this paper, we further improved AskFDALabel as a tool to interface with FDA labeling documents in a study of drug safety. Particularly, we introduced new features in the current AskFDALabel framework (version 2), such as the term-of-interest (TOI) recognition, a database-enhanced RAG process, and special templates. We then outlined the results obtained from three experiments: (1) DILI classification, (2) DICT classification, and (3) drug AE profiling, and evaluate their performance by comparing existing methods, including manual review.
+
+Material and Method
+
+Datasets
+
+Drug-Induced Liver Injury (DILI) Dataset
+
+We used 287 DILI annotated drugs, retrieved from the original DILI class publication [9]. Among them, 76 drugs were currently labeled as "withdraw" or "discontinued." Since their drug labeling documents were not searchable in the FDALabel database, they were excluded for this analysis. For the remaining 211 available drugs, we further combined the classifications "most" and "less" DILI concern as DILI positive, where "no" DILI concern is considered as DILI negative. This resulted in 154 DILI-positive and 57 DILI-negative drugs.
+
+Drug-Induced Cardiotoxicity (DICT) Dataset
+
+For DICT analysis, we processed 1184 drugs labeled with DICT concern levels—i.e., most, less, or no DICT concern—from a previous publication [12]. We successfully found and processed the labeling for 1167 of these drugs. As with the DILI classification analysis, we combined the most and less DICT concern groups into a DICT-positive category. This resulted in 829 DICT-positive and 338 DICT-negative drugs.
+
+Drug Adverse Event (AE) Profiling
+
+To evaluate the performance of the generated AE profile from labeling documents, we processed 200 drugs with AE profiles that had been manually annotated by human in the TAC 2017 challenge [24]. In detail, over 26,000 adverse reaction terms (~13,000 unique terms) were manually annotated by human reviewers in TAC, which is around 70 AEs per labeling document. The whole effort took years to complete, with a group of reviewers from the FDA and National Institutes of Health (NIH) [7]. We conducted the analyses based on both section level (which included 476 labeling sections in total) and the whole drug document level (200 drug labels). For the section level analysis, we used the original labeling content provided by the dataset; for the whole drug document level analysis, we only used the drug name, and the most recent labeling document was automatically retrieved by AskFDALabel during the study.
+
+Term-of-Interest (TOI) Recognition
+
+We implemented a new TOI recognition feature in the AskFDALabel framework by utilizing an LLM. In a previous study, we designed a simple hard-coded approach to let the user manually annotate the key attribute terms inside the query. For example, instead of the query "What are the adverse events reported for abacavir?", the user can substitute "What are the adverse events reported for abacavir?" Although such an approach will increase users' preparation time to input their queries, it can largely improve the accuracy and relevance of the RAG process.
+
+In addition to the hard-coded approach, we also used an LLM-based TOI recognition approach to identify and extract key attribute terms. In contrast to regular named entity recognition (NER) approaches to train a model based on a tagging annotator, the LLM-based approach tried to directly recognize TOIs in a generative style. For example, using the input query "What are the adverse events reported for abacavir?", the LLM is expected to respond "[Drug-Name] Abacavir" with appropriate prompts. The LLM-based NER prompt used in this step is provided in the electronic supplementary material (Online resource 1).
+
+Retrieval Augmented Generation (RAG) Process
+
+Most, if not all, RAG technologies are based on the idea of semantic similarity or relevance to the input query to fetch relevant information from a large corpus of text. In general, the reference texts will be segmented into smaller text chunks, where vectorization will be performed to digitalize the text into a one-dimensional, numerical vector. Word embedding approaches such as Global Vectors for Word Representation (GloVe), Sentence–Bidirectional Encoder Representations from Transformers (SBERT), and Doc2Vec are applied in this transformation process [25–27].
+
+In this study, we developed a hybrid information retrieval process, named FDALabel-based RAG, by combining an LLM with a regular database search in the RAG process. This approach has the advantages of regular database searching; by using an appropriate database query, the user will not risk a hallucination in the results. In contrast, an LLM model auto-detects keywords mentioned in the user input and then converts it into the database-search query.
+
+For example, in DILI classification, after the user query identifies the drug of interest, a database query will be generated to retrieve labeling documents that meet certain criteria consistent with the guidance during manual reading. Particularly, the drug must be a human prescription drug (preferred) or over-the-counter (OTC) drug. Single-ingredient drugs are preferred over combined drugs in the query. In addition, we used the most recently revised labeling data. For DILI classification, three labeling sections were considered in the RAG process: "Boxed Warnings," "Warnings and Precautions," and "Adverse Reactions."
+
+After the labeling content was retrieved, the next step was to use the LLM to find DILI keywords from the selected labeling sections. The prompt used in this step is provided in Online resource 1 (see the electronic supplementary material). As a result, the model would return any DILI keywords found in these labeling sections.
+
+Finally, we used the exact criteria for DILI classification mentioned in a previous publication [9] to judge the DILI based on the LLM output.
+
+Special Templates
+
+Special templates are a novel design in the AskFDALabel framework to enable better handling of distinct user requests in one platform. For example, a query such as "What are the adverse events of abacavir?" relies on a single labeling document; whereas another such as "What are the newly added/reported adverse events of tamoxifen in the past five years?" will require information from multiple labeling documents. To cope with common user requests, we implemented several task-specific templates and designed an LLM-enabled module to automatically determine which special template is the best fit for a given query.
+
+In this study, we used the locally hosted model Llama 3.1-70B to determine whether special templates would be used for the given query, and which one(s). We designed a special template for each experiment: (1) for DILI classification, the template was designed to automate the classification scheme to assess DILI [9] based on the labeling description; (2) for DICT classification, the template was designed to classify DICT [12] based on the labeling description; and (3) for drug AE profiling, the template was designed to generate an AE profile of a given drug summarizing all AEs mentioned in its most recent labeling documents. A typical question that fits into the first template is "What are the adverse events reported for abacavir?" The detailed prompts used to determine the appropriate template to use and prompts for these three templates are provided in Online resource 1 (see the electronic supplementary material).
+
+When a special template was selected, the RAG process used different criteria to get the labeling document and return the information required by each template. In DILI classification, it returned "Boxed Warnings," "Warnings and Precautions," and "Adverse Reactions" sections since only these three sections are used in DILI classification. For DICT classification, the above three sections plus the "Overdosage" section were considered, due to the different guidance provided by human scientists in previous publications [12]. For AE analysis, the entire labeling document was used in the RAG process.
+
+The LLM Core of AskFDALabel
+
+In the most recent AskFDALabel framework, we used Llama 3.1-70B [28], the latest released Llama model at the time, as the LLM core for AskFDALabel. It had two major advantages: (1) The Llama3.1 series supported up to 128,000 input tokens, which enabled us to fit the entire labeling document into the input prompt. The previous Llama model used in AskFDALabel supports only 4000 tokens, which forced the segmentation of the labeling document into multiple text chunks. (2) The 70B model proved to be a significant improvement overall in comparison to the previously tested 8B and 13B models.
+
+All the LLM experiments ran on a graphics processing unit (GPU) server with eight H100 80 Gb GPUs. Four of the eight GPUs were utilized for this study to handle the Llama 3.1-70B model. The model was loaded in fp16 format using vLLM [29].
+
+Exact and Semantic-Based Matching to Evaluate AE Profiling
+
+To better evaluate the performance of drug AE profiling, we introduced two matching algorithms—exact and semantic-based matching. The exact match only counts the ground truth term that appears exactly in the AskFDALabel response. On the other hand, semantic-based matching will also consider terms that have semantically similar terms in the AskFDALabel response. To implement semantic-based matching, an LLM-based approach was applied to define semantically similar terms between the LLM result and the ground truth (i.e., human reviewer annotations). For an example, see Fig. 1, which illustrates the drug AE profiling contents for raxibacumab generated by AskFDALabel. The hash tags (##) indicate exactly matched terms, and the dollar tags ($$) indicate semantically matched terms. For instance, the exact term "infusion-related reaction" is not found in the generated drug AE profile; however, the profile contains "injection site reaction," a semantically similar term. Therefore, "infusion-related reaction" will be considered as a semantically matched term, but not as an exactly matched term. The detailed prompts used for semantic matching are provided in Online resource 1 (see the electronic supplementary material).
+
+Result
+
+AskFDALabel Framework
+
+The overall framework of AskFDALabel is shown in Fig. 2. This framework integrated a RAG component based on FDALabel, enhancing the capabilities of a regular LLM inference pipeline. Key steps in this RAG-based enhancement included (1) template selection, (2) FDALabel database query, and (3) content preparation for LLM inference.
+
+We began the process by identifying the nature of the user query through template selection, which involved determining the focus of the inquiry, (e.g., drug name, AEs, or other entities). Next, we employed a specialized LLM-based inference to select the appropriate processing template. Based on the chosen template, we executed a query on the FDALabel database to retrieve relevant information. Depending on the template requirements, this involved retrieving sections, such as AEs, from a single labeling document, or gathering data from multiple documents. Retrieved information was then organized into a prompt format that the LLM could interpret. If multiple references were gathered, the initial user query (e.g., "What are the adverse events reported for abacavir?") could be split into sub-queries (e.g., "What adverse events are reported in the Boxed Warnings section for abacavir?"). These sub-queries were processed by the LLM individually, and a final response was compiled from all sub-query outputs.
+
+This integrated framework leveraged FDALabel data to improve the relevance and specificity of responses to user queries, enhancing the standard LLM inference pipeline for applications in AE research and classification tasks such as DILI classification.
+
+Large Language Model (LLM)-Based TOI Recognition
+
+LLM-based TOI recognition was implemented in the updated version of FDALabel. To evaluate its performance to identify TOI such as drug names, we evaluated its performance in recognizing a drug name from 2141 unique drug trade names from FDALabel that satisfied the following criteria: (1) human prescription, (2) New Drug Application (NDA), (3) remove Repacker and Relabeler, and (4) Reference Listed Drug (RLD). Additionally, we manually validated the result to make sure the synonyms were also considered as correct. For example, drugs Atelvia and Actonel were identified as "risedronate sodium," the generic name of these drugs. As a result, 2037 drugs (95.14%) were successfully identified by the LLM search, of which 1848 drug names were exactly used in the database query, and the remaining 189 drugs were identified using a semantically similar name, such as using "risedronate sodium" instead of "Atelvia." With that said, LLM-based TOI recognition can accurately identify and recognize drug names from the free-text style of user inputs. Therefore, we decided to use the LLM-based TOI recognition in the AskFDALabel framework.
+
+DILI Classification
+
+AskFDALabel was applied to 211 DILI annotated drugs. As the results show, 153 of 154 DILI-positive drugs (99.4%) and 44 of 57 DILI-negative drugs (77.2%) were labeled consistently between the manual curation and our AskFDALabel output. This result outperformed previous Bidirectional Encoder Representations from Transformers (BERT)- and keyword-based DILI classification results, even without the needs of training a predictive model [19, 30].
+
+Moreover, we investigated the 14 mismatched (i.e., 13 false-positive and 1 false-negative) cases between AskFDALabel and manual curation (Online resource 2; see the electronic supplementary material). These 14 cases were manually verified with the following criteria: (1) the drug labeling document used for the AskFDALabel process is valid, as the name on the labeling document matches the given drug name; (2) DILI-related keywords found by AskFDALabel could be manually found in the given reference; and (3) a review of the labeling document could determine whether the discrepancy between the human and AskFDALabel result is due to a labeling document update since the manual reading.
+
+We found that AskFDALabel responses to seven of 13 false-positive cases could be verified, as their references contained DILI-related terms. Among the seven verified cases, four were due to labeling updates. For example, the labeling document for Desfaral (deferoxamine) did not have any hepatic information in 2008 according to the labeling archive from DailyMed, but its labeling was updated in 2010 to include such information. Similarly, the labeling document for ketamine did not mention DILI-related terms before 2020, but a new subsection titled "Drug-Induced Liver Injury" was added in 2021. Metronidazole's labeling was updated in 2024 to include hepatic information in the "Adverse Reactions" section, which was not present in its previous labeling. For the other three cases, we found keywords such as "alkaline phosphatase increased" or "elevation in liver function tests" to confirm they could be DILI-positive drugs. Validation notes are provided in Online resource 2.
+
+On the other side, clotrimazole, which was determined to have "no" DILI concern by AskFDALabel but "less" DILI by a human scientist, is the only false-negative case reported in this study. A potential reason for this is the latest labeling documents of clotrimazole used by the AskFDALabel framework are for the topically administered product. After consulting with our DILI experts, they agree that it is better to primarily focus on the product that was taken orally or parenterally. Further investigation is needed to see whether a revision of the special template focusing on oral drugs could further improve performance.
+
+By reconsidering these verified mismatched results as correct, only one false-negative drug and six false-positive drugs remained. The updated F1-score was 0.978 (Table 1). That said, we demonstrated that using AskFDALabel can retrieve results that are accurate and highly consistent with those processed by human reviewers. Also, using the automated process, the current framework is capable of capturing the impact on DILI classification resulting from recent changes in the labeling document. The detailed DILI classification results for all assessed drugs are provided in Online resource 3.
+
+Table 1.
+
+| Approach | Accuracy | Recall | Precision | Specificity | F1-score | |
+
+|---|---|---|---|---|---|---|
+
+| DILI classification | AskFDALabel | 0.967 | 0.994 | 0.962 | 0.895 | 0.978 |
+
+| BERT model [19] | 0.927 | 1.000 | 0.784 | 0.900 | 0.879 | |
+
+| Keywords [19] | 0.822 | 1.000 | 0.581 | 0.764 | 0.735 | |
+
+| XGBoost [30] | 0.839 | 0.651 | 0.856 | 0.941 | 0.740 | |
+
+| DICT classification | AskFDALabel | 0.901 | 0.941 | 0.921 | 0.802 | 0.931 |
+
+| Prev. LLM [20] | 0.776 | 0.608 | 0.907 | 0.940 | 0.728 | |
+
+| ChatGPT (3.5) [20] | 0.715 | 0.908 | 0.647 | 0.531 | 0.756 |
+
+Bold value in each column represents the best performance across all approaches for DILI and DICT classification
+
+BERT Bidirectional Encoder Representations from Transformers, DICT drug-induced cardiotoxicity, DILI drug-induced liver injury, FDA Food and Drug Administration, LLM large language model
+
+DICT Classification
+
+Similarly, we processed the 1167 DICT drugs, where 780 of 829 DICT-positive drugs (94.1%) and 271 of 338 DICT-negative drugs (80.2%) were correctly classified by AskFDALabel. The statistical measurement is summarized in Table 1. The overall F1-score for DICT classification was 0.931, significantly improving upon results from a previous LLM (Llama 13B) used in AskFDALabel (F1-score = 0.728) and GPT-3.5 (F1-score = 0.756) [20]. This superior performance may be attributed to the use of the newer LLM (Llama 3.1-70B) and the hybrid information retrieval strategy. The complete DICT classification results for all assessed drugs are provided in Online resource 4 (see the electronic supplementary material).
+
+Drug AE Profiling
+
+In this section, we performed two sub-experiments on the drug AE profiling: (1) We used the original labeling contents provided by the TAC dataset. This enabled us to develop a comparative study for AskFDALabel to compare currently existing approaches within the same dataset. (2) We followed the AskFDALabel framework, using the drug name to retrieve the most recent labeling documents for the AE profiling process. The content of the labeling documents could be updated during the past years and, therefore, may identify newly reported AEs.
+
+Sub-experiment 1 contained 476 data samples, where each sample represented content from one section of the labeling document. To determine the true positives, which were the profiles annotated by both human and LLM, we mapped each line of the AE profiling to human-annotated AEs, and added tags if an AE was matched. Based on the exact match, the recall and F1-score on the section level were 0.825 and 0.827, respectively.
+
+Additionally, we considered semantically similar terms between the AskFDALabel result and the human annotations. As a result, the average semantic-based recall and F1-score for all 476 samples were 0.939 and 0.911, respectively, which were higher than previously reported approaches in the TAC 2017 challenge [7] as well as when using the NER predictive model based on RxBERT [31]. Moreover, our LLM-based approach had another significant advantage in that it did not need to train the NER model with an already annotated dataset.
+
+Next, sub-experiment 2 retrieved the most up-to-date labeling documents based on the drug name. The generated AE profile for each drug was then compared to the true AE profile annotated by reviewers (which was still based on the older version) on the whole labeling level. As a result, 188 drug names were successfully processed and their AE profiles were generated by AskFDALabel. Twelve drugs could not be processed. Some of the drugs, such as "Arcapta" and "Belviq," had been discontinued since the TAC annotation. Therefore, their labeling information was no longer available in the current FDALabel database.
+
+As summarized in Table 2, the average semantic-based recall for 188 drugs on the whole labeling level was 0.895, and the overall F1-score was 0.859. The decreased performance compared to directly using TAC contents may have been due to the inaccuracy in labeling retrieval. For example, a drug named KIT was incorrectly processed due to its name after examination, but another major reason could be the result of labeling updates during the past decade since the human annotation. In other words, the different AE terms found by AskFDALabel could still be true AEs. For example, "anaphylaxis" was found in the raxibacumab AE profiling by AskFDALabel but not in the TAC 2017 human annotation, due to the label update of raxibacumab on 06/2021; therefore, the annotations by both humans and AskFDALabel were accurate because of the different accessed time of the labeling data. The AE profiling generated by AskFDALabel made it much easier to catch these recent labeling updates related to AE changes.
+
+Table 2.
+
+| Approaches | Precision | Recall | F1-score | |
+
+|---|---|---|---|---|
+
+|
+
+Sub-experiment 1: TAC original labeling |
+
+AskFDALabel—exact | 0.858 | 0.825 | 0.827 |
+
+| AskFDALabel—semantic | 0.906 | 0.939 | 0.911 | |
+
+| TAC 2017—SOTA [7] | 0.851 | 0.853 | 0.852 | |
+
+| RxBERT [31] | 0.893 | 0.885 | 0.889 | |
+
+|
+
+Sub-experiment 2: most up-to-date labeling |
+
+Exact—up to 1024 tokens output | 0.758 | 0.769 | 0.753 |
+
+| Semantic—up to 1024 tokens output | 0.840 | 0.895 | 0.859 | |
+
+| Semantic—up to 4096 tokens output | 0.848 | 0.904 | 0.870 |
+
+AE adverse event, FDA Food and Drug Administration, TAC Text Analysis Conference, SOTA State-Of-The-Art
+
+Moreover, we investigated the impact of output length on the final performance for drug name only (Table 2). In this study, the output length was set to 1024 tokens per section by default. Although this output length met most of the requirements during our experiment, it was not enough for a few labeling documents that could contain hundreds of AE terms in one section. Therefore, we further increased the output length to 4096, with everything else unchanged. As a result, performance increased slightly compared to that of the 1024 output length, although longer output length also increase the processing time from 160 min to 180 min, for processing 200 drugs. Note that the increase of maximum output would not affect most of the queries since their outputs did not reach the token limits.
+
+In all, we demonstrated that AskFDALabel also generated high-quality AE profiling for a given drug. The detailed AE profiling report of the 188 drugs supporting the above analysis is provided in Online resource 5 (see the electronic supplementary material).
+
+Discussion
+
+Improved RAG with Hybrid Information Retrieval
+
+One important feature of AskFDALabel is the utilization of hybrid information retrieval, which combined database query with LLM inference to find the most relevant references for the user query.
+
+Database query has been widely used in past decades and is still the main approach for most information retrieval tasks. While database query has several advantages, the most important, if not the only one, for regulatory tasks is authenticity. In other words, database query will exactly return the record that has been stored in the knowledgebase, whereas semantic similarity search may lead to similar but not exactly matching results. Thus, database query helps eliminate a major concern related to applying generative LLMs into the regulatory settings.
+
+In AskFDALabel, we combined database query with an LLM by breaking down the whole information retrieval process of regular RAG into several steps. In some steps, such as template selection, entity recognition used an LLM to take advantage of its flexibility. For other steps such as labeling document retrieval, we decided to use a more conservative approach such as database query instead of a semantic similarity search, to ensure the retrieved reference would be relevant to the query, particularly when we knew the query was under a specific template.
+
+In this study, we demonstrated that using such a hybrid information retrieval approach can provide promising result in all three tasks, which further indicated that combining an LLM with conventional technologies instead of relying on it alone could provide better and more explainable outcomes.
+
+Enhancing Regulatory Science with Modularized and Customizable Templates
+
+In this study, we presented FDALabel-based RAG, which restricted the reference used in the LLM inference solely to the specific labeling documents instead of using the full scope of the LLM's inherent knowledge. For example, we did not expect AskFDALabel to process such tasks as "rephrase my proposal," or "suggest a travel plan for my weekend," but only to focus on labeling document review and analysis.
+
+Moreover, the AskFDALabel framework is designed to "plug-and-play" the foundation LLMs, like Llama 3.1-70B. One advantage of this strategy was the ability to directly benefit from the features introduced in the newer models, such as the increased token size newly introduced in Llama 3.1.
+
+Along with directly using the foundation model, developing a fine-tuned LLM for such a specific task will be an option for future exploration. To do that, a large corpus of documents must be collected to train/fine-tune domain-specific LLMs, in addition to the demanding requirement of massive hardware resources. Currently, externally hosted LLMs such as ChatGPT from OpenAI and Gemini from Google are not allowed for use in regulatory research and review at the agency. When policy changes, they will be explored and compared with Llama in terms of efficiency, cost, and performance gain for the AskFDALabel framework.
+
+Integrating Human Expertise into the LLM Framework
+
+In general, the manual reviewing process for labeling analysis can be divided into two steps. First, a strategy or protocol needs to be developed for the specific task. For example, for DILI classification, the reviewer needs to define which labeling section needs to be reviewed, the weight of different keywords in each section, and the severity level of DILI. After developing the strategy, the second step for reviewers is to undertake a labor-intensive process, such as manual document comparison or exhaustive database searches, to gather necessary information required for this task. Such processes might entail, for example, manually reading the labeling document and identifying and extracting all DILI-relevant keywords from section texts. This step is also prone to human errors or inconsistencies.
+
+That said, AskFDALabel is designed to automate the second step, to augment the reviewers' analytical capabilities. Our current experiments demonstrated that with appropriate templates and prompts, AskFDALabel can generate highly consistent and reproducible results for human reviewers, which will largely reduce the manual effort involved in implementing the designed annotation strategy in the second step. Particularly, the output of AskFDALabel can provide information beyond the final answer, such as, which labeling document (i.e., its set-id) was referred to, or which DILI-related keywords were found and used to determine the DILI classes. This additional information can help reviewers more efficiently check and validate the AskFDALabel output, and increases the reliability and trustworthiness of applying AskFDALabel to their daily tasks.
+
+Limitations and Future Directions
+
+Our approach used fixed structured query language (SQL) queries to retrieve labeling documents by drug name, ensuring stability and data consistency. However, this static method limits adaptability for specific user inputs, such as routes of administration or dosage forms. Future work may incorporate LLMs to dynamically generate SQL queries from user prompts, though testing is required to confirm reliability.
+
+Additionally, fine-tuning LLMs with domain-specific data is expected to enhance their performance in addressing regulatory-specific queries, but care must be taken to balance improvements with computational costs and potential risks of overfitting to narrow datasets.
+
+While this study used only public drug labeling documents, AskFDALabel's framework is adaptable for secure, non-public data, enabling comparisons across historical and bioequivalent documents. These promising results suggest broader potential for applying AI to confidential regulatory documents, such as safety reports and training materials, advancing AI's role in regulatory science.
+
+Conclusion
+
+AskFDALabel could be a game-changer since it has shown not only high accuracy and consistency, but also a capability to handle an ever-growing volume of data with a scalable and automated approach. Moreover, by providing additional explanations and cited references along with its answers, it can enhance the reliability of the automated process, making it easier for human reviewers to verify and trust the AI outputs. In all, we demonstrated that the generative AI could enhance the efficacy and effectiveness of drug safety research, particularly with, but possibly not limited to, drug labeling documents.
+
+In conclusion, the integration of advanced natural language processing (NLP) techniques and LLM-powered systems like AskFDALabel represents a significant leap forward in the field of AE research and drug safety. By automating the labor-intensive processes of AE annotation, profiling, and classification, AskFDALabel not only enhances efficiency but also improves the accuracy and consistency of data extraction from FDA drug labeling documents. This innovation has the potential to transform regulatory practices and advance the understanding of AE annotation, profiling, monitoring, and drug toxicity classification, ultimately contributing to the safe and effective use of drugs for better patient outcomes. The evaluation of AskFDALabel across multiple benchmark datasets demonstrates its effectiveness, marking a promising step toward more reliable and scalable solutions in pharmacovigilance and drug safety research.
+
+Supplementary Information
+
+Below is the link to the electronic supplementary material.
+
+Acknowledgement
+
+The authors want to thank Ebony Cotton, Dongying Li, Lan Ying, Magnus Gray, and Skylar Connor for providing valuable suggestions and comments during the development and testing of AskFDALabel framework. We would like to thank Joanne Berger, FDA Library, for editing a draft of the manuscript.
+
+Declarations
+
+Funding
+
+Not applicable.
+
+Conflict of Interest
+
+The authors declared no conflicts of interest.
+
+Disclaimer
+
+The views presented in this article do not necessarily reflect those of the US Food and Drug Administration. Any mention of commercial products is for clarification and is not intended as an endorsement.
+
+Ethics Approval
+
+Not applicable.
+
+Consent to Participate
+
+Not applicable.
+
+Consent for Publication
+
+Not applicable.
+
+Availability of Data and Materials
+
+The FDALabel database can be accessed from  All data used in this study can be found in the electronic supplementary material (Online resources 3–5).
+
+Code Availability
+
+The prompt and SQL query used in the study can be found in the electronic supplementary material (Online resource 1).
+
+Author Contributions
+
+LW and WT initiated the concept; LW, JX, YQ, and HF did the experiment and data analysis; LW, HF, and WT wrote the first draft of the manuscript. All authors read and revised the manuscript.
+
+References
+
+- 1.Lazarou J, Pomeranz BH, Corey PN. Incidence of adverse drug reactions in hospitalized patients: a meta-analysis of prospective studies. JAMA. 1998;279(15):1200–5. [DOI] [PubMed] [Google Scholar]
+
+- 2.FDA US. FDA Adverse Event Reporting System (FAERS) Public Dashboard. 2024 [cited; Available from: 
+
+- 3.Fang H, Harris SC, Liu Z, Zhou G, Zhang G, Xu J, et al. FDA drug labeling: rich resources to facilitate precision medicine, drug safety, and regulatory science. Drug Discov Today. 2016;21(10):1566–70. [DOI] [PubMed] [Google Scholar]
+
+- 4.Fang H, Harris S, Liu Z, Thakkar S, Yang J, Ingle T, et al. FDALabel for drug repurposing studies and beyond. Nat Biotechnol. 2020;38(12):1378–9. [DOI] [PubMed] [Google Scholar]
+
+- 5.Kuhn M, Letunic I, Jensen LJ, Bork P. The SIDER database of drugs and side effects. Nucleic Acids Res. 2015;44(D1):D1075–9. [DOI] [PMC free article] [PubMed] [Google Scholar]
+
+- 6.Wu L, Ingle T, Liu Z, Zhao-Wong A, Harris S, Thakkar S, et al. Study of serious adverse drug reactions using FDA-approved drug labeling and MedDRA. BMC Bioinform. 2019;20:129–39. [DOI] [PMC free article] [PubMed] [Google Scholar]
+
+- 7.Roberts K, Demner-Fushman D, Tonning JM. Overview of the TAC 2017 adverse reaction extraction from drug labels track. TAC; 2017.
+
+- 8.Bayer S, Clark C, Dang O, Aberdeen J, Brajovic S, Swank K, et al. ADE eval: an evaluation of text processing systems for adverse event extraction from drug labels for pharmacovigilance. Drug Saf. 2021;44:83–94. [DOI] [PMC free article] [PubMed] [Google Scholar]
+
+- 9.Chen M, Vijay V, Shi Q, Liu Z, Fang H, Tong W. FDA-approved drug labeling for the study of drug-induced liver injury. Drug Discov Today. 2011;16(15–16):697–703. [DOI] [PubMed] [Google Scholar]
+
+- 10.Chen M, Suzuki A, Thakkar S, Yu K, Hu C, Tong W. DILIrank: the largest reference drug list ranked by the risk for developing drug-induced liver injury in humans. Drug Discov Today. 2016;21(4):648–53. [DOI] [PubMed] [Google Scholar]
+
+- 11.Thakkar S, Li T, Liu Z, Wu L, Roberts R, Tong W. Drug-induced liver injury severity and toxicity (DILIst): binary classification of 1279 drugs by human hepatotoxicity. Drug Discov Today. 2020;25(1):201–8. [DOI] [PubMed] [Google Scholar]
+
+- 12.Qu Y, Li T, Liu Z, Li D, Tong W. DICTrank: the largest reference list of 1318 human drugs ranked by risk of drug-induced cardiotoxicity using FDA labeling. Drug Discov Today. 2023;15(1):103770. [DOI] [PubMed] [Google Scholar]
+
+- 13.Connor S, Li T, Qu Y, Roberts RA, Tong W. Generation of a drug-induced renal injury list to facilitate the development of new approach methodologies for nephrotoxicity. Drug Discov Today. 2024;29(4):103938. [DOI] [PubMed] [Google Scholar]
+
+- 14.Silberg J, Swanson K, Simon E, Zhang A, Ghazizadeh Z, Ogden S, et al. UniTox: leveraging LLMs to curate a unified dataset of drug-induced toxicity from FDA labels. In: The thirty-eight conference on neural information processing systems datasets and benchmarks track; 2024.
+
+- 15.Williams DP, Lazic SE, Foster AJ, Semenova E, Morgan P. Predicting drug-induced liver injury with Bayesian machine learning. Chem Res Toxicol. 2019;33(1):239–48. [DOI] [PubMed] [Google Scholar]
+
+- 16.Chen Z, Jiang Y, Zhang X, Zheng R, Qiu R, Sun Y, et al. ResNet18DNN: prediction approach of drug-induced liver injury by deep neural network with ResNet18. Brief Bioinform. 2022;23(1):bbab503. [DOI] [PubMed] [Google Scholar]
+
+- 17.Minerali E, Foil DH, Zorn KM, Lane TR, Ekins S. Comparing machine learning algorithms for predicting drug-induced liver injury (DILI). Mol Pharm. 2020;17(7):2628–37. [DOI] [PMC free article] [PubMed] [Google Scholar]
+
+- 18.Joshi P, Masilamani V, Mukherjee A. A knowledge graph embedding based approach to predict the adverse drug reactions using a deep neural network. J Biomed Inform. 2022;132: 104122. [DOI] [PubMed] [Google Scholar]
+
+- 19.Wu Y, Liu Z, Wu L, Chen M, Tong W. BERT-based natural language processing of drug labeling documents: a case study for classifying drug-induced liver injury risk. Front Artif Intell. 2021;4: 729834. [DOI] [PMC free article] [PubMed] [Google Scholar]
+
+- 20.Wu L, Xu J, Thakkar S, Gray M, Qu Y, Li D, et al. A framework enabling LLMs into regulatory environment for transparency and trustworthiness and its application to drug labeling document. Regul Toxicol Pharmacol. 2024;149: 105613. [DOI] [PubMed] [Google Scholar]
+
+- 21.Touvron H, Lavril T, Izacard G, Martinet X, Lachaux M-A, Lacroix T, et al. Llama: open and efficient foundation language models. arXiv:230213971; 2023.
+
+- 22.Almazrouei E, Alobeidli H, Alshamsi A, Cappelli A, Cojocaru R, Debbah M, et al. The Falcon series of open language models. arXiv:231116867. 2023.
+
+- 23.Taori R, Gulrajani I, Zhang T, Dubois Y, Li X, Guestrin C, et al. Stanford Alpaca: an instruction-following Llama model; 2023.
+
+- 24.(NIST) USNIoSaT. Text Analysis Conference (TAC) 2017. 2017 [cited 2024; 
+
+- 25.Pennington J, Socher R, Manning CD. Glove: global vectors for word representation. In: Proceedings of the 2014 conference on empirical methods in natural language processing (EMNLP); 2014. p. 1532–43.
+
+- 26.Reimers N, Gurevych I. Sentence-BERT: sentence embeddings using Siamese BERT-networks. arXiv:190810084; 2019.
+
+- 27.Mikolov T, Sutskever I, Chen K, Corrado GS, Dean J. Distributed representations of words and phrases and their compositionality. Adv Neural Inf Process Syst. 2013;26:3111–9. [Google Scholar]
+
+- 28.Meta. Meet Llama 3.1. 2024 [cited 08/02/2024]. Available from 
+
+- 29.Kwon W, Li Z, Zhuang S, Sheng Y, Zheng L, Yu CH, et al. Efficient memory management for large language model serving with paged attention. In: Proceedings of the 29th symposium on operating systems principles; 2023. pp. 611–626.
+
+- 30.Chen M, Wu Y, Wingerd B, Liu Z, Xu J, Thakkar S, et al. Automatic text classification of drug-induced liver injury using document-term matrix and XGBoost. Front Artif Intell. 2024;7:1401810. [DOI] [PMC free article] [PubMed] [Google Scholar]
+
+- 31.Wu L, Gray M, Dang O, Xu J, Fang H, Tong W. RxBERT: enhancing drug labeling text mining and analysis with AI language modeling. Exp Biol Med. 2023;248(21):1937–43. [DOI] [PMC free article] [PubMed] [Google Scholar]
+
+Associated Data
+
+This section collects any data citations, data availability statements, or supplementary materials included in this article.
+
+Supplementary Materials
+
+Data Availability Statement
+
+The FDALabel database can be accessed from  All data used in this study can be found in the electronic supplementary material (Online resources 3–5).
