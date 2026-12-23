@@ -1,0 +1,16 @@
+Warning: Web search is disabled — TAVILY_API_KEY is not set.
+Get a key at https://tavily.com
+
+To suppress, edit ~/.deepagents/config.toml:
+[warnings]
+suppress = ["tavily"]
+
+Validation booleans: `test` = true, `dev` = true  
+Key dev metrics:  
+- GoldHit@1: 0.34  
+- GoldHit@5: 0.46  
+- GoldHit@10: 0.60  
+- EvidenceRecall@10: 0.343  
+- AnswerEM: 0.28  
+- mean_tool_calls: 17.18  
+- completion_rate: 1.0

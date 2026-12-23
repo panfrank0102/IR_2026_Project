@@ -1,0 +1,21 @@
+{
+  "release": "IR2026-BCP-200-v1",
+  "protocol_version": "ir2026.retrieval.v2",
+  "method": "qwen3-30b-agent-v1",
+  "method_type": "agent",
+  "agent_module": "agent.agent_solution",
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+  "mode": "coursework",
+  "split": "dev",
+  "queries": 50,
+  "limits": {
+    "max_tool_calls": 32,
+    "max_tool_output_chars": 12000,
+    "max_seconds": 600,
+    "max_doc_ids": 10,
+    "max_evidence_quotes": 5,
+    "min_quote_chars": 20,
+    "max_quote_chars": 1200
+  },
+  "python": "3.10.12"
+}

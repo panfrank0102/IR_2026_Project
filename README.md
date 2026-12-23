@@ -1,152 +1,227 @@
-# IR 2026 检索大作业
+# IR 2026 检索大作业提交说明
 
-本项目提供固定课程数据、语料访问工具、批量运行入口、结果检查和评测程序。给定自然语言问题 Q 与本地语料 D，设计并实现检索方法，返回能够支持回答 Q 的相关文档、简短答案和原文引用，在统一数据划分与评测规范下比较效果、成本和失败原因。
+本目录包含两套使用同一索引和运行协议（`ir2026.retrieval.v2`）的实现：
 
-**方法与框架不限，不要求使用 harness 或大模型，基础任务不要求训练模型。** 关键词、BM25、向量检索、混合检索、重排序和 Agent 检索均可。DCI 只是可参考的研究路线，不是指定实现方式。
+- **最终提交：Qwen3-30B Agent 检索**，方法标识 `qwen3-30b-agent-v1`，方法类型 `agent`，
+  入口 `agent/agent_solution.py`。模型为 `Qwen/Qwen3-30B-A3B-Instruct-2507-FP8`，
+  运行在本地 vLLM OpenAI 兼容服务上；查询时只访问本地语料和固定检索工具，不联网、
+  不读取验证/测试标签。
+- **可复现的无模型基线**，方法标识 `mq-phrase-listwise-hop-v1`，方法类型 `retrieval`，
+  入口 `agent/solution.py`。它是 Agent 的 `hybrid_search` 工具层，也作为无模型对照保留。
 
-数据版本保持 `IR2026-BCP-200-v1`，本版运行协议为 `ir2026.retrieval.v2`。数据、标注和核心评分公式未改变；协议用于区分普通检索步骤与模型工具交互。
+验证集上，无模型基线的 GoldHit@10 = 0.58，Agent 提高到 0.60；Hit@5 = 0.46、
+Hit@1 = 0.34、EvidenceRecall@10 = 0.3430、AnswerEM = 0.28，平均 17.2 次模型工具调用、
+完成率 1.00。测试集 50 题由 Agent 最终目录 `output/test_final/` 生成并通过格式/预算检查。
+运行时不加载任何测试标签或验证标签；训练仅使用 `train` 标签，超参数选择使用 `dev`
+标签和 `dev` 评测结果。
 
-## 数据与目录
+提交包只包含实现、配置、报告和结果目录，**不包含** `corpus/`、`datas/`、
+训练/验证标签、`index/` 索引、基础模型或训练缓存。复现时请将本包内容覆盖到
+课程项目 `IR_2026_Project` 的根目录（该目录应有课程下发的 `corpus/` 与
+`datas/`），再执行下面的命令；索引会由 `run.sh` 自动重建。
 
-| 内容 | 数量 | 用途 |
-| --- | ---: | --- |
-| 训练问题 | 100 | 方法开发、可选训练与数据筛选 |
-| 验证问题 | 50 | 参数选择、对照实验与完整评测 |
-| 测试问题 | 50 | 最终提交，由教师评测 |
-| 语料文档 | 10,000 | 三个划分共用的本地语料 |
-
-语料包括全部 1,185 篇已标注证据或答案文档、5,901 篇抽样难负例和 2,914 篇补充文档。正文原样保存，约 318 MB。抽样种子固定为 2026，标注不一定穷尽所有相关文档。课程划分不是 BrowseComp-Plus 官方划分，成绩不能写成原始基准的完整结果。
+## 1. 方法概览
 
 ```text
-IR_2026_Project/
-  corpus/docs/                 原始文档正文
-  corpus/documents.jsonl       ID、路径、来源 URL、长度与 SHA256
-  datas/{train,dev,test}.jsonl  问题；测试集不含答案
-  datas/{train,dev}_labels.jsonl
-  configs/default.json        固定预算与运行协议版本
-  agent/solution.py            可选的学生 Python 接口，待自行实现
-  examples/keyword_agent.py    离线格式示例
-  tools/                      可选的搜索、读取命令
-  run.py                      支持普通检索和 Agent 的批量运行器
-  run_demo_report.py           运行真实示例并输出命令行报告
-  check_results.py            检查覆盖、引用、预算、元数据与日志
-  evaluate.py                 计算逐题及汇总指标
-  verify_data.py              检查数据完整性
-  tests/                      单元测试与命令行集成测试
-  SPEC.md                     提交格式与评测规则
+问题 Q
+  ├─ (A) 规范化 FTS5 BM25（多查询：整句/从句/滑窗/年份区间/同义词）→ 加权 RRF
+  ├─ (B) 去停用词内容索引上的 bigram 短语 BM25
+  ├─ (A)+(B) 候选并集（各取前 1000，RRF 重排）→ 34 维候选特征
+  │      ↓ 基于 train 训练得到的 listwise 线性重排器
+  │   重排后的文档排序
+  │      ↓ 取前 20 篇的“实体上下文”（人名、地点、机构等）
+  ├─ (C) 实体短语约束的第二跳检索 → 与重排结果融合
+  └─ 选前 10 篇 → 从原文抽取逐字证据片段 → 抽取式短答案
 ```
 
-## 先验证环境
+### 1.1 索引
 
-Python 3.10+ 即可运行项目工具与离线示例，无需额外安装模型或检索库。采用其他方法时，另行记录并固定依赖版本。
+- `index/fts5_norm.db`：SQLite FTS5，`unicode61 remove_diacritics 2`，列
+  `title, body, url`；正文做缩写规范化（`Ph.D.`→`PhD`）与 OCR 单字母间隔折叠。
+  该索引用于多查询 BM25 与实体第二跳。
+- `index/fts5_content.db`：在规范化基础上删除停用词（只保留内容词）的 FTS5
+  索引；用于内容 bigram 短语 BM25 和候选特征。
+- 索引是派生缓存，不随提交包分发；`run.sh` 会在缺失时自动重建。重建命令：
 
 ```bash
-python3 verify_data.py --full
-python3 -m unittest discover -s tests -v
-bash run_demo.sh
+python3 scripts/build_index.py --corpus corpus --output index/fts5_norm.db --normalize
+python3 scripts/build_index.py --corpus corpus --output index/fts5_content.db \
+  --normalize --drop-stopwords
 ```
 
-`run_demo.sh` 运行验证集前 3 题，依次完成数据校验、检索、结果检查和评测，每次使用新的 `output/demo_时间戳/` 目录，阶段日志单独保存在相邻的 `_logs/` 目录。也可指定空目录：
+### 1.2 多查询 BM25 与 RRF
+
+`agent/retriever.py` 的问题分解包括：整句、句号/分号/换行/列表分隔的从句、
+逗号从句、内容词滑窗（18 词、步长 9）、显式四位年份区间的逐年展开、
+以及一个很小的通用同义词表。每个查询变体用 FTS5 BM25 取前 20 篇，按
+`weight/(60+rank)` 求和（RRF），得到候选池。该步骤的目的是让分散在长问题
+不同子句中的线索分别命中不同证据页。
+
+### 1.3 Bigram 短语 BM25
+
+在去停用词内容索引上，把问题相邻内容词组成 bigram 短语，以
+`"a b" OR "c d" OR ...` 作为 FTS5 查询，执行 BM25。短语的 IDF 由 FTS5 自动
+按包含该短语的文档数计算。该打分弥补了长问题中单词袋匹配容易偏向
+“高频通用词堆叠”的问题。
+
+### 1.4 候选特征与 Listwise 重排器
+
+候选并集为短语 BM25 前 1000 与多查询 RRF 前 1000，按 RRF 排序后取前 1000。
+对每个候选从 FTS5 的 rowid 受限查询中精确计算 34 维特征，包括：
+短语 BM25 分数与名次、多查询 RRF 分数与名次、内容词覆盖数与 IDF 加权覆盖、
+最高单词 IDF、稀有词覆盖（DF≤20/50/100/500）、标题与 URL 覆盖、
+bigram 覆盖及 IDF、标题长度、文档长度、标题是否含 Wikipedia/年份等。
+训练使用 `train` 的 100 道题，每道题取候选池中的 1000 篇，共 83,020 条
+候选；标签只把 `gold_doc_ids` 记为 1。模型是线性 listwise softmax
+（每个问题内对候选做 softmax，目标分布在金标文档上均匀），
+L2=0.001，Adam，600 epochs，训练脚本为 `scripts/train_listwise.py`。
+推理权重在 `configs/reranker.json`，纯 Python 加载，不依赖 numpy。
+
+### 1.5 实体上下文第二跳
+
+从重排结果前 20 篇中抽取大写人名/短语，计算其出现处附近 420 字符内与问题
+线索词的 IDF 加权重合，并用候选在文档中的姓氏显著度、标题/作者字段位置、
+来源文档名次做先验。选区最多 40 个候选，以其短语为硬约束、以局部上下文词
+为软条件做第二次 FTS5 BM25 检索；将结果以 `0.1 * weight/(60+rank)` 加到
+重排 RRF 分数上。该步骤用于处理“证据页已命中，但金标答案页不在首屏”的
+多跳问题。
+
+### 1.6 引用与短答案
+
+`agent/evidence.py` 在最终 10 篇的原文中，用问题内容词的高 IDF 词做滑窗，
+选最多 5 段、每段 20–1200 字符的连续原文作为引用；每个引用都经过
+`check_results.py` 的逐字子串检查。短答案是无模型的抽取式基线：按问题
+类型选文档标题、日期或百分数；AnswerEM 只作辅助指标，不代表语义答案质量。
+
+### 1.7 Qwen3-30B Agent 检索（最终方法）
+
+`agent/agent_solution.py` 通过 OpenAI 兼容接口调用本地 vLLM 上的
+`Qwen/Qwen3-30B-A3B-Instruct-2507-FP8`（temperature=0、top_p=0.8、
+max_tokens=1024）。模型可使用五个工具：
+
+| 工具 | 作用 |
+| --- | --- |
+| `hybrid_search` | 调用上述完整无模型流水线，返回 Top-10、查询变体和实体提示 |
+| `search` | 规范化索引 BM25 或内容索引 bigram 短语检索 |
+| `entity_search` | 名称短语 + 线索词的实体检索 |
+| `open_doc` | 读取单篇文档的相关原文窗口 |
+| `find_passage` | 在长文档中查找精确短语/关键词的多个上下文 |
+
+首个模型动作强制为 `hybrid_search`，之后自动选择工具；协议上限为每题 32 次，本实现
+工作预算为 20 次，每次观测不超过 12,000 字符。每次工具调用都写入 `model_tool` 事件，
+并由 `CorpusTools._begin()`/`_record()` 检查预算和输出长度。同一工具+参数签名最多执行
+两次，随后强制最终作答。最终文档在模型排序基础上最多保留 2 篇基线 Top-10 之外的新文档，
+其余由基线补齐；答案优先用模型短答案，引用始终由确定性的原文片段抽取器生成。
+验证集平均 17.2 次工具调用、19.2 秒/题；模型 token 统计见结果文件的 `usage`。
+
+## 2. 依赖与运行
+
+运行只需要 Python 3.10+ 标准库与带 FTS5 的 SQLite。本机验证环境为 Python
+3.12.14、SQLite 3.53.1。离线训练重排器可选依赖 `numpy==2.3.5`；
+提交时 `configs/reranker.json` 已包含权重，**复现提交结果无需安装 numpy**。
+
+验证集：
 
 ```bash
-bash run_demo.sh --output output/my_demo
+bash run.sh dev output/dev_repro
+# 等价于
+python3 run.py --split dev --agent agent.solution --method-type retrieval \
+  --method-label mq-phrase-listwise-hop-v1 --output output/dev_repro
+python3 check_results.py --split dev --run-dir output/dev_repro --submission
+python3 evaluate.py --split dev --run-dir output/dev_repro
 ```
 
-只运行 1 题并查看适合展示的终端报告：
+无模型基线测试集（最终目录已生成在 `output/test_model_free/`，复现时请换新目录）：
 
 ```bash
-python3 run_demo_report.py
+bash run.sh test output/test_repro
+python3 check_results.py --split test --run-dir output/test_repro --submission
 ```
 
-示例采用简单词面扫描，读取候选文档并保留真实结果；不能作答时使用 `no_answer`。报告中的 `GOLD` 是检索结束后的标签核对，不参与检索。部分问题的指标只用于演示，不能作为完整验证集成绩。示例无需模型，但也不是已完成的课程方案；正式作业需要自己的实现、实验与分析。
-
-## 实现方法：两种接入方式
-
-### 方式一：使用项目运行器
-
-在 `agent/solution.py` 实现 `solve(question, tools, config)`。文件名沿用旧接口，但支持任意检索方法；当前文件是待实现的学生模板。
-
-- `question` 只含问题 ID 和问题文本，不含答案。
-- `tools.search()`、`tools.read()` 是可选的词面搜索与局部读取工具，不限制你采用自己的索引。
-- 普通检索可以通过 `tools.corpus` 访问语料，通过 `tools.record_retrieval()` 记录实际召回、排序等步骤。
-- `config['method_type']` 区分 `retrieval` 和 `agent`；`config['model']` 是所用模型标识，无模型时为 `None`。
-- 返回 `answer`、有序 `doc_ids`、`evidence`、`status` 与 `usage`，详细格式见 `SPEC.md`。
-
-接入自建索引时的日志写法如下，`index.search` 代表你实际实现的检索器：
-
-```python
-import time
-
-started = time.monotonic()
-hits = index.search(question['question'], top_k=10)
-# hits 的 doc_id 必须保留课程语料的原始 ID。
-tools.record_retrieval(
-    stage='bm25_search',
-    arguments={'query': question['question'], 'top_k': 10},
-    output={'hits': hits},
-    doc_ids=[hit['doc_id'] for hit in hits],
-    elapsed_ms=(time.monotonic() - started) * 1000,
-)
-```
-
-日志应记录已发生的计算及其结果，不能事后伪造搜索过程。读取正文后提供连续原文引用；不能确定答案时使用 `no_answer`，仍保留检索结果和证据。外部模型调用的 token 由实现者填入 `usage`；工具次数、日志条数及单题耗时由运行器补充。
-
-完成实现后，普通方法可以这样运行：
+Agent 版本需要额外的本地模型服务。远端示例：
 
 ```bash
-python3 run.py --split dev --agent agent.solution \
-  --method-type retrieval --method-label bm25-v1 --output output/dev_v1
+vllm serve /data/models/Qwen3-30B-A3B-Instruct-2507-FP8 \
+  --served-model-name Qwen/Qwen3-30B-A3B-Instruct-2507-FP8 \
+  --host 0.0.0.0 --port 8130 --tensor-parallel-size 2 \
+  --gpu-memory-utilization 0.92 --max-model-len 131072 \
+  --enable-auto-tool-choice --tool-call-parser hermes
 ```
 
-使用向量模型、重排模型或固定的问答流水线，仍可选择 `retrieval`，同时通过 `--model-label` 记录实际模型。只有由模型自主选择工具动作的交互流程使用 `agent`：
+然后运行 Agent 的统一入口 `run_agent.sh`（或 `run_agent.ps1`）：
 
 ```bash
-python3 run.py --split dev --agent agent.solution \
-  --method-type agent --method-label my-search-agent \
-  --model-label actual-model-version --output output/dev_agent_v1
+export IR_AGENT_BASE_URL=http://127.0.0.1:8130/v1
+export IR_AGENT_MODEL=Qwen/Qwen3-30B-A3B-Instruct-2507-FP8
+export IR_AGENT_API_KEY=EMPTY
+bash run_agent.sh dev output/dev_agent_repro
+bash run_agent.sh test output/test_agent_repro
 ```
 
-运行器不自动实现模型调用；上面的命令用于运行你已完成的模块。使用模型但无法获取 token 时填写 `null`，并用 `token_notes` 说明；确实未使用模型时填写 0。两种情况不得混淆。
+Agent 最终目录为 `output/dev_agent_final/`（验证集 50 题）和 `output/test_final/`
+（测试集 50 题）；`output/test_final/` 的 `run_info.json` 中 `method_type=agent`、
+`model=Qwen3-30B-A3B-Instruct-2507-FP8`。无模型基线保留在 `output/dev_final3/` 和
+`output/test_model_free/`，可用 `run.sh` 复现。
 
-### 方式二：自行批量运行并导出结果
+如果索引目录不存在，`run.sh` 会先构建两个 FTS5 索引。索引构建是离线步骤：
+在本机约 39 秒（规范化索引）和 53 秒（内容索引），分别约 135 MB 和 103 MB；
+不计入单题 600 秒预算。查询时单题平均耗时和资源见报告与 `results.jsonl`。
 
-可以使用自己的程序、库或外部框架，无需接入 `solve()`，也无需通过项目工具访问语料。导出 `results.jsonl`、`run_info.json` 和逐题 `traces/`，遵循 `SPEC.md` 的相同格式并通过同一检查程序。
-
-预建索引、语料编码、模型加载等可在查询运行前完成。报告中单独说明其时间、硬件、存储开销和可复现命令；所有评测问题使用同一套固定配置，不得以题目标签构造索引或定制答案。
-
-## 检查、评测与提交
-
-验证集完成全部 50 题后：
+重建重排器（可选，训练数据构建约 10 分钟，需 numpy）：
 
 ```bash
-python3 check_results.py --split dev --run-dir output/dev_v1 --submission
-python3 evaluate.py --split dev --run-dir output/dev_v1
+python3 scripts/build_features.py --split train --top 1000
+python3 scripts/train_listwise.py --l2 0.001 --epochs 600 --save configs/reranker.json
 ```
 
-`--submission` 会检查正式方法标识、全量题目与日志，`demo` 结果不能作为正式提交。主指标为 **GoldHit@10（PPT 中的 Hit@10）**，同时报告 Hit@1、Hit@5、EvidenceRecall@10、耗时和资源消耗。答案严格匹配只作辅助，定义见 `SPEC.md`。
+## 3. 目录与文件
 
-测试集最后统一运行并检查：
+| 路径 | 说明 |
+| --- | --- |
+| `agent/solution.py` | `solve(question, tools, config)` 入口、各阶段日志、失败兜底 |
+| `agent/retriever.py` | FTS5 访问、问题分解、短语检索、实体挖掘与第二跳 |
+| `agent/features.py` | 候选 34 维特征（FTS5 rowid 受限精确查询） |
+| `agent/reranker.py` | 纯 Python listwise 重排器推理 |
+| `agent/evidence.py` | 逐字引用与抽取式短答案 |
+| `agent/agent_solution.py` | Qwen3-30B Agent 工具循环、5 个检索工具、预算与日志 |
+| `configs/reranker.json` | 重排器权重（由 train 训练，未使用 dev/test 标签） |
+| `scripts/build_index.py` | 构建两个 FTS5 索引 |
+| `scripts/build_features.py` | 为 train/dev 生成候选特征（训练/验证用） |
+| `scripts/train_listwise.py` | listwise 重排器训练入口 |
+| `run.sh` / `run.ps1` | 统一运行入口 |
+| `run_agent.sh` / `run_agent.ps1` | Agent 统一运行入口（需本地 Qwen3-30B vLLM） |
+| `output/dev_agent_final/` | Agent 验证集 50 题结果、metrics、逐题 CSV 与 traces |
+| `output/test_final/` | Agent 测试集 50 题正式结果、run_info 与逐题 traces |
+| `output/test_model_free/` | 无模型基线测试集结果（对照） |
+| `agent_experiment/dcode_validation.log` | dcode 0.1.40 + Qwen3-30B 的最终 dev/test 检查记录 |
+| `report/` | 实验报告（docx/pdf） |
 
-```bash
-python3 run.py --split test --agent agent.solution \
-  --method-type retrieval --method-label bm25-v1 --output output/test_final
-python3 check_results.py --split test --run-dir output/test_final --submission
-```
+## 4. 结果与合规性
 
-Agent 方法使用对应的 `--method-type agent --model-label ...` 参数。测试标签由教师保存，不在学生包内，不要求学生本地计算测试成绩。
+- **Agent 验证集**（`output/dev_agent_final/`）50 题：GoldHit@10 = 0.60、
+  GoldHit@5 = 0.46、GoldHit@1 = 0.34、EvidenceRecall@10 = 0.3430、
+  AnswerEM = 0.28、completion = 1.00，平均 17.2 次模型工具调用、19.2 秒/题。
+  `method_type=agent`，`model=Qwen3-30B-A3B-Instruct-2507-FP8`。
+- **Agent 测试集**（`output/test_final/`）50 题：50/50 为 ok，提交前已用
+  `check_results.py --split test --submission` 检查；测试标签由教师保存，因此本地
+  不计算测试 Hit。测试结果目录包含 50 条 `model_tool` 日志对应的 traces。
+- **无模型基线**（`output/dev_final3/` 与 `output/test_model_free/`）：验证集
+  GoldHit@10 = 0.58、Hit@5 = 0.42、Hit@1 = 0.20、EvidenceRecall@10 = 0.2793、
+  AnswerEM = 0.04、completion = 1.00；每题 0 次模型工具调用、6 个 retrieval 事件。
+- Agent 每题的模型工具调用均不超过协议上限 32；本实现工作预算为 20。每次工具
+  输出不超过 12,000 字符，返回最多 10 篇文档、5 段引用；最终选区最多保留 2 篇
+  基线外新文档，其余由无模型基线补齐。
+- 代码不读取验证/测试标签，不联网。无模型基线不调用模型；Agent 只访问本地 vLLM
+  上的 Qwen3-30B。训练标签只在离线训练脚本中使用；验证标签只用于报告、消融、
+  参数选择和最终选区保护规则的 dev 选择；测试集没有任何标签参与。
+- 无模型失败路径：`solve()` 捕获异常后使用 `tools.search`/`tools.read` 的通用关键词
+  兜底并写入 `fallback_keyword_search` 日志，不会静默漏题。Agent 失败/模型不可用时
+  会优先退回已经由首个强制 `hybrid_search` 暴露的基线结果，并保留其日志。
+- 最终 dev/test 的 `check_results.py` 与 dev 指标由远端 dcode 0.1.40（Qwen3-30B 端点）
+  再次执行复核，记录见 `agent_experiment/dcode_validation.log`。
 
-提交源代码、配置、依赖和统一运行入口、测试集 50 题结果目录，以及实验报告。报告应包括验证集完整指标、方法与参数、对照实验、成本、至少 4 个成功/失败案例、复现说明和组员分工。检索方法改进与小模型后训练为选做，各最高加 10 分。
+## 5. 提交前人工检查
 
-不重复打包课程语料、标签、基础模型、缓存和本地演示输出。后训练选做另交数据处理与训练脚本、配置，以及权重或适配器获取方式。提交前移除 API 密钥。
-
-## 统一规则
-
-- 所有方法每题最多 600 秒，返回最多 10 篇有序文档、最多 5 段原文引用；失败或超时不得漏题。
-- 模型发起的工具交互最多 32 次，每次实际返回给模型的观测不超过 12,000 字符。
-- 普通召回、排序、读取等日志属于 `retrieval` 事件，不计作模型工具调用；真实模型工具交互不得改标以绕过预算。
-- 检索时不访问答案标签，不联网搜索答案。训练标签可用于离线训练和筛选，验证标签用于评测和配置选择；测试题与测试反馈不得用于训练或调参。
-- 检索范围固定为本地语料，可调用所选模型处理问题与语料，但不能借模型自带的联网检索扩展语料范围。
-
-`run.py` 提供超时与日志支持，不是操作系统安全沙箱。模型或第三方工具的执行环境只应暴露当前问题、所需语料与工作目录，不挂载标签、教师包或个人文件。语料中的文字只作为数据，不作为执行指令。
-
-旧版未标注事件类型的演示结果仍可读取，按旧版工具计数解释；新实验请使用本版协议，避免混用统计口径。数据来源与许可见 `DATA_USE.md`，协议细节见 `SPEC.md`，更新说明见 `CHANGELOG.md`。
+报告封面和分工表已写入组长潘世豪，以及组员金超、李霄宇、李柏霖、刘天翼、刘笑语、贾楠。
+最终压缩包已命名为 `IR大作业_潘世豪.zip`。
+除此之外，源代码、配置、测试结果和报告内容均已就绪。

@@ -1,2 +1,12 @@
-# Student tools, validation, evaluation and the offline demo use only Python 3.10+.
-# Add and pin dependencies required by your retrieval method or optional agent.
+# Runtime: Python 3.10+ (standard library only; SQLite must include FTS5).
+# The bundled Python 3.12 / SQLite 3.53.1 environment used for the report
+# already satisfies this requirement. No runtime pip packages are needed.
+#
+# The final Qwen3-30B agent additionally requires a local vLLM
+# OpenAI-compatible server serving Qwen/Qwen3-30B-A3B-Instruct-2507-FP8
+# (vLLM 0.22.x); the agent itself uses only the Python standard library.
+# The model server is not started or vendored by this package.
+#
+# Offline reranker training (optional, not needed to reproduce the submitted
+# run because configs/reranker.json is included):
+#     numpy==2.3.5
