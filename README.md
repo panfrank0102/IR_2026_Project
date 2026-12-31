@@ -1,6 +1,6 @@
 # IR 2026 检索大作业提交说明
 
-本目录包含两套使用同一索引和运行协议（`ir2026.retrieval.v2`）的实现：
+本目录包含三套共用同一索引和运行协议（`ir2026.retrieval.v2`）的实现与实验成果：
 
 - **最终提交：Qwen3-30B Agent 检索**，方法标识 `qwen3-30b-agent-v1`，方法类型 `agent`，
   入口 `agent/agent_solution.py`。模型为 `Qwen/Qwen3-30B-A3B-Instruct-2507-FP8`，
@@ -8,12 +8,19 @@
   不读取验证/测试标签。
 - **可复现的无模型基线**，方法标识 `mq-phrase-listwise-hop-v1`，方法类型 `retrieval`，
   入口 `agent/solution.py`。它是 Agent 的 `hybrid_search` 工具层，也作为无模型对照保留。
+- **选做实验：小模型轨迹蒸馏与 LoRA 后训练**，方法标识 `qwen3-4b-lora-v2`，代码与权重位于
+  `post_train/`。仅在训练集 100 题上采样并筛选教师轨迹，对 `Qwen/Qwen3-4B-Instruct-2507`
+  进行严格 Assistant-Only LoRA 微调（`r=8`，仅 0.41% 可训练参数，适配器约 64 MB）。
 
-验证集上，无模型基线的 GoldHit@10 = 0.58，Agent 提高到 0.60；Hit@5 = 0.46、
-Hit@1 = 0.34、EvidenceRecall@10 = 0.3430、AnswerEM = 0.28，平均 17.2 次模型工具调用、
-完成率 1.00。测试集 50 题由 Agent 最终目录 `output/test_final/` 生成并通过格式/预算检查。
-运行时不加载任何测试标签或验证标签；训练仅使用 `train` 标签，超参数选择使用 `dev`
-标签和 `dev` 评测结果。
+验证集（50 题）上，无模型基线的 GoldHit@10 = 0.58，Qwen3-30B Agent 提高到 0.60（Hit@5 = 0.46、
+Hit@1 = 0.34、EvidenceRecall@10 = 0.3430、AnswerEM = 0.28，平均 17.2 次工具调用、19.2 秒/题）；
+4B 小模型经 LoRA v2 后训练后，在同一检索流程下 GoldHit@10 由 0.58 升至 **0.60**（追平 30B）、
+GoldHit@5 由 0.46 升至 **0.50**（反超 30B）、GoldHit@1 由 0.30 升至 **0.34**，去除基线召回保护前的
+Raw GoldHit@10 由 0.32 跃升至 **0.40（+25%）**，平均仅需 **7.82 次调用、13.32 秒/题**（较 30B
+节省 54.5% 调用与 74.3% 输入 token），JSON 合法解析率保持 100%。测试集 50 题由最终 30B Agent
+生成在 `output/test_final/` 并通过格式/预算检查。
+运行时不加载任何测试标签或验证标签；重排器训练与后训练轨迹采集/筛选严格仅使用 `train` 100 题，
+超参数与 checkpoint 选择使用 `dev` 评测结果。
 
 提交包只包含实现、配置、报告和结果目录，**不包含** `corpus/`、`datas/`、
 训练/验证标签、`index/` 索引、基础模型或训练缓存。复现时请将本包内容覆盖到
@@ -114,6 +121,31 @@ max_tokens=1024）。模型可使用五个工具：
 其余由基线补齐；答案优先用模型短答案，引用始终由确定性的原文片段抽取器生成。
 验证集平均 17.2 次工具调用、19.2 秒/题；模型 token 统计见结果文件的 `usage`。
 
+### 1.8 小模型轨迹蒸馏与 LoRA 后训练（选做）
+
+为探索 4B 轻量级模型能否在同一 5 工具检索协议下逼近 30B 教师，本组在 `post_train/`
+实现了完整的轨迹蒸馏与 LoRA 微调闭环：
+
+1. **零泄漏多路轨迹采集（`post_train/collect_trajectories.py`）**：硬锁定仅读取
+   `datas/train.jsonl`（100 题），以 `Qwen3-30B-A3B-Instruct-2507-FP8` 对每题采样 4 路
+   （第 0 路贪婪 `temp=0`，第 1–3 路 `temp=0.6`），共采得 400 条完整多轮轨迹（0 失败），
+   借助 `agent/agent_solution.py` 的环境变量钩子（`IR_AGENT_DUMP_TRAJ_DIR`）完整记录
+   OpenAI `messages`、工具 schema 与去除召回保护前的原始 `raw_model_valid_doc_ids`。
+2. **质量筛选与去噪（`post_train/filter_trajectories.py`）**：硬锁定仅读取
+   `datas/train_labels.jsonl`，过滤掉步数 `>16`、工具报错、捏造 `doc_id`、结构异常或未命中
+   `Raw GoldHit@5` / 金标答案的轨迹，按自主停机优先与更短步数排序并去重动作序列，最终选出
+   **56 条高质量轨迹**（覆盖 32 题、736 个助手回合、`Raw GoldHit@1 = 100%`、`AnswerEM = 85.7%`），
+   同时导出 22 组 `dpo_pairs.jsonl`。
+3. **Assistant-Only LoRA SFT 与末轮加权（`post_train/train_lora.py`）**：精确将所有
+   `system`/`user`/`tool` 观测 token（占 92.8%）的标签置为 `-100`，仅对助手工具调用与最终 JSON
+   答案计算损失（监督占比 7.20%）；完整保留系统 `"Stop using tools..."` 停机提示，并对最终
+   JSON 答案回合施加 **4.0× 损失权重**，配合保守 LoRA 正则化（`r=8, alpha=16, dropout=0.1,
+   lr=2e-5, 2 epochs, max_seq_len=24576`，0 截断，16.52M 可训练参数）。单卡 A800 80GB 训练
+   仅耗时 14.5 分钟，适配器保存在 `post_train/checkpoints/qwen3-4b-ir-lora-v2/`。
+4. **v1 → v2 配方消融**：初期 v1 实验曾剥离停机提示、未做末轮加权并采用 `r=16, lr=5e-5, 3 epochs`，
+   过拟合导致模型收到停机指令仍继续输出 `<tool_call>`（JSON 解析率跌至 12%，重复强停率 82%）；
+   v2 配方彻底消除格式坍塌，实现 JSON 解析率 100%、重复强停率 0% 及各项检索指标单调上升。
+
 ## 2. 依赖与运行
 
 运行只需要 Python 3.10+ 标准库与带 FTS5 的 SQLite。本机验证环境为 Python
@@ -174,6 +206,36 @@ python3 scripts/build_features.py --split train --top 1000
 python3 scripts/train_listwise.py --l2 0.001 --epochs 600 --save configs/reranker.json
 ```
 
+小模型后训练复现（仅使用 `train` 100 题，训练端额外依赖见 `post_train/requirements_train.txt`，
+详细说明见 `post_train/README.md`）：
+
+```bash
+# 1. 采集 train 100 题 × 4 路教师轨迹（需先启动教师 vLLM 服务）
+STAGE=collect ROLLOUTS=4 WORKERS=4 bash post_train/run_post_train.sh
+
+# 2. 仅用 train_labels.jsonl 质量筛选与去噪
+python3 post_train/filter_trajectories.py \
+  --raw-dir post_train/data/raw_trajectories --out-dir post_train/data/filtered_v2 \
+  --labels datas/train_labels.jsonl --min-hit-k 5 --answer-match contains \
+  --max-tool-calls 16 --max-per-question 2 \
+  --allow-recovery-turns --allow-duplicate-stop --allow-budget-capped
+
+# 3. LoRA SFT 微调（严格 Assistant-Only Loss + 4× 末轮加权）
+pip install -r post_train/requirements_train.txt
+python3 post_train/train_lora.py --config post_train/configs/qwen3_4b_lora.json
+
+# 4. 启动小模型 vLLM（--enable-lora）并评测训练前/后 dev 50 题与生成对照报告
+python3 post_train/eval_compare.py --split dev \
+  --before-dir output/dev_student_before --after-dir output/dev_student_v2_ep2 \
+  --out-dir post_train/reports/qwen3_4b_compare_v2_ep2
+```
+
+运行全套单元测试（协议合规、检索流水线与后训练防泄漏/掩码校验，共 38 项，仅需标准库）：
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
 ## 3. 目录与文件
 
 | 路径 | 说明 |
@@ -183,45 +245,63 @@ python3 scripts/train_listwise.py --l2 0.001 --epochs 600 --save configs/reranke
 | `agent/features.py` | 候选 34 维特征（FTS5 rowid 受限精确查询） |
 | `agent/reranker.py` | 纯 Python listwise 重排器推理 |
 | `agent/evidence.py` | 逐字引用与抽取式短答案 |
-| `agent/agent_solution.py` | Qwen3-30B Agent 工具循环、5 个检索工具、预算与日志 |
+| `agent/agent_solution.py` | Qwen3 Agent 工具循环、5 个检索工具、预算/去重保护、召回保护与离线轨迹导出钩子 |
+| `configs/default.json` | 课程固定协议与预算上限配置 |
 | `configs/reranker.json` | 重排器权重（由 train 训练，未使用 dev/test 标签） |
-| `scripts/build_index.py` | 构建两个 FTS5 索引 |
-| `scripts/build_features.py` | 为 train/dev 生成候选特征（训练/验证用） |
+| `scripts/build_index.py` / `textnorm.py` | 文本规范化与双 FTS5 索引构建脚本 |
+| `scripts/build_features.py` | 为 train/dev 生成 34 维候选特征（训练/验证用） |
 | `scripts/train_listwise.py` | listwise 重排器训练入口 |
-| `run.sh` / `run.ps1` | 统一运行入口 |
-| `run_agent.sh` / `run_agent.ps1` | Agent 统一运行入口（需本地 Qwen3-30B vLLM） |
-| `output/dev_agent_final/` | Agent 验证集 50 题结果、metrics、逐题 CSV 与 traces |
-| `output/test_final/` | Agent 测试集 50 题正式结果、run_info 与逐题 traces |
-| `output/test_model_free/` | 无模型基线测试集结果（对照） |
+| `scripts/make_report.py` | 实验报告（DOCX，含原生 OMML 公式与图表）生成脚本 |
+| `post_train/collect_trajectories.py` | 硬锁定 `train` 100 题的多路教师轨迹采集脚本 |
+| `post_train/filter_trajectories.py` | 仅基于 `train_labels.jsonl` 的质量筛选、去噪与漏斗统计脚本 |
+| `post_train/train_lora.py` | Assistant-Only Loss Masking + 4× 末轮加权 PEFT LoRA 训练脚本 |
+| `post_train/eval_compare.py` | 训练前后 `dev` 50 题指标、成本、工具分布与原始输出对照脚本 |
+| `post_train/make_charts.py` | 后训练 3 张 300 DPI 可视化图表生成脚本 |
+| `post_train/configs/qwen3_4b_lora.json` | 最终 Qwen3-4B LoRA v2 超参配置（附 LLaMA-Factory 备选配置） |
+| `post_train/data/filtered_v2/` | 精选 56 条 SFT 轨迹、漏斗统计（`train_sft_stats.json`）及 22 组 DPO 对 |
+| `post_train/checkpoints/qwen3-4b-ir-lora-v2/` | 可检查的 LoRA v2 适配器权重（`adapter_model.safetensors`、配置与训练日志） |
+| `post_train/reports/` | v1 / v2 各 epoch 训练前后对照报告（Markdown + JSON） |
+| `run.sh` / `run.ps1` | 无模型基线统一运行入口 |
+| `run_agent.sh` / `run_agent.ps1` | Agent 统一运行入口（需本地 vLLM 服务） |
+| `output/dev_final3/` / `output/test_model_free/` | 无模型基线 dev / test 完整结果与 traces |
+| `output/dev_agent_final/` / `output/test_final/` | Qwen3-30B Agent 正式 dev / test 结果、run_info 与 traces |
+| `output/dev_student_before/` / `dev_student_v2_ep2/` | 4B 小模型后训练前 / 后 dev 50 题完整结果与 traces（另附 Ep1 与 v1 消融目录） |
+| `tests/` | 38 项单元测试（含 `test_post_train.py` 后训练防泄漏与掩码单测） |
 | `agent_experiment/dcode_validation.log` | dcode 0.1.40 + Qwen3-30B 的最终 dev/test 检查记录 |
-| `report/` | 实验报告（docx/pdf） |
+| `report/` | 实验报告（`docx`/`pdf`）、5 张高清图表与后训练独立章节文档 |
 
 ## 4. 结果与合规性
 
-- **Agent 验证集**（`output/dev_agent_final/`）50 题：GoldHit@10 = 0.60、
-  GoldHit@5 = 0.46、GoldHit@1 = 0.34、EvidenceRecall@10 = 0.3430、
-  AnswerEM = 0.28、completion = 1.00，平均 17.2 次模型工具调用、19.2 秒/题。
-  `method_type=agent`，`model=Qwen3-30B-A3B-Instruct-2507-FP8`。
+验证集（50 题）核心结果汇总：
+
+| 方法 | GoldHit@1 | GoldHit@5 | GoldHit@10（主指标） | EvidenceRecall@10 | AnswerEM | Raw Hit@10（去兜底） | 平均调用 | 平均耗时 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 无模型基线（`dev_final3`） | 0.20 | 0.42 | 0.58 | 0.2793 | 0.04 | — | 0.0 | 8.87 s |
+| Qwen3-4B 训练前（`dev_student_before`） | 0.30 | 0.46 | 0.58 | 0.3120 | 0.26 | 0.32 | 4.84 | 10.65 s |
+| **Qwen3-4B LoRA v2 Ep2（`dev_student_v2_ep2`）** | **0.34** | **0.50** | **0.60** | **0.3144** | 0.20 | **0.40** | **7.82** | **13.32 s** |
+| **Qwen3-30B Agent（`dev_agent_final`，正式提交）** | **0.34** | 0.46 | **0.60** | **0.3430** | **0.28** | — | 17.18 | 19.16 s |
+
 - **Agent 测试集**（`output/test_final/`）50 题：50/50 为 ok，提交前已用
   `check_results.py --split test --submission` 检查；测试标签由教师保存，因此本地
   不计算测试 Hit。测试结果目录包含 50 条 `model_tool` 日志对应的 traces。
+- **小模型后训练结果**（`output/dev_student_before/` 与 `output/dev_student_v2_ep2/`）：
+  全部 50/50 题通过 `check_results.py --split dev --submission` 校验；训练后在同流程下
+  GoldHit@10 追平 30B（0.60）、GoldHit@5 反超 30B（0.50 vs 0.46）、去兜底前 Raw Hit@10
+  由 0.32 升至 0.40（+25%），同时工具调用次数减少 54.5%、输入 token 减少 74.3%，JSON
+  合法解析率 100%、重复/预算强停率 0%。
 - **无模型基线**（`output/dev_final3/` 与 `output/test_model_free/`）：验证集
   GoldHit@10 = 0.58、Hit@5 = 0.42、Hit@1 = 0.20、EvidenceRecall@10 = 0.2793、
   AnswerEM = 0.04、completion = 1.00；每题 0 次模型工具调用、6 个 retrieval 事件。
 - Agent 每题的模型工具调用均不超过协议上限 32；本实现工作预算为 20。每次工具
   输出不超过 12,000 字符，返回最多 10 篇文档、5 段引用；最终选区最多保留 2 篇
   基线外新文档，其余由无模型基线补齐。
-- 代码不读取验证/测试标签，不联网。无模型基线不调用模型；Agent 只访问本地 vLLM
-  上的 Qwen3-30B。训练标签只在离线训练脚本中使用；验证标签只用于报告、消融、
-  参数选择和最终选区保护规则的 dev 选择；测试集没有任何标签参与。
+- 代码不读取验证/测试标签，不联网。无模型基线不调用模型；Agent 与后训练实验均只访问本地
+  vLLM 服务。训练标签仅用于离线重排器训练与后训练轨迹筛选（`collect_trajectories.py` 与
+  `filter_trajectories.py` 均内置硬防泄漏校验）；验证标签只用于报告、消融与参数/checkpoint
+  选择；测试集没有任何标签参与。
 - 无模型失败路径：`solve()` 捕获异常后使用 `tools.search`/`tools.read` 的通用关键词
   兜底并写入 `fallback_keyword_search` 日志，不会静默漏题。Agent 失败/模型不可用时
   会优先退回已经由首个强制 `hybrid_search` 暴露的基线结果，并保留其日志。
 - 最终 dev/test 的 `check_results.py` 与 dev 指标由远端 dcode 0.1.40（Qwen3-30B 端点）
-  再次执行复核，记录见 `agent_experiment/dcode_validation.log`。
+  再次执行复核，记录见 `agent_experiment/dcode_validation.log`；全部 38 项单元测试通过。
 
-## 5. 提交前人工检查
-
-报告封面和分工表已写入组长潘世豪，以及组员金超、李霄宇、李柏霖、刘天翼、刘笑语、贾楠。
-最终压缩包已命名为 `IR大作业_潘世豪.zip`。
-除此之外，源代码、配置、测试结果和报告内容均已就绪。
