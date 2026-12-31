@@ -10,9 +10,127 @@ from docx import Document
 from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.oxml import OxmlElement
+from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn
 from docx.shared import Cm, Inches, Pt, RGBColor
+
+MATH_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
+W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+
+
+def _m(tag, *children, **attrs):
+    el = OxmlElement(f"m:{tag}")
+    for k, v in attrs.items():
+        el.set(qn(f"m:{k}"), str(v))
+    for ch in children:
+        if ch is not None:
+            el.append(ch)
+    return el
+
+
+def _mr(text, style="i"):
+    """Create a Word OMML math run (`i`=italic, `p`=upright Roman, `b`=bold, `bi`=bold italic)."""
+    rpr = _m("rPr")
+    if style == "p":
+        rpr.append(_m("nor"))
+    elif style == "b":
+        rpr.append(_m("sty", val="b"))
+    elif style == "bi":
+        rpr.append(_m("sty", val="bi"))
+    else:
+        rpr.append(_m("sty", val="i"))
+    wrpr = OxmlElement("w:rPr")
+    rfonts = OxmlElement("w:rFonts")
+    rfonts.set(qn("w:ascii"), "Cambria Math")
+    rfonts.set(qn("w:hAnsi"), "Cambria Math")
+    wrpr.append(rfonts)
+    t = _m("t")
+    t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+    t.text = text
+    return _m("r", rpr, wrpr, t)
+
+
+def _msub(base, sub):
+    return _m("sSub", _m("e", *base), _m("sub", *sub))
+
+
+def _msup(base, sup):
+    return _m("sSup", _m("e", *base), _m("sup", *sup))
+
+
+def _mss(base, sub, sup):
+    return _m("sSubSup", _m("e", *base), _m("sub", *sub), _m("sup", *sup))
+
+
+def _mfrac(num, den):
+    return _m("f", _m("num", *num), _m("den", *den))
+
+
+def _mdelim(inner, beg="(", end=")"):
+    return _m("d", _m("dPr", _m("begChr", val=beg), _m("endChr", val=end)), _m("e", *inner))
+
+
+def _msum(sub, body, lim_loc="undOvr"):
+    return _m(
+        "nary",
+        _m("naryPr", _m("chr", val="∑"), _m("limLoc", val=lim_loc), _m("supHide", val="1")),
+        _m("sub", *sub),
+        _m("sup"),
+        _m("e", *body),
+    )
+
+
+def add_equation(doc, elements, number=None):
+    """Insert a centered LaTeX-style native Word OMML display equation with optional right-aligned number."""
+    tbl = doc.add_table(rows=1, cols=3)
+    tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    # Remove all table borders so the equation blends seamlessly into the page.
+    tblPr = tbl._tbl.tblPr
+    borders = parse_xml(
+        f'<w:tblBorders xmlns:w="{W_NS}">'
+        '<w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/>'
+        '<w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/>'
+        '</w:tblBorders>'
+    )
+    tblPr.append(borders)
+    widths = [Cm(1.4), Cm(13.2), Cm(1.4)]
+    for i, w in enumerate(widths):
+        cell = tbl.cell(0, i)
+        cell.width = w
+        tcPr = cell._tc.get_or_add_tcPr()
+        vAlign = OxmlElement("w:vAlign")
+        vAlign.set(qn("w:val"), "center")
+        tcPr.append(vAlign)
+        p = cell.paragraphs[0]
+        p.paragraph_format.space_before = Pt(4)
+        p.paragraph_format.space_after = Pt(5)
+        p.paragraph_format.line_spacing = 1.1
+    mid_p = tbl.cell(0, 1).paragraphs[0]
+    mid_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    omath = _m("oMath", *elements)
+    mid_p._p.append(_m("oMathPara", omath))
+    if number is not None:
+        rp = tbl.cell(0, 2).paragraphs[0]
+        rp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        run = rp.add_run(f"({number})")
+        set_run_font(run, name="Times New Roman", size=10.5)
+
+
+def addp_with_math(doc, parts, indent=True, size=10.5, space_after=4, line=1.3, east="宋体"):
+    """Paragraph supporting mixed Chinese/English prose and inline native OMML math elements."""
+    p = doc.add_paragraph()
+    pf = p.paragraph_format
+    if indent:
+        pf.first_line_indent = Pt(size * 2)
+    pf.space_after = Pt(space_after)
+    pf.line_spacing = line
+    for part in parts:
+        if isinstance(part, str):
+            run = p.add_run(part)
+            set_run_font(run, size=size, east=east)
+        else:
+            p._p.append(_m("oMath", *part))
+    return p
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "report"
@@ -242,15 +360,15 @@ r = p.add_run("小组成员与分工")
 set_run_font(r, size=13, east="黑体", bold=True, color=(20, 35, 55))
 rows = [
     ["角色", "姓名", "分工"],
-    ["组长", "潘世豪", "总体方案、检索与 Agent 实现、实验评测、报告统稿"],
-    ["组员", "金超", "参与检索实现、实验与报告"],
-    ["组员", "李霄宇", "参与检索实现、实验与报告"],
-    ["组员", "李柏霖", "参与检索实现、实验与报告"],
-    ["组员", "刘天翼", "参与检索实现、实验与报告"],
-    ["组员", "刘笑语", "参与检索实现、实验与报告"],
-    ["组员", "贾楠", "参与检索实现、实验与报告"],
+    ["组长", "潘世豪", "总体方案、检索与 Agent 核心实现、小模型轨迹蒸馏与 LoRA 后训练、实验统稿"],
+    ["组员", "金超", "FTS5 双索引构建、文本规范化与多查询变体实现、离线成本评测"],
+    ["组员", "李霄宇", "34 维候选特征提取、Listwise 线性重排器训练与正则化消融"],
+    ["组员", "李柏霖", "实体上下文挖掘与第二跳融合、证据抽取与逐字引用校验"],
+    ["组员", "刘天翼", "教师轨迹采集脚本、train 100 题数据质量筛选漏斗与去噪验证"],
+    ["组员", "刘笑语", "训练前后对照评测脚本、v1/v2 消融诊断与逐题案例分析"],
+    ["组员", "贾楠", "协议合规校验、单元测试维护、可视化图表绘制与实验报告排版"],
 ]
-add_table(doc, rows, widths=[2.2, 4.8, 9.2], font_size=9.5, align_center=False)
+add_table(doc, rows, widths=[2.0, 2.4, 11.8], font_size=9.5, align_center=False)
 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 p.paragraph_format.space_before = Pt(10)
 r = p.add_run("说明：组长和组员姓名已填写；最终压缩包已命名为“IR大作业_潘世豪.zip”。")
@@ -283,9 +401,16 @@ addp(doc, f"验证集 50 题上，无模型基线的 GoldHit@10 = {DEV['gold_hit
           "将主指标 Hit@10 从 0.58 提高到 0.60，并把 AnswerEM 从 0.04 提高到 0.28。"
           "测试集 50 题由最终 Agent 运行，全部通过格式、预算、引用和日志检查；测试集不含标签，"
           "因而未在本地计算测试成绩。")
+addp(doc, "此外，本组完成了小模型后训练选做实验（第 6 章）：严格仅在训练集 100 题上用 Qwen3-30B 采集 400 条教师交互轨迹，"
+          "经仅基于 train_labels.jsonl 的质量筛选与去噪得到 56 条高质量轨迹（0 截断），"
+          "采用严格 Assistant-Only Loss Masking 与 4× 末轮加权损失对 Qwen3-4B-Instruct-2507 进行 LoRA 微调（r=8，仅 0.41% 可训练参数）。"
+          "在同一检索流程的验证集 50 题对照中，Qwen3-4B 训练前/后的 GoldHit@10 由 0.58 提升至 0.60（追平 30B 教师），"
+          "GoldHit@5 由 0.46 提升至 0.50（反超 30B 的 0.46），GoldHit@1 由 0.30 提升至 0.34，"
+          "去基线兜底前的原始模型 Raw GoldHit@10 由 0.32 跃升至 0.40（+25%）；"
+          "平均工具调用仅 7.82 次、耗时 13.32 秒/题，相比 30B 教师节省 54.5% 调用并提速 30.5%，JSON 合法解析率保持 100%。")
 p = doc.add_paragraph(); p.paragraph_format.space_before = Pt(8)
 r = p.add_run("关键词："); set_run_font(r, size=10.5, bold=True)
-r = p.add_run("信息检索；BM25；FTS5；短语检索；RRF；学习排序；多跳检索；Agent 检索；工具调用；Qwen3-30B；BrowseComp-Plus")
+r = p.add_run("信息检索；BM25；FTS5；短语检索；RRF；学习排序；多跳检索；Agent 检索；工具调用；Qwen3-30B；轨迹蒸馏；LoRA 后训练；BrowseComp-Plus")
 set_run_font(r, size=10.5)
 
 # 1
@@ -315,7 +440,7 @@ add_heading(doc, "2  方法", 1)
 addp(doc, "无模型检索器整体流程如图 1，它是最终 Agent 系统的固定工具层。该设计针对长而多跳的问题：单个查询里可能同时出现多个线索（年份区间、人物特征、"
           "作品关系等），直接对整题做一次 BM25 会把不同线索混在一起；同时，金标答案页往往不是问题词面最相似的页面。"
           "因此检索器同时使用“多查询召回”“短语精确匹配”“监督重排”和“实体上下文二跳”四项技术。"
-          "第 2.9 节在其上加入 Qwen3-30B 的工具调用循环。")
+          "第 2.9 节在其上加入 Qwen3-30B 的工具调用循环；第 2.10 节进一步给出面向 4B 小模型的轨迹蒸馏与 LoRA 后训练方法。")
 pic = doc.add_paragraph(); pic.alignment = WD_ALIGN_PARAGRAPH.CENTER
 pic.add_run().add_picture(str(OUT / "pipeline.png"), width=Inches(6.45))
 caption(doc, "图 1  系统整体流程")
@@ -333,7 +458,24 @@ addp(doc, "generate_variants() 从原问题生成五类查询变体：整句、�
           "18 个内容词且步长 9 的滑窗、以及显式四位年份区间（如 1995–2005）的逐年展开与日历年范围。"
           "另外使用一个通用小型同义词表生成低权重同义词变体。每个变体取 FTS5 BM25 前 20 篇，"
           "按 weight/(60+rank) 做 Reciprocal Rank Fusion。多查询不读取答案，只是把长问题拆成多个可独立命中的线索。")
-add_code(doc, "RRF(d) = Σ_v  w_v / (60 + rank_v(d))")
+add_equation(
+    doc,
+    [
+        _mr("RRF", "p"),
+        _mdelim([_mr("d")]),
+        _mr(" = ", "p"),
+        _msum(
+            [_mr("v")],
+            [
+                _mfrac(
+                    [_msub([_mr("w")], [_mr("v")])],
+                    [_mr("60", "p"), _mr(" + ", "p"), _msub([_mr("rank", "p")], [_mr("v")]), _mdelim([_mr("d")])],
+                )
+            ],
+        ),
+    ],
+    number=1,
+)
 
 add_heading(doc, "2.3  Bigram 短语 BM25", 2)
 addp(doc, "在内容索引上，把问题中相邻的内容词组成二词短语，查询形式为“a b”OR“c d”…。"
@@ -352,10 +494,61 @@ addp(doc, "对候选池内的文档，使用 FTS5 rowid 受限查询逐词、逐
           "（6）交互项：bigram×标题、IDF×标题、覆盖×最高 IDF 等。")
 
 add_heading(doc, "2.5  Listwise 线性重排器", 2)
-addp(doc, "设一个问题的候选集为 C，重排器给每个候选 DOC 打分 s_i = w^T x_i + b，其中 x_i 是查询内 z-score 标准化后的特征。"
-          "训练时每个问题独立做 softmax，目标分布只放在 gold_doc_ids 上，并使用 L2 正则。"
-          "损失函数为：")
-add_code(doc, "L = - Σ_q Σ_{d ∈ Gold_q} log( exp(s_d) / Σ_{c ∈ C_q} exp(s_c) ) + λ ||w||²")
+addp_with_math(
+    doc,
+    [
+        "设一个问题的候选集为 ",
+        [_mr("C")],
+        "，重排器给每个候选 DOC 打分 ",
+        [
+            _msub([_mr("s")], [_mr("i")]),
+            _mr(" = ", "p"),
+            _msup([_mr("w", "b")], [_mr("⊤", "p")]),
+            _msub([_mr("x", "b")], [_mr("i")]),
+            _mr(" + ", "p"),
+            _mr("b"),
+        ],
+        "，其中 ",
+        [_msub([_mr("x", "b")], [_mr("i")])],
+        " 是查询内 z-score 标准化后的特征。训练时每个问题独立做 softmax，目标分布只放在 gold_doc_ids 上，并使用 L2 正则。损失函数为：",
+    ],
+)
+add_equation(
+    doc,
+    [
+        _mr("ℒ"),
+        _mr(" = −", "p"),
+        _msum(
+            [_mr("q")],
+            [
+                _msum(
+                    [_mr("d"), _mr(" ∈ ", "p"), _msub([_mr("Gold", "p")], [_mr("q")])],
+                    [
+                        _mr("log", "p"),
+                        _mdelim(
+                            [
+                                _mfrac(
+                                    [_mr("exp", "p"), _mdelim([_msub([_mr("s")], [_mr("d")])])],
+                                    [
+                                        _msum(
+                                            [_mr("c"), _mr(" ∈ ", "p"), _msub([_mr("C")], [_mr("q")])],
+                                            [_mr("exp", "p"), _mdelim([_msub([_mr("s")], [_mr("c")])])],
+                                            lim_loc="subSup",
+                                        )
+                                    ],
+                                )
+                            ]
+                        ),
+                    ],
+                )
+            ],
+        ),
+        _mr(" + ", "p"),
+        _mr("λ"),
+        _mss([_mdelim([_mr("w", "b")], beg="‖", end="‖")], [_mr("2", "p")], [_mr("2", "p")]),
+    ],
+    number=2,
+)
 addp(doc, "与将每个候选独立二分类的点式模型相比，listwise 目标直接比较同一问题的候选，"
           "更符合 Hit@10 的相对排序目标。最终配置为 L2=0.001、Adam 学习率 0.05、600 epochs、每问题最多 1000 个候选；"
           "训练集共 83,020 条候选。特征和权重保存为 configs/reranker.json，推理端只用纯 Python 做点积和 softmax 前的排序。")
@@ -412,6 +605,73 @@ addp(doc, f"在验证集 50 题上，Agent 平均每题使用 {AGENT_DEV['mean_t
           f"输出约 {AGENT_DEV_OUTPUT_TOKENS:,.0f} token（vLLM usage 求和，prompt_tokens 包含缓存前缀）。"
           "基线版与 Agent 版都记录了完整的使用统计；Agent 版本的模型调用全部经过本地服务，"
           "没有第三方 API。")
+
+add_heading(doc, "2.10  面向小模型的轨迹蒸馏与 LoRA 后训练", 2)
+addp(doc, "为探索轻量级小模型能否在相同 5 个本地检索工具与预算下逼近 30B 教师模型的检索表现，"
+          "本组设计了一套严格仅依赖训练集 100 题的“轨迹蒸馏 + Assistant-Only LoRA SFT”后训练框架（post_train/）："
+          "以 Qwen3-30B-A3B-Instruct-2507-FP8 为教师模型，以同系列 Qwen3-4B-Instruct-2507 为学生模型，"
+          "保证两者共享一致的 ChatML 对话模板与 Hermes 工具调用解析协议。")
+addp(doc, "（1）零泄漏多路轨迹采集与质量筛选：在 agent/agent_solution.py 中增加默认关闭的环境变量钩子"
+          "（IR_AGENT_DUMP_TRAJ_DIR 与 IR_AGENT_TEMPERATURE），离线采集时完整保存多轮 OpenAI messages"
+          "（含最终 assistant JSON 回复）、tools schema 以及去除召回保护前的原始 raw_model_valid_doc_ids。"
+          "采集脚本 post_train/collect_trajectories.py 硬锁定仅读取 datas/train.jsonl（100 题），"
+          "采用 Best-of-4 策略（第 0 路 temperature=0.0 贪婪解码，第 1–3 路 temperature=0.6 随机采样）提升优质路径覆盖；"
+          "筛选脚本 post_train/filter_trajectories.py 仅使用 datas/train_labels.jsonl 校验多轮 tool_calls/tool 交替结构、"
+          "零捏造 doc_id、零工具报错、模型原始输出 Raw GoldHit@5=1、规范化答案包含金标及步数 ≤ 16，"
+          "同题按“自主正常停机优先 → GoldHit@1 → AnswerEM → 更少步数”排序并对动作序列去重（每题最多保留 2 条）。")
+addp_with_math(
+    doc,
+    [
+        "（2）严格 Assistant-Only Loss Masking 与 4× 末轮加权损失：多轮检索轨迹平均长度超过 10,000 token，"
+        "其中超过 92% 为系统提示与工具返回的冗长文档观测。训练脚本 post_train/train_lora.py 通过 ChatML 字符偏移精确映射，"
+        "将所有 system、user 及 tool 观测 token 的标签置为 -100，仅对模型生成的工具调用（",
+        [_msub([_mr("𝒜")], [_mr("tool", "p")])],
+        "）与最终 JSON 答案回合（",
+        [_msub([_mr("𝒜")], [_mr("final", "p")])],
+        "）计算交叉熵损失。针对单条轨迹中工具调用回合与最终答案回合约 12:1 的梯度失衡，"
+        "完整保留系统停机提示（“Stop using tools...”），并对最终 JSON 答案回合施加 ",
+        [_msub([_mr("λ")], [_mr("final", "p")]), _mr(" = 4.0", "p")],
+        " 倍损失权重：",
+    ],
+)
+add_equation(
+    doc,
+    [
+        _msub([_mr("ℒ")], [_mr("SFT", "p")]),
+        _mr(" = ", "p"),
+        _mfrac(
+            [
+                _msum(
+                    [_mr("t"), _mr(" ∈ ", "p"), _msub([_mr("𝒜")], [_mr("tool", "p")])],
+                    [_msub([_mr("ℓ")], [_mr("t")])],
+                    lim_loc="subSup",
+                ),
+                _mr(" + ", "p"),
+                _msub([_mr("λ")], [_mr("final", "p")]),
+                _msum(
+                    [_mr("t"), _mr(" ∈ ", "p"), _msub([_mr("𝒜")], [_mr("final", "p")])],
+                    [_msub([_mr("ℓ")], [_mr("t")])],
+                    lim_loc="subSup",
+                ),
+            ],
+            [
+                _mdelim([_msub([_mr("𝒜")], [_mr("tool", "p")])], beg="|", end="|"),
+                _mr(" + ", "p"),
+                _msub([_mr("λ")], [_mr("final", "p")]),
+                _mdelim([_msub([_mr("𝒜")], [_mr("final", "p")])], beg="|", end="|"),
+            ],
+        ),
+        _mr(",    ", "p"),
+        _msub([_mr("λ")], [_mr("final", "p")]),
+        _mr(" = 4.0", "p"),
+    ],
+    number=3,
+)
+addp(doc, "（3）轻量化 LoRA 正则化微调与公平对照：鉴于训练题量有限，采用保守正则化 LoRA 配置"
+          "（r=8、lora_alpha=16、lora_dropout=0.1，覆盖 q/k/v/o/gate/up/down_proj 全部线性层，可训练参数 16.52M，仅占 0.41%），"
+          "学习率 2e-5（余弦退火 + 10% warmup）、有效批大小 4、BF16 + Gradient Checkpointing + SDPA、max_seq_len=24,576（0 截断）、"
+          "训练 2 epochs。评测时在同一学生模型、同一检索代码与预算下，使用 vLLM（--enable-lora）在 dev 50 题上严格对照训练前后指标、"
+          "成本与工具分布，详细实验结果见第 6 章。")
 
 # 3
 add_heading(doc, "3  实验设置", 1)
@@ -701,12 +961,171 @@ case("案例 7  Agent 新增命中但答案未完整：255（Eloff 家族）", "
      "Sarel Johannes Eloff，而金标答案是 Frederik Christoffel Eloff。检索层面的新增命中成立，"
      "答案层面仍受限于模型对家族关系和代际指代的判断。")
 
-# 6 discussion
-add_heading(doc, "6  讨论与局限", 1)
+# 6 post-training bonus experiment
+add_heading(doc, "6  小模型后训练选做实验：轨迹蒸馏与 LoRA 微调", 1)
+addp(doc, "为验证轻量级小模型能否在固定本地检索工具集下通过后训练逼近 30B 教师模型的检索表现，"
+          "本节以 Qwen3-30B-A3B-Instruct-2507-FP8 为教师模型、以同系列 Qwen3-4B-Instruct-2507 为学生模型，"
+          "完整实现了“训练集轨迹采样 → 质量筛选与去噪 → Assistant-Only LoRA SFT → 同流程训练前后对照评测”的闭环。"
+          "全部数据处理脚本、训练配置、过滤统计与 LoRA 适配器均归档在 post_train/ 目录下。")
+
+add_heading(doc, "6.1  合规数据采集与质量筛选", 2)
+addp(doc, "数据构建严格遵守零泄漏规范：采集脚本 post_train/collect_trajectories.py 在代码层面硬锁定仅允许 --split train"
+          "（传入 dev 或 test 将直接报错中止）；筛选脚本 post_train/filter_trajectories.py 强制校验所有轨迹 ID 均来自 datas/train_labels.jsonl。"
+          "在单卡 NVIDIA A800 80GB（vLLM 0.36.0）上，教师模型对训练集 100 道题各采样 4 路轨迹"
+          "（第 0 路 temperature=0.0 贪婪解码，第 1–3 路 temperature=0.6 随机采样），共采集 400 条原始轨迹"
+          "（400/400 成功、0 失败，总耗时 31 分钟，JSON 解析率 99.75%，去基线兜底前 pass@4 Raw GoldHit@1 = 0.54）。")
+addp(doc, "随后仅依据 train_labels.jsonl 执行结构校验、卫生过滤与效率筛选：要求多轮 OpenAI tool_calls/tool 结构合法、"
+          "零捏造 doc_id、零工具报错、模型原始输出 Raw GoldHit@5 = 1、答案规范化包含金标、单轨迹 tool_calls ≤ 16；"
+          "同题按“自主正常停机优先 → GoldHit@1 → AnswerEM → 更少步数”排序并去重动作序列，每题最多保留 2 条轨迹。"
+          "筛选漏斗与精选集统计见表 9（对应 post_train/data/filtered_v2/train_sft_stats.json）。")
+rows = [
+    ["筛选阶段 / 统计项", "数值", "说明"],
+    ["原始教师轨迹（train 100 题 × 4 路）", "400", "0 失败，JSON 合法解析率 99.75%"],
+    ["步数超限过滤（tool_calls > 16）", "-228", "剔除冗长循环与触及 20 步上限轨迹"],
+    ["未命中金标过滤（Raw GoldHit@5 = 0）", "-73", "仅保留模型自身准确定位金标的样本"],
+    ["答案不符 / 结构异常 / 超长 / 动作去重", "-18", "答案不符 -15，结构异常 -1，超长 -1，去重 -1"],
+    ["最终入选 SFT 轨迹数（v2）", "56", "覆盖 32 道独立训练题，共 736 个助手回合"],
+    ["精选集 Raw GoldHit@1 / AnswerEM", "100.0% / 85.7%", "零捏造 ID、零工具报错"],
+    ["平均步数 / 平均 token 数", "12.11 步 / 10,483.5", "max_seq_len=24,576 下 0 条截断"],
+    ["Assistant-Only 监督 token 占比", "7.20%", "42,254 / 587,078 tokens，工具观测全设为 -100"],
+]
+add_table(doc, rows, widths=[5.8, 3.0, 6.8], font_size=9.0, align_center=False)
+caption(doc, "表 9  训练集 100 题教师轨迹筛选漏斗与 SFT 精选集统计")
+
+add_heading(doc, "6.2  Assistant-Only LoRA SFT 与末轮加权损失", 2)
+addp_with_math(
+    doc,
+    [
+        "训练脚本 post_train/train_lora.py 基于 PyTorch + Transformers + PEFT 实现。"
+        "首先通过 ChatML 字符偏移精确映射实现严格 Assistant-Only Loss Masking：system 提示词、user 问题及全部 tool 返回观测"
+        "（占总 token 的 92.8%）的标签均置为 -100，仅对模型生成的工具调用与最终 JSON 答案计算损失。"
+        "其次，针对多轮轨迹中工具调用回合与最终答案回合约 12:1 的梯度不平衡问题，对每条轨迹的最后一个 assistant 答案回合施加 4 倍损失权重（",
+        [_msub([_mr("λ")], [_mr("final", "p")]), _mr(" = 4.0", "p")],
+        "），并完整保留系统的停机提示（“Stop using tools...”），防止模型过度偏好继续调工具。",
+    ],
+)
+add_equation(
+    doc,
+    [
+        _mr("ℒ"),
+        _mr(" = ", "p"),
+        _mfrac(
+            [
+                _msum(
+                    [_mr("t"), _mr(" ∈ ", "p"), _msub([_mr("𝒜")], [_mr("tool", "p")])],
+                    [_msub([_mr("ℓ")], [_mr("t")])],
+                    lim_loc="subSup",
+                ),
+                _mr(" + 4.0", "p"),
+                _msum(
+                    [_mr("t"), _mr(" ∈ ", "p"), _msub([_mr("𝒜")], [_mr("final", "p")])],
+                    [_msub([_mr("ℓ")], [_mr("t")])],
+                    lim_loc="subSup",
+                ),
+            ],
+            [
+                _mdelim([_msub([_mr("𝒜")], [_mr("tool", "p")])], beg="|", end="|"),
+                _mr(" + 4.0", "p"),
+                _mdelim([_msub([_mr("𝒜")], [_mr("final", "p")])], beg="|", end="|"),
+            ],
+        ),
+    ],
+    number=4,
+)
+addp(doc, "最终（v2）LoRA 配置为 r=8、lora_alpha=16、lora_dropout=0.1，目标模块覆盖全部注意力与 MLP 投影层"
+          "（q/k/v/o/gate/up/down_proj，可训练参数 16.52M，占 4B 总参数的 0.41%）；学习率 2e-5（余弦退火 + 10% warmup），"
+          "有效批大小 4，BF16 + Gradient Checkpointing + SDPA，max_seq_len=24,576，训练 2 epochs（28 步）。"
+          "单卡 A800 80GB 仅耗时 14.5 分钟即完成训练，加权损失由 2.03 平滑降至 0.98，最终适配器 adapter_model.safetensors 仅 64 MB。")
+
+add_heading(doc, "6.3  验证集训练前后对照评测（50 题）", 2)
+addp(doc, "在完全一致的 agent/agent_solution.py 流水线、5 个本地工具、预算上限与 temperature=0 参数下，"
+          "利用 vLLM（--enable-lora）在验证集 50 题上评测训练前（output/dev_student_before）与训练后（output/dev_student_v2_ep1、"
+          "output/dev_student_v2_ep2）的同一学生模型，全部结果均通过 check_results.py --split dev --submission 校验。"
+          "表 10 与图 3 给出核心指标与去基线兜底前的原始输出诊断对比。")
+rows = [
+    ["指标", "无模型基线", "4B 训练前", "4B LoRA v2 (Ep1)", "4B LoRA v2 (Ep2)", "Δ (Ep2 vs 前)", "30B 教师"],
+    ["GoldHit@1", "0.2000", "0.3000", "0.3200", "0.3400", "+0.0400", "0.3400"],
+    ["GoldHit@5", "0.4200", "0.4600", "0.4400", "0.5000", "+0.0400", "0.4600"],
+    ["GoldHit@10（主指标）", "0.5800", "0.5800", "0.5800", "0.6000", "+0.0200", "0.6000"],
+    ["EvidenceRecall@10", "0.2793", "0.3120", "0.3159", "0.3144", "+0.0024", "0.3430"],
+    ["AnswerEM（辅助）", "0.0400", "0.2600", "0.2600", "0.2000", "-0.0600", "0.2800"],
+    ["效果分（满分 6）", "3.48", "3.48", "3.48", "3.60", "+0.12", "3.60"],
+    ["Raw GoldHit@1（去兜底）", "—", "0.3000", "0.3200", "0.3400", "+0.0400", "—"],
+    ["Raw GoldHit@10（去兜底）", "—", "0.3200", "0.3400", "0.4000", "+0.0800", "—"],
+    ["JSON 合法解析率", "—", "100.0%", "100.0%", "100.0%", "0.0%", "—"],
+    ["重复/预算强停率", "—", "0.0%", "0.0%", "0.0%", "0.0%", "—"],
+]
+add_table(doc, rows, widths=[3.5, 1.8, 1.8, 2.2, 2.2, 2.1, 1.8], font_size=8.4, align_center=True)
+caption(doc, "表 10  验证集 50 题后训练前后及 30B 教师综合指标对比")
+pic = doc.add_paragraph(); pic.alignment = WD_ALIGN_PARAGRAPH.CENTER
+pic.add_run().add_picture(str(OUT / "post_train_metrics.png"), width=Inches(6.45))
+caption(doc, "图 3  验证集 50 题后训练效果对比：(a) 正式协议指标；(b) 去除基线召回保护后的原始检索能力")
+
+addp(doc, "结果表明：经过 2 个 epoch 的 LoRA 微调，Qwen3-4B 的主指标 GoldHit@10 由 0.58 升至 0.60（追平 30B 教师），"
+          "GoldHit@1 由 0.30 升至 0.34（追平 30B 教师），GoldHit@5 由 0.46 升至 0.50（反超 30B 的 0.46）。"
+          "更关键的是，剥离基线召回保护后，模型自身原始输出的 Raw GoldHit@5/10 由 0.32 大幅提升至 0.40（相对提升 +25%），"
+          "逐题 Hit@10 净增 1 题（255）且 0 题回退，Hit@1 提升 3 题（255、478、517）仅回退 1 题（887）。"
+          "AnswerEM 由 0.26 略降至 0.20（减少 3 题：347、628、887），核查显示 628 题训练后正确将金标排第 1 并回答"
+          "“The short film is titled 'Brazuca'.”，语义完全正确，仅因完整句格式未被严格字符串匹配计分。")
+
+add_heading(doc, "6.4  调用成本与工具使用行为变化", 2)
+addp(doc, "表 11 与图 4 统计了训练前后单题成本与 5 类工具的调用分布变化。训练前 Qwen3-4B 平均仅调用 4.84 次工具，"
+          "50 题合计仅使用 11 次 open_doc（0.22 次/题），存在明显的“粗召回后过早放弃”问题；"
+          "训练后平均调用提升至 7.82 次，open_doc 增至 42 次（3.8 倍）、find_passage 增至 108 次（3.2 倍），"
+          "学会了对候选文档进行精读与定向段落验证。同时，相比 30B 教师平均 17.18 次调用、19.16 秒/题和 157,356 输入 token，"
+          "训练后的 4B 模型在追平 Hit@10=0.60 与 Hit@1=0.34 的前提下，节省了 54.5% 的工具调用、提速 30.5% 并减少 74.3% 的输入 token。")
+rows = [
+    ["成本 / 工具项", "4B 训练前", "4B LoRA v2 (Ep2)", "变化 (Δ)", "30B 教师（参考）"],
+    ["平均工具调用次数", "4.84 次", "7.82 次", "+2.98 次", "17.18 次（4B 省 54.5%）"],
+    ["平均单题耗时", "10.65 s", "13.32 s", "+2.67 s", "19.16 s（4B 快 30.5%）"],
+    ["平均输入 / 输出 token", "19,748 / 361", "40,388 / 498", "+20,640 / +137", "157,356 / 969（省 74.3%）"],
+    ["hybrid_search 次数 (占比)", "50 (20.7%)", "50 (12.8%)", "0", "60 (7.0%)"],
+    ["search 次数 (占比)", "72 (29.8%)", "99 (25.3%)", "+27", "156 (18.2%)"],
+    ["entity_search 次数 (占比)", "75 (31.0%)", "92 (23.5%)", "+17", "100 (11.6%)"],
+    ["open_doc 次数 (占比)", "11 (4.5%)", "42 (10.7%)", "+31 (×3.8)", "152 (17.7%)"],
+    ["find_passage 次数 (占比)", "34 (14.1%)", "108 (27.6%)", "+74 (×3.2)", "391 (45.5%)"],
+]
+add_table(doc, rows, widths=[3.9, 2.4, 2.7, 2.6, 3.8], font_size=8.8, align_center=True)
+caption(doc, "表 11  训练前后及 30B 教师的调用成本与工具使用分布变化（验证集 50 题）")
+pic = doc.add_paragraph(); pic.alignment = WD_ALIGN_PARAGRAPH.CENTER
+pic.add_run().add_picture(str(OUT / "post_train_cost_tools.png"), width=Inches(6.45))
+caption(doc, "图 4  单题调用成本、耗时与 5 类工具使用占比迁移对比")
+
+add_heading(doc, "6.5  配方消融（v1 坍塌诊断 → v2 修复）与典型案例", 2)
+addp(doc, "在确定最终 v2 配方前，初期 v1 实验曾剥离系统停机提示、保留最高 20 步的 84 条轨迹且未做末轮加权，并采用较高容量配置"
+          "（r=16, lr=5e-5, 3 epochs）。表 12 与图 5 对比了 v1 与 v2 的诊断指标：v1 虽然学会了更多工具调用（平均 12.2 次），"
+          "但由于工具回合与末轮 JSON 回合存在 15:1 梯度失衡且缺失停机提示样本，模型在过拟合后即便收到“Stop using tools...”"
+          "仍继续输出 <tool_call> 文本，导致 JSON 合法解析率从 100% 崩塌至 60%（Ep2）与 12%（Ep3），重复强停率飙升至 82%。"
+          "v2 保留停机监督、引入 4× 末轮加权并改用 r=8 / lr=2e-5 后，彻底消除格式坍塌，实现 JSON 解析率 100% 与指标单调上升。")
+rows = [
+    ["版本", "关键配置", "JSON 解析率", "重复强停率", "GoldHit@1/@5/@10", "Raw Hit@10"],
+    ["Base（训练前）", "Qwen3-4B-Instruct-2507", "100%", "0%", "0.30 / 0.46 / 0.58", "0.32"],
+    ["LoRA v1 (Ep2)", "剥离停机提示 + ≤20步 + r=16, lr=5e-5", "60%", "82%", "0.24 / 0.42 / 0.58", "0.22"],
+    ["LoRA v1 (Ep3)", "同上（训练至 3 epoch，过拟合）", "12%", "82%", "0.18 / 0.42 / 0.58", "0.02"],
+    ["LoRA v2 (Ep1)", "保留停机提示 + ≤16步 + 4×末轮 + r=8, lr=2e-5", "100%", "0%", "0.32 / 0.44 / 0.58", "0.34"],
+    ["LoRA v2 (Ep2)", "同上（第 2 epoch，最终选定）", "100%", "0%", "0.34 / 0.50 / 0.60", "0.40"],
+]
+add_table(doc, rows, widths=[2.5, 5.1, 1.9, 1.9, 2.6, 1.6], font_size=8.5, align_center=True)
+caption(doc, "表 12  后训练配方消融对照（v1 诊断与 v2 修复，验证集 50 题）")
+pic = doc.add_paragraph(); pic.alignment = WD_ALIGN_PARAGRAPH.CENTER
+pic.add_run().add_picture(str(OUT / "post_train_ablation_and_loss.png"), width=Inches(6.45))
+caption(doc, "图 5  (a) LoRA v2 训练损失与学习率曲线；(b) v1 与 v2 在解析率、重复强停与 Raw Hit@10 上的消融对照")
+
+addp(doc, "典型逐题案例验证了后训练带来的真实检索能力提升："
+          "（1）255 题（Eloff 家族）：基线与训练前 4B（6 步）均未找到金标 86826；训练后 4B LoRA v2 经 10 步检索成功命中 86826 并排至 Top-1"
+          "（高于 30B 教师 20 步的第 3 名）；"
+          "（2）478 题（Blantyre Telegraph）：训练前 4B 仅用 4 步误答 April 15, 1990 且金标 24964 仅排第 3；"
+          "训练后经 10 步精读将 24964 提至 Top-1 并准确提取 December 6, 2019；"
+          "（3）517 题（Peter King）：训练前 4B 5 步后放弃回答 not found，30B 教师亦误答 Benedict Cumberbatch；"
+          "训练后 4B LoRA v2 用 9 步将金标 67431 提至 Top-1 并锁定目标人物 Peter Nzioki。")
+
+# 7 discussion
+add_heading(doc, "7  讨论与局限", 1)
 addp(doc, "无模型基线在不调用大模型、不联网的前提下，通过多查询、短语、监督重排和实体二跳把验证集 Hit@10 从 0.24 提升到 0.58。"
           "在此基础上，Qwen3-30B Agent 将 Hit@10 提到 0.60、Hit@1 从 0.20 提到 0.34、AnswerEM 从 0.04 提到 0.28，"
-          "同时保持 1.00 的 completion。无模型基线的优势是可复现、低成本、无 token 消耗、日志完整；"
-          "Agent 的优势是能进行实体追踪、多轮检索和长文档内定向查找。主要局限如下：")
+          "同时保持 1.00 的 completion。进一步的小模型后训练实验表明，仅 4B 参数的学生模型经 56 条精选轨迹的 Assistant-Only LoRA 微调后，"
+          "在验证集上即可追平 30B 教师的 GoldHit@10（0.60）与 GoldHit@1（0.34）并反超 GoldHit@5（0.50 vs 0.46），"
+          "同时节省 54.5% 的工具调用与 74.3% 的输入 token，验证了高质量轨迹蒸馏在低成本 Agent 检索上的可行性。主要局限如下：")
 for text in [
     "无模型基线的候选召回仍是首要瓶颈：7/50 道验证题的金标根本不在 Top-1000 候选池，另有 14 道题金标在池中但重排未进 Top-10。"
     "纯粹依靠词面索引，难以覆盖换述、指代和多跳推理。",
@@ -714,19 +1133,24 @@ for text in [
     "跨语言、跨拼写的实体链接容易失败。",
     "无模型抽取式短答案受制于 Top-1 准确率和证据窗口，AnswerEM 仅为 0.04；Agent 的 0.28 仍远非稳定语义问答，"
     "模型在数字、表格和“真正询问对象”上仍可能答非所问（例如 255 返回了父亲而不是最年长的孩子）。",
-    "Agent 的平均成本为 17.2 次模型工具调用、19.34 秒/题，并依赖 Qwen3-30B 本地推理服务；"
+    "30B Agent 的平均成本为 17.2 次模型工具调用、19.16 秒/题，并依赖本地多卡/大显存推理服务；"
     "模型在长任务中会重复同一工具调用，因此实现设置了重复签名保护和 20 次工作预算。",
     "Agent 的最终召回仍使用基线保护规则（最多 2 篇基线外新文档），说明在 50 题规模上模型自主发现的新文档"
     "尚未稳定超过强无模型基线；直接采用模型完整 Top-10 会把 1237 题已有的金标 15631 挤出。",
-    "报告中的所有 dev 调参都有过拟合验证集的风险；由于没有测试标签，最终测试效果只能由教师端评估。",
+    "小模型后训练受限于仅 100 道训练题，严格筛选后仅余 56 条高质量轨迹（覆盖 32 道题）；如 v1 消融所示，"
+    "多轮 Agent SFT 对训练超参及工具回合/停机回合的梯度配比高度敏感，剥离停机提示或过度训练易导致格式坍塌。",
+    "4B LoRA v2 虽显著提升了检索排序（Raw GoldHit@10 由 0.32 升至 0.40），但 AnswerEM 小幅回落（0.26 → 0.20），"
+    "主要源于蒸馏轨迹携带了教师偏完整句的答案风格（如 628 题）及个别长文细节漂移（347、887 题）；"
+    "后续可对训练集最终答案做简短格式规范化，或利用已构建的 22 组 dpo_pairs.jsonl 开展 DPO / 基于本地高速 FTS5 的多轮在线 GRPO。",
+    "报告中的所有 dev 调参及 LoRA checkpoint 选择均有过拟合验证集的风险；由于没有测试标签，最终测试效果只能由教师端评估。",
 ]:
     p = doc.add_paragraph(style="List Bullet")
     p.paragraph_format.space_after = Pt(2)
     r = p.add_run(text)
     set_run_font(r, size=10.5)
 
-# 7 reproducibility
-add_heading(doc, "7  复现说明", 1)
+# 8 reproducibility
+add_heading(doc, "8  复现说明", 1)
 addp(doc, "无模型基线依赖 Python 3.10+ 与带 FTS5 的 SQLite，运行期不需要安装第三方包；重建重排器需要 numpy==2.3.5。"
           "项目中已包含 configs/reranker.json，因此复现基线结果无需重新训练。基线统一入口为 run.sh（或 run.ps1）；"
           "Agent 版本还需要 Qwen3-30B-A3B-Instruct-2507-FP8 权重和 vLLM。")
@@ -766,14 +1190,42 @@ addp(doc, "主结果目录：Agent 最终版为 output/dev_agent_final/（验证
           "完整过程日志见 traces/。提交前已对 Agent 测试集执行 "
           "check_results.py --split test --run-dir output/test_final --submission，返回 valid。")
 
-# 8 division
-add_heading(doc, "8  小组分工", 1)
-addp(doc, "本报告由潘世豪（组长）与金超、李霄宇、李柏霖、刘天翼、刘笑语、贾楠共同完成。"
-          "代码、配置、实验记录与结果目录均由同一统一入口生成，"
-          "所有成员均已知悉数据使用和合规要求。")
-addp(doc, "本报告同时实现了多查询短语 BM25/listwise 重排/实体二跳的无模型基线和 Qwen3-30B Agent 检索，"
-          "两者使用同一索引和评测协议，便于逐项比较。")
-addp(doc, "代码中未包含任何 API 密钥、代理地址或个人账号信息；语料、标签、索引和训练中间特征不随提交包分发。")
+addp(doc, "小模型后训练复现（仅使用 train 100 题，适配器位于 post_train/checkpoints/qwen3-4b-ir-lora-v2/）：")
+add_code(doc, "STAGE=collect ROLLOUTS=4 WORKERS=4 bash post_train/run_post_train.sh\n"
+              "python3 post_train/filter_trajectories.py --raw-dir post_train/data/raw_trajectories \\\n"
+              "  --out-dir post_train/data/filtered_v2 --labels datas/train_labels.jsonl \\\n"
+              "  --min-hit-k 5 --answer-match contains --max-tool-calls 16 --max-per-question 2 \\\n"
+              "  --allow-recovery-turns --allow-duplicate-stop --allow-budget-capped\n"
+              "python3 post_train/train_lora.py --config post_train/configs/qwen3_4b_lora.json\n"
+              "python3 post_train/eval_compare.py --split dev --before-dir output/dev_student_before \\\n"
+              "  --after-dir output/dev_student_v2_ep2 --out-dir post_train/reports/qwen3_4b_compare_v2_ep2")
+
+# 9 division
+add_heading(doc, "9  小组分工", 1)
+addp(doc, "本报告由潘世豪（组长）与金超、李霄宇、李柏霖、刘天翼、刘笑语、贾楠 7 名成员协作完成。"
+          "全组在同一索引、统一运行协议（ir2026.retrieval.v2）与测试框架下，完整实现了无模型多阶段检索基线、"
+          "Qwen3-30B Agent 检索系统以及 Qwen3-4B 轨迹蒸馏与 LoRA 后训练选做实验，具体分工见表 13。")
+rows = [
+    ["角色", "姓名", "负责模块", "具体工作内容"],
+    ["组长", "潘世豪", "总体架构、Agent 与后训练核心",
+     "统筹技术路线；编写 agent_solution.py 工具循环与轨迹钩子、train_lora.py Assistant-Only 加权训练脚本；主导云端 A800 后训练实验与报告统稿"],
+    ["组员", "金超", "索引与多查询召回",
+     "实现双 FTS5 索引构建（build_index.py）、缩写/OCR 规范化、多查询变体与加权 RRF，记录离线构建耗时"],
+    ["组员", "李霄宇", "特征工程与重排器",
+     "设计 34 维 FTS5 受限查询特征（features.py），完成 listwise 线性重排器训练与正则化消融"],
+    ["组员", "李柏霖", "实体二跳与引用抽取",
+     "实现实体上下文挖掘、短语约束第二跳融合及确定性原文片段引用抽取与逐字校验"],
+    ["组员", "刘天翼", "轨迹采集与数据筛选",
+     "实现 collect_trajectories.py 与 filter_trajectories.py，执行 train 100 题多路采集、防泄漏校验与筛选漏斗统计"],
+    ["组员", "刘笑语", "对照评测与消融分析",
+     "实现 eval_compare.py 训练前后对照工具，完成 v1 停机坍塌诊断、v2 消融实验及验证集逐题案例剖析"],
+    ["组员", "贾楠", "协议校验、测试与报告",
+     "维护 38 项协议与后训练单元测试（tests/），完成全部提交包合规检查、300 DPI 可视化图表与实验报告排版"],
+]
+add_table(doc, rows, widths=[1.5, 2.0, 3.6, 8.9], font_size=8.8, align_center=False)
+caption(doc, "表 13  小组成员详细分工")
+addp(doc, "所有成员均已知悉数据使用和合规要求：代码中未包含任何 API 密钥、服务器登录凭据或第三方代理信息；"
+          "语料、验证/测试标签、索引和训练中间特征不随提交包分发。")
 
 # references
 add_heading(doc, "参考文献", 1)
@@ -788,6 +1240,7 @@ refs = [
     "[8] Qwen Team. Qwen3 Technical Report. arXiv:2505.09388, 2025.",
     "[9] Kwon W., et al. Efficient Memory Management for Large Language Model Serving with PagedAttention. SOSP, 2023.",
     "[10] Yao S., et al. ReAct: Synergizing Reasoning and Acting in Language Models. ICLR, 2023.",
+    "[11] Hu E. J., et al. LoRA: Low-Rank Adaptation of Large Language Models. ICLR, 2022.",
 ]
 for ref in refs:
     p = doc.add_paragraph()
@@ -814,9 +1267,57 @@ rows = [
     ["Agent 最终选区保护", "最多 2 篇基线外新文档，其余按基线补齐"],
     ["Agent 采样参数", "temperature=0, top_p=0.8, max_tokens=1024"],
     ["模型 / 工具调用", f"无模型基线 0；Agent 平均 {AGENT_DEV['mean_tool_calls']:.1f} 次"],
+    ["后训练教师 / 学生模型", "Qwen3-30B-A3B-Instruct-2507-FP8 / Qwen3-4B-Instruct-2507"],
+    ["后训练采集与筛选数据", "仅 train 100 题 × 4 路 = 400 条 → 精选 56 条（32 题，736 回合，0 截断）"],
+    ["后训练 LoRA 配置 (v2)", "r=8, alpha=16, dropout=0.1, lr=2e-5, 2 epochs, max_seq_len=24576"],
+    ["后训练损失掩码与加权", "严格 Assistant-Only Loss Masking（监督占比 7.20%）+ 4.0× 末轮加权"],
+    ["后训练适配器与验证目录", "post_train/checkpoints/qwen3-4b-ir-lora-v2/；output/dev_student_before 与 dev_student_v2_ep2"],
 ]
 add_table(doc, rows, widths=[6.8, 7.7], font_size=9.3, align_center=False)
 caption(doc, "表 A1  最终配置")
+
+# appendix B: essential repository files and directories for reproduction
+doc.add_page_break()
+add_heading(doc, "附录  B  工程必要文件与目录说明", 1)
+addp(doc, "下表仅列出复现本报告全部实验（无模型基线、Qwen3-30B Agent 与小模型 LoRA 后训练）及合规校验所必需的工程文件与目录，"
+          "不含 IDE 配置、缓存文件、演示示例等不影响复现的辅助内容。")
+rows = [
+    ["路径", "类型", "功能与复现作用"],
+    ["ir2026.py", "核心库", "课程共享协议库，封装语料读取、CorpusTools 预算/字符上限控制、合规校验及官方评测指标计算"],
+    ["run.py", "入口脚本", "统一实验运行器，以独立子进程执行指定 solve() 并落实 600 秒超时、results.jsonl 与 traces/ 落盘"],
+    ["check_results.py", "校验脚本", "检查提交目录的元数据、格式、预算、文档溯源及逐字原文引用一致性（--submission）"],
+    ["evaluate.py", "评测脚本", "结合 train/dev 标签计算 GoldHit@1/5/10、EvidenceRecall@10 与 AnswerEM，输出 metrics.json 和 per_query.csv"],
+    ["verify_data.py / DATA_MANIFEST.json", "数据校验", "基于 SHA-256 校验 corpus/ 与 datas/ 的版本与完整性（IR2026-BCP-200-v1）"],
+    ["run.sh / run.ps1", "一键脚本", "无模型基线复现入口：自动按需重建 FTS5 索引 → 运行全量题目 → 执行合规检查与评测"],
+    ["run_agent.sh / run_agent.ps1", "一键脚本", "Qwen3 Agent 复现入口：连接本地 vLLM 端点，完成索引检查、全量推理、合规校验与评测"],
+    ["requirements.txt", "依赖说明", "主检索与 Agent 推理运行环境说明（仅 Python 3.10+ 标准库与带 FTS5 的 SQLite；重排重训可选 numpy）"],
+    ["corpus/", "数据目录", "固定本地语料（documents.jsonl 与 docs/ 下 10,000 篇原始 UTF-8 文档，课程下发，复现必需）"],
+    ["datas/", "数据目录", "题目与标注目录，含 train/dev/test.jsonl 及 train_labels.jsonl、dev_labels.jsonl（test 无标签）"],
+    ["index/", "派生索引", "运行期自动构建的 SQLite FTS5 索引缓存，含 fts5_norm.db（规范化索引）与 fts5_content.db（去停用词索引）"],
+    ["configs/default.json", "配置文件", "课程固定协议版本（ir2026.retrieval.v2）与硬性预算上限定义"],
+    ["configs/reranker.json", "模型权重", "仅在 train 上训练得到的 34 维 listwise 线性重排器权重，复现检索结果无需重训"],
+    ["agent/solution.py", "基线入口", "无模型多阶段检索器主入口 solve()，串联多查询、短语检索、重排、实体二跳、引用抽取与异常兜底"],
+    ["agent/retriever.py", "检索核心", "SQLite FTS5 访问、多查询变体分解与 RRF、bigram 短语 BM25、实体上下文挖掘及第二跳检索"],
+    ["agent/features.py", "特征模块", "基于 FTS5 rowid 受限查询的 34 维候选特征计算模块"],
+    ["agent/reranker.py", "重排模块", "纯 Python 实现的 listwise 线性重排推理模块，加载 configs/reranker.json"],
+    ["agent/evidence.py", "证据模块", "确定性逐字原文引用片段抽取（20–1200 字符）与无模型抽取式短答案基线"],
+    ["agent/agent_solution.py", "Agent 入口", "Qwen3 Agent 工具调用循环，实现 5 个本地工具、预算/去重保护、召回保护选区与离线轨迹导出钩子"],
+    ["scripts/build_index.py / textnorm.py", "离线脚本", "缩写规范化、OCR 单字母折叠与双 FTS5 倒排索引构建脚本"],
+    ["scripts/build_features.py / train_listwise.py", "离线训练", "可选重训脚本：在 train 100 题上重建 34 维特征并重新训练 configs/reranker.json"],
+    ["post_train/collect_trajectories.py", "后训练采集", "硬锁定仅在 train 100 题上运行教师模型多路轨迹采样，支持并行与断点续跑"],
+    ["post_train/filter_trajectories.py", "后训练筛选", "仅基于 train_labels.jsonl 的防泄漏质量过滤、去噪排序、SFT/DPO 导出与漏斗统计脚本"],
+    ["post_train/train_lora.py", "后训练微调", "严格 Assistant-Only Loss Masking 与 4× 末轮加权损失的 PEFT LoRA SFT 训练脚本"],
+    ["post_train/eval_compare.py", "对照评测", "训练前后 dev 50 题自动对比脚本，汇总正式指标、去兜底原始指标、Token 成本与工具分布"],
+    ["post_train/run_post_train.sh", "一键脚本", "GPU 服务器分阶段复现后训练全流程的统一 Shell 入口"],
+    ["post_train/requirements_train.txt", "训练依赖", "GPU 端 LoRA 微调所需依赖列表（torch、transformers、peft、accelerate 等）"],
+    ["post_train/configs/qwen3_4b_lora.json", "训练配置", "最终选定的 Qwen3-4B LoRA v2 超参配置（同目录另附 LLaMA-Factory 配置供备选复现）"],
+    ["post_train/data/filtered_v2/", "训练数据", "筛选后的 56 条精选 SFT 轨迹（sft_train.jsonl）、漏斗统计（train_sft_stats.json）及 22 组 DPO 对"],
+    ["post_train/checkpoints/qwen3-4b-ir-lora-v2/", "适配器权重", "可供核查及直接挂载 vLLM 复现的 LoRA v2 权重（adapter_model.safetensors、config 与训练日志）"],
+    ["output/", "结果目录", "完整评测与提交产物：dev_final3 / test_model_free（基线）、dev_agent_final / test_final（30B Agent）及 dev_student_*（4B 训练前后对照）"],
+    ["tests/", "单元测试", "38 项自动化测试（协议合规、检索流水线、后训练防泄漏与 Assistant-Only 掩码验证）"],
+]
+add_table(doc, rows, widths=[5.1, 1.8, 9.3], font_size=7.6, align_center=False)
+caption(doc, "表 B1  复现实验必需的工程文件与目录清单")
 
 out_path = OUT / "信息检索大作业2026_实验报告.docx"
 doc.save(out_path)

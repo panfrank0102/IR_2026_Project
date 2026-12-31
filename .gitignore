@@ -1,0 +1,56 @@
+# Credentials & secrets (NEVER commit)
+ssh.txt
+.env
+.env.*
+*.pem
+*.key
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Derived retrieval indexes & heavy local model/training caches
+index/
+*.db
+*.db-journal
+*.db-wal
+models/
+.cache/
+post_train/data/raw_trajectories/*.json
+!post_train/data/raw_trajectories/collect_summary.json
+post_train/data/raw_traces/
+post_train/data/dev_*_trajs/
+post_train/checkpoints/**/checkpoint-*/
+**/optimizer.pt
+**/scheduler.pt
+**/rng_state.pth
+
+# IDE, OS, Office temp/backup & LaTeX build artifacts
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+~$*.docx
+report/* - 副本.*
+*.tmp
+*.log
+!agent_experiment/dcode_validation.log
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Packaging archives
+*.zip
+*.tar.gz

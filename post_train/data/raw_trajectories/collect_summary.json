@@ -1,0 +1,23 @@
+{
+  "split": "train",
+  "total_trajectories": 400,
+  "unique_questions": 100,
+  "trajectory_parsed_rate": 0.9975,
+  "trajectory_raw_gold_hit_at_1": 0.4675,
+  "trajectory_raw_gold_hit_at_5": 0.4925,
+  "trajectory_raw_gold_hit_at_10": 0.495,
+  "trajectory_raw_answer_em": 0.3175,
+  "pass_at_n_raw_gold_hit_at_1": 0.54,
+  "pass_at_n_raw_gold_hit_at_5": 0.55,
+  "pass_at_n_raw_gold_hit_at_10": 0.56,
+  "pass_at_n_raw_answer_em": 0.4,
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+  "base_url": "http://127.0.0.1:8130/v1",
+  "rollouts_requested": 4,
+  "temperature": 0.6,
+  "first_greedy": true,
+  "skipped_existing": 2,
+  "ran_now": 398,
+  "run_failures": 0,
+  "wall_seconds": 1857.97
+}

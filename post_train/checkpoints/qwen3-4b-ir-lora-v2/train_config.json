@@ -1,0 +1,32 @@
+{
+  "model_name_or_path": "/root/autodl-tmp/models/Qwen3-4B-Instruct-2507",
+  "data_path": "post_train/data/filtered_v2/sft_train.jsonl",
+  "output_dir": "post_train/checkpoints/qwen3-4b-ir-lora-v2",
+  "max_seq_len": 24576,
+  "epochs": 2,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.1,
+  "per_device_train_batch_size": 1,
+  "gradient_accumulation_steps": 4,
+  "max_grad_norm": 1.0,
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.1,
+  "lora_target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "bf16": true,
+  "gradient_checkpointing": true,
+  "attn_implementation": "flash_attention_2",
+  "seed": 2026,
+  "logging_steps": 1,
+  "save_each_epoch": true,
+  "final_turn_weight": 4.0
+}

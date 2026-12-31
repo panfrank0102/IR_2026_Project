@@ -1,0 +1,10 @@
+# Optional GPU server dependencies for post-training (LoRA SFT).
+# Not required for normal inference, trajectory collection, filtering, or comparison.
+torch>=2.4.0
+transformers>=4.51.0
+peft>=0.14.0
+accelerate>=1.0.0
+datasets>=3.0.0
+safetensors>=0.4.5
+# Optional speedup on Ampere/Hopper GPUs:
+# flash-attn>=2.7.0

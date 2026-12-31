@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 import re
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -64,6 +66,97 @@ def _model_name(config: dict) -> str:
 
 def _api_key() -> str:
     return os.environ.get("IR_AGENT_API_KEY", os.environ.get("OPENAI_API_KEY", "EMPTY"))
+
+
+def _temperature(config: dict) -> float:
+    if isinstance(config, dict) and config.get("temperature") is not None:
+        try:
+            return float(config["temperature"])
+        except Exception:
+            pass
+    raw = os.environ.get("IR_AGENT_TEMPERATURE")
+    if raw is not None and raw.strip():
+        try:
+            return float(raw.strip())
+        except Exception:
+            pass
+    return 0.0
+
+
+def _dump_traj_dir() -> Path | None:
+    raw = os.environ.get("IR_AGENT_DUMP_TRAJ_DIR", "").strip()
+    return Path(raw) if raw else None
+
+
+def _extract_raw_doc_ids(parsed: dict | None, seen: set[str]) -> tuple[list[str], list[str], list[str]]:
+    raw_all: list[str] = []
+    raw_valid: list[str] = []
+    fabricated: list[str] = []
+    if parsed and isinstance(parsed.get("doc_ids"), list):
+        for d in parsed["doc_ids"]:
+            if isinstance(d, (int, float)) and not isinstance(d, bool):
+                d = str(int(d))
+            d = str(d).strip()
+            if not d or d in raw_all:
+                continue
+            raw_all.append(d)
+            if d in seen:
+                raw_valid.append(d)
+            else:
+                fabricated.append(d)
+    return raw_all, raw_valid, fabricated
+
+
+def _dump_trajectory(
+    qid: str,
+    qtext: str,
+    config: dict,
+    schema: list[dict],
+    messages: list[dict],
+    result: dict,
+    meta: dict,
+) -> None:
+    dump_dir = _dump_traj_dir()
+    if dump_dir is None:
+        return
+    try:
+        dump_dir.mkdir(parents=True, exist_ok=True)
+        tag = os.environ.get("IR_AGENT_ROLLOUT_TAG", "").strip()
+        safe_qid = re.sub(r"[^A-Za-z0-9_-]+", "_", str(qid) or "unknown")
+        safe_tag = re.sub(r"[^A-Za-z0-9_-]+", "_", tag) if tag else ""
+        filename = f"{safe_qid}__{safe_tag}.json" if safe_tag else f"{safe_qid}.json"
+        target = dump_dir / filename
+        payload = {
+            "id": str(qid),
+            "question": qtext,
+            "model": _model_name(config),
+            "temperature": _temperature(config),
+            "rollout_tag": tag or None,
+            "tools": schema,
+            "messages": messages,
+            "result": result,
+            "meta": meta,
+        }
+        tmp_path: Path | None = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="w",
+                encoding="utf-8",
+                newline="\n",
+                dir=dump_dir,
+                prefix="." + filename + ".",
+                delete=False,
+            ) as fh:
+                tmp_path = Path(fh.name)
+                fh.write(json.dumps(payload, ensure_ascii=False, allow_nan=False))
+                fh.write("\n")
+            os.replace(tmp_path, target)
+        finally:
+            if tmp_path is not None:
+                tmp_path.unlink(missing_ok=True)
+    except Exception:
+        # Trajectory dumping is strictly best-effort and must never break solve().
+        pass
 
 
 def _json_dumps(value: Any) -> str:
@@ -408,7 +501,7 @@ def _post_chat(ctx: _AgentContext, config: dict, messages: list[dict],
     payload: dict[str, Any] = {
         "model": _model_name(config),
         "messages": messages,
-        "temperature": 0,
+        "temperature": _temperature(config),
         "top_p": 0.8,
         "max_tokens": 1024,
         "stream": False,
@@ -619,6 +712,11 @@ def solve(question, tools, config):
     parsed: dict | None = None
     final_only = False
     final_attempts = 0
+    recovery_turns_used = 0
+    duplicate_triggered = False
+    work_budget_capped = False
+    stop_reason = "no_json"
+    final_assistant: dict | None = None
     start = time.monotonic()
 
     def add_usage(result: dict) -> dict:
@@ -647,7 +745,11 @@ def solve(question, tools, config):
 
     try:
         while True:
-            if time.monotonic() - start > SOFT_SECONDS or ctx.model_calls >= MAX_MODEL_CALLS:
+            if time.monotonic() - start > SOFT_SECONDS:
+                stop_reason = "soft_timeout"
+                break
+            if ctx.model_calls >= MAX_MODEL_CALLS:
+                stop_reason = "max_model_calls"
                 break
             tool_choice: Any = None
             use_tools = not final_only
@@ -662,19 +764,25 @@ def solve(question, tools, config):
             if not calls:
                 parsed = _extract_json(content)
                 if parsed is not None:
+                    final_assistant = assistant
+                    stop_reason = "parsed_json"
                     break
                 # Ask once more without tools; the model may have emitted prose.
                 messages.append(assistant)
                 messages.append({"role": "user", "content": "Return only the final JSON object now, with no markdown."})
                 final_only = True
                 final_attempts += 1
+                recovery_turns_used += 1
                 if final_attempts > 2:
+                    stop_reason = "no_json"
                     break
                 continue
 
             tool_count = count_model_tool_calls(tools.trace)
             if tool_count + len(calls) > WORK_TOOL_CALLS or time.monotonic() - start > SOFT_SECONDS:
                 # Leave the unexecuted assistant turn out of history; finalize from prior state.
+                work_budget_capped = tool_count + len(calls) > WORK_TOOL_CALLS
+                stop_reason = "work_tool_budget" if work_budget_capped else "soft_timeout"
                 break
             entries = []
             duplicate = False
@@ -688,6 +796,8 @@ def solve(question, tools, config):
             if duplicate:
                 # The model is repeating an observation it already has. Stop the tool
                 # loop instead of wasting calls and context.
+                duplicate_triggered = True
+                stop_reason = "duplicate_tool"
                 break
             messages.append(assistant)
             for call, name, args in entries:
@@ -696,6 +806,7 @@ def solve(question, tools, config):
                 try:
                     started = tools._begin()
                 except BudgetExceeded:
+                    stop_reason = "budget_exceeded"
                     break
                 try:
                     observation, docs = _execute_tool(ctx, name, args)
@@ -717,18 +828,41 @@ def solve(question, tools, config):
                     "content": _json_dumps(observation),
                 })
             continue
-    except Exception:
+    except Exception as exc:
         # A robust fallback: use the baseline result if it was already surfaced by
         # the first forced tool call. All its docs then already appear in the trace.
         if ctx.baseline_result is None:
             raise
-        result = {
+        result = add_usage({
             "answer": ctx.baseline_result.get("answer", ""),
             "doc_ids": list(ctx.baseline_order)[:MAX_FINAL_DOCS],
             "evidence": ctx.baseline_result.get("evidence", [])[:5],
             "status": ctx.baseline_result.get("status", "ok"),
-        }
-        return add_usage(result)
+        })
+        _dump_trajectory(
+            question.get("id", ""),
+            qtext,
+            config,
+            schema,
+            list(messages),
+            result,
+            {
+                "parsed_ok": False,
+                "stop_reason": f"exception:{type(exc).__name__}",
+                "duplicate_triggered": duplicate_triggered,
+                "work_budget_capped": work_budget_capped,
+                "recovery_turns_used": recovery_turns_used,
+                "raw_model_doc_ids": [],
+                "raw_model_valid_doc_ids": [],
+                "fabricated_doc_ids": [],
+                "raw_model_answer": "",
+                "baseline_doc_ids": list(ctx.baseline_order)[:MAX_FINAL_DOCS],
+                "tool_calls": count_model_tool_calls(tools.trace),
+                "model_calls": ctx.model_calls,
+                "elapsed_seconds": round(time.monotonic() - start, 4),
+            },
+        )
+        return result
 
     # After the loop, make at most two no-tool requests for a final JSON if needed.
     while parsed is None and final_attempts < 2 and time.monotonic() - start < SOFT_SECONDS:
@@ -736,25 +870,31 @@ def solve(question, tools, config):
             "role": "user",
             "content": "Stop using tools. Return only the final JSON object with answer, doc_ids and status.",
         })
+        recovery_turns_used += 1
         try:
             message = _post_chat(ctx, config, messages, None, None)
         except Exception:
             break
+        assistant = _assistant_message(message)
         parsed = _extract_json(message.get("content") or "")
         final_attempts += 1
         if parsed is not None:
+            final_assistant = assistant
             break
-        messages.append(_assistant_message(message))
+        messages.append(assistant)
 
     final_ids = _final_docs(parsed, ctx)
     if not final_ids:
         # If there is no baseline (unexpected), use the last parsed IDs only if seen.
         final_ids = []
+    raw_model_doc_ids, raw_model_valid_doc_ids, fabricated_doc_ids = _extract_raw_doc_ids(parsed, ctx.seen)
+    raw_model_answer = ""
     answer = ""
     if isinstance(parsed, dict):
         raw_answer = parsed.get("answer")
         if isinstance(raw_answer, str):
-            answer = raw_answer.strip()
+            raw_model_answer = raw_answer.strip()
+            answer = raw_model_answer
     if (not answer or not final_ids) and ctx.baseline_result is not None:
         if not answer:
             answer = str(ctx.baseline_result.get("answer") or "").strip()
@@ -772,9 +912,36 @@ def solve(question, tools, config):
     if not answer and final_ids:
         answer = short_answer(qtext, final_ids, evidence, ctx.corpus).strip()
     status = "ok" if (answer and final_ids) else "no_answer"
-    return add_usage({
+    result = add_usage({
         "answer": answer,
         "doc_ids": final_ids,
         "evidence": evidence,
         "status": status,
     })
+    dumped_messages = list(messages)
+    if final_assistant is not None:
+        dumped_messages.append(final_assistant)
+    _dump_trajectory(
+        question.get("id", ""),
+        qtext,
+        config,
+        schema,
+        dumped_messages,
+        result,
+        {
+            "parsed_ok": parsed is not None,
+            "stop_reason": stop_reason,
+            "duplicate_triggered": duplicate_triggered,
+            "work_budget_capped": work_budget_capped,
+            "recovery_turns_used": recovery_turns_used,
+            "raw_model_doc_ids": raw_model_doc_ids[:MAX_FINAL_DOCS],
+            "raw_model_valid_doc_ids": raw_model_valid_doc_ids[:MAX_FINAL_DOCS],
+            "fabricated_doc_ids": fabricated_doc_ids,
+            "raw_model_answer": raw_model_answer,
+            "baseline_doc_ids": list(ctx.baseline_order)[:MAX_FINAL_DOCS],
+            "tool_calls": count_model_tool_calls(tools.trace),
+            "model_calls": ctx.model_calls,
+            "elapsed_seconds": round(time.monotonic() - start, 4),
+        },
+    )
+    return result

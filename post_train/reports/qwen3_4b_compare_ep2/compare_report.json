@@ -1,0 +1,161 @@
+{
+  "split": "dev",
+  "before_label": "Qwen3-4B-Before",
+  "after_label": "Qwen3-4B-LoRA-Ep2",
+  "before": {
+    "run_dir": "output/dev_student_before",
+    "method": "qwen3-4b-before-v1",
+    "method_type": "agent",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "split": "dev",
+    "metrics": {
+      "queries": 50,
+      "primary_metric": "gold_hit_at_10",
+      "gold_hit_at_1": 0.3,
+      "gold_hit_at_5": 0.46,
+      "gold_hit_at_10": 0.58,
+      "evidence_recall_at_10": 0.3120079365079365,
+      "answer_em": 0.26,
+      "mean_tool_calls": 4.84,
+      "mean_trace_events": 4.84,
+      "mean_elapsed_seconds": 10.6496,
+      "completion_rate": 1.0,
+      "incomplete_tool_usage_queries": 0,
+      "tool_usage_note": "tool_calls counts model_tool events, not fixed retrieval stages; legacy untyped events count as model tools. Timed-out workers may miss an in-flight event.",
+      "effect_points_out_of_6": 3.48,
+      "answer_em_note": "Conservative normalized exact match, NOT official semantic/LLM-judge accuracy.",
+      "evidence_note": "Recall over the released evidence-document IDs, not exhaustive semantic relevance."
+    },
+    "cost": {
+      "mean_tool_calls": 4.84,
+      "mean_elapsed_seconds": 10.65,
+      "mean_input_tokens": 19747.7,
+      "mean_output_tokens": 360.8,
+      "total_input_tokens": 987386,
+      "total_output_tokens": 18042,
+      "tool_error_rate": 0.0,
+      "hit_20_call_cap_rate": 0.0,
+      "tool_counts": {
+        "hybrid_search": 50,
+        "entity_search": 75,
+        "open_doc": 11,
+        "search": 72,
+        "find_passage": 34
+      },
+      "tool_share": {
+        "entity_search": 0.3099,
+        "find_passage": 0.1405,
+        "hybrid_search": 0.2066,
+        "open_doc": 0.0455,
+        "search": 0.2975
+      }
+    },
+    "raw_diagnostics": {
+      "matched_trajectories": 50,
+      "raw_gold_hit_at_1": 0.3,
+      "raw_gold_hit_at_5": 0.32,
+      "raw_gold_hit_at_10": 0.32,
+      "raw_evidence_recall_at_10": 0.1404,
+      "raw_answer_em": 0.26,
+      "json_parse_rate": 1.0,
+      "fabricated_doc_id_rate": 0.0,
+      "duplicate_stop_rate": 0.0,
+      "work_budget_cap_rate": 0.0,
+      "recovery_turn_rate": 0.0
+    }
+  },
+  "after": {
+    "run_dir": "output/dev_student_after_ep2",
+    "method": "qwen3-4b-lora-ep2-v1",
+    "method_type": "agent",
+    "model": "qwen3-4b-ir-lora-ep2",
+    "split": "dev",
+    "metrics": {
+      "queries": 50,
+      "primary_metric": "gold_hit_at_10",
+      "gold_hit_at_1": 0.24,
+      "gold_hit_at_5": 0.42,
+      "gold_hit_at_10": 0.58,
+      "evidence_recall_at_10": 0.3098968253968254,
+      "answer_em": 0.1,
+      "mean_tool_calls": 12.32,
+      "mean_trace_events": 12.32,
+      "mean_elapsed_seconds": 17.903008,
+      "completion_rate": 1.0,
+      "incomplete_tool_usage_queries": 0,
+      "tool_usage_note": "tool_calls counts model_tool events, not fixed retrieval stages; legacy untyped events count as model tools. Timed-out workers may miss an in-flight event.",
+      "effect_points_out_of_6": 3.48,
+      "answer_em_note": "Conservative normalized exact match, NOT official semantic/LLM-judge accuracy.",
+      "evidence_note": "Recall over the released evidence-document IDs, not exhaustive semantic relevance."
+    },
+    "cost": {
+      "mean_tool_calls": 12.32,
+      "mean_elapsed_seconds": 17.903,
+      "mean_input_tokens": 100051.2,
+      "mean_output_tokens": 869.6,
+      "total_input_tokens": 5002560,
+      "total_output_tokens": 43482,
+      "tool_error_rate": 0.0,
+      "hit_20_call_cap_rate": 0.18,
+      "tool_counts": {
+        "hybrid_search": 50,
+        "entity_search": 77,
+        "open_doc": 109,
+        "find_passage": 311,
+        "search": 69
+      },
+      "tool_share": {
+        "entity_search": 0.125,
+        "find_passage": 0.5049,
+        "hybrid_search": 0.0812,
+        "open_doc": 0.1769,
+        "search": 0.112
+      }
+    },
+    "raw_diagnostics": {
+      "matched_trajectories": 50,
+      "raw_gold_hit_at_1": 0.18,
+      "raw_gold_hit_at_5": 0.22,
+      "raw_gold_hit_at_10": 0.22,
+      "raw_evidence_recall_at_10": 0.1237,
+      "raw_answer_em": 0.08,
+      "json_parse_rate": 0.6,
+      "fabricated_doc_id_rate": 0.0,
+      "duplicate_stop_rate": 0.82,
+      "work_budget_cap_rate": 0.18,
+      "recovery_turn_rate": 1.0
+    }
+  },
+  "query_diffs": {
+    "improved_hit10": [
+      "1193"
+    ],
+    "regressed_hit10": [
+      "347"
+    ],
+    "improved_hit1": [
+      "153",
+      "324",
+      "478"
+    ],
+    "regressed_hit1": [
+      "1223",
+      "15",
+      "331",
+      "347",
+      "580",
+      "887"
+    ],
+    "improved_em": [],
+    "regressed_em": [
+      "1223",
+      "15",
+      "191",
+      "331",
+      "347",
+      "580",
+      "628",
+      "887"
+    ]
+  }
+}
